@@ -1,0 +1,2260 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Кой да знае? – Икономическо издание</title>
+    <style>
+        /* =========================================================
+           ОСНОВНИ СТИЛОВЕ И ТВ ДИЗАЙН (100vh БЕЗ СКРОЛВАНЕ)
+           ========================================================= */
+        :root {
+            --bg-dark: #060314;
+            --bg-mid: #140836;
+            --bg-card: #1d104a;
+            --neon-gold: #ffd700;
+            --neon-gold-glow: rgba(255, 215, 0, 0.5);
+            --neon-blue: #00e5ff;
+            --neon-blue-glow: rgba(0, 229, 255, 0.45);
+            --neon-purple: #b366ff;
+            --neon-pink: #ff2a85;
+            --neon-pink-glow: rgba(255, 42, 133, 0.45);
+            --correct-green: #00e676;
+            --wrong-red: #ff1744;
+            --text-main: #ffffff;
+            --text-muted: #b8b0d8;
+            --radius-lg: 18px;
+            --radius-md: 12px;
+            --font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+        }
+
+        input, textarea, select {
+            user-select: text;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            font-family: var(--font-family);
+            background: radial-gradient(circle at 50% 18%, #26115c 0%, #0d0526 55%, #050210 100%);
+            color: var(--text-main);
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background-image:
+                radial-gradient(circle at 12% 15%, rgba(0, 229, 255, 0.14) 0%, transparent 40%),
+                radial-gradient(circle at 88% 15%, rgba(179, 102, 255, 0.14) 0%, transparent 40%),
+                radial-gradient(circle at 50% 90%, rgba(255, 215, 0, 0.08) 0%, transparent 45%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        #confetti-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1500;
+        }
+
+        /* Основен контейнер за един екран */
+        .app-shell {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            height: 100vh;
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 10px 20px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            overflow: hidden;
+        }
+
+        /* Горна лента с контроли */
+        .top-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-shrink: 0;
+        }
+
+        .top-bar-left, .top-bar-right {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .icon-btn {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            color: var(--text-main);
+            padding: 6px 14px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s ease;
+        }
+
+        .icon-btn:hover {
+            background: rgba(255, 255, 255, 0.16);
+            border-color: var(--neon-blue);
+            box-shadow: 0 0 12px var(--neon-blue-glow);
+        }
+
+        .icon-btn.admin-active {
+            border-color: var(--neon-gold);
+            color: var(--neon-gold);
+            background: rgba(255, 215, 0, 0.12);
+        }
+
+        .admin-badge {
+            display: none;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 12px;
+            border-radius: 30px;
+            background: rgba(0, 230, 118, 0.15);
+            border: 1px solid var(--correct-green);
+            color: var(--correct-green);
+            font-size: 0.8rem;
+            font-weight: 800;
+        }
+
+        body.is-admin .admin-badge {
+            display: inline-flex;
+        }
+
+        .admin-only {
+            display: none !important;
+        }
+
+        body.is-admin .admin-only {
+            display: inline-flex !important;
+        }
+
+        /* Бутони */
+        .btn {
+            border: none;
+            border-radius: 40px;
+            padding: 10px 24px;
+            font-size: 1rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+            transform: none !important;
+            box-shadow: none !important;
+        }
+
+        .btn-gold {
+            background: linear-gradient(135deg, #ffe066, #ffb300);
+            color: #160a38;
+            box-shadow: 0 4px 18px rgba(255, 193, 7, 0.45);
+        }
+
+        .btn-gold:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 26px rgba(255, 215, 0, 0.7);
+        }
+
+        .btn-blue {
+            background: linear-gradient(135deg, #00e5ff, #0077ff);
+            color: #fff;
+            box-shadow: 0 4px 16px rgba(0, 229, 255, 0.35);
+        }
+
+        .btn-blue:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 24px rgba(0, 229, 255, 0.6);
+        }
+
+        .btn-purple {
+            background: linear-gradient(135deg, #b366ff, #6b21a8);
+            color: #fff;
+            box-shadow: 0 4px 16px rgba(179, 102, 255, 0.35);
+        }
+
+        .btn-pink {
+            background: linear-gradient(135deg, #ff2a85, #b0005a);
+            color: #fff;
+            box-shadow: 0 4px 16px rgba(255, 42, 133, 0.4);
+        }
+
+        .btn-outline {
+            background: rgba(255, 255, 255, 0.06);
+            color: #fff;
+            border: 2px solid rgba(255, 255, 255, 0.25);
+        }
+
+        .btn-outline:hover:not(:disabled) {
+            border-color: var(--neon-blue);
+            background: rgba(0, 229, 255, 0.12);
+        }
+
+        /* Екрани */
+        .screen {
+            display: none;
+            flex-direction: column;
+            flex: 1;
+            min-height: 0;
+            overflow: hidden;
+            animation: fadeIn 0.28s ease;
+        }
+
+        .screen.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ================= 1. НАЧАЛЕН ЕКРАН ================= */
+        .setup-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            padding: 6px 0;
+        }
+
+        .logo-badge {
+            padding: 12px 38px;
+            border-radius: 999px;
+            border: 3px solid var(--neon-gold);
+            background: linear-gradient(135deg, rgba(179, 102, 255, 0.28), rgba(0, 229, 255, 0.22));
+            box-shadow: 0 0 28px var(--neon-gold-glow), inset 0 0 18px rgba(255, 215, 0, 0.22);
+            text-align: center;
+        }
+
+        .logo-title {
+            font-size: clamp(2rem, 4.4vw, 3.6rem);
+            font-weight: 900;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            background: linear-gradient(to bottom, #fff9cc 0%, #ffd700 55%, #ff9900 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .logo-subtitle {
+            font-size: 0.95rem;
+            color: var(--neon-blue);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-weight: 700;
+            margin-top: 4px;
+            text-align: center;
+        }
+
+        .setup-teams {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(260px, 380px));
+            gap: 20px;
+            width: 100%;
+            justify-content: center;
+        }
+
+        @media (max-width: 720px) {
+            .setup-teams { grid-template-columns: 1fr; }
+        }
+
+        .team-card {
+            background: linear-gradient(160deg, rgba(29, 16, 74, 0.94), rgba(12, 6, 36, 0.96));
+            border-radius: var(--radius-lg);
+            padding: 18px 22px;
+            border: 2px solid rgba(255, 255, 255, 0.16);
+        }
+
+        .team-card.team-1 {
+            border-color: rgba(0, 229, 255, 0.65);
+            box-shadow: 0 0 22px rgba(0, 229, 255, 0.15);
+        }
+
+        .team-card.team-2 {
+            border-color: rgba(179, 102, 255, 0.65);
+            box-shadow: 0 0 22px rgba(179, 102, 255, 0.15);
+        }
+
+        .team-card h2 {
+            font-size: 1.2rem;
+            margin-bottom: 12px;
+        }
+
+        .team-1 h2 { color: var(--neon-blue); }
+        .team-2 h2 { color: var(--neon-purple); }
+
+        .form-group {
+            margin-bottom: 10px;
+        }
+
+        .form-group:last-child {
+            margin-bottom: 0;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+            font-weight: 600;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 9px 14px;
+            border-radius: 10px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            background: rgba(0, 0, 0, 0.38);
+            color: #fff;
+            font-size: 0.98rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .form-control:focus {
+            border-color: var(--neon-gold);
+        }
+
+        .mode-switch-row {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        /* ================= SCOREBOARD (ОБЩ ЗА ИГРАТА) ================= */
+        .scoreboard {
+            display: none;
+            grid-template-columns: 1fr auto 1fr;
+            gap: 14px;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .scoreboard.visible {
+            display: grid;
+        }
+
+        .score-panel {
+            background: linear-gradient(145deg, rgba(29, 16, 74, 0.94), rgba(13, 6, 38, 0.96));
+            border-radius: 16px;
+            padding: 8px 16px;
+            border: 2px solid rgba(255, 255, 255, 0.14);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: relative;
+            transition: all 0.25s ease;
+        }
+
+        .score-panel.team-1.active-turn {
+            border-color: var(--neon-blue);
+            box-shadow: 0 0 20px var(--neon-blue-glow);
+        }
+
+        .score-panel.team-2.active-turn {
+            border-color: var(--neon-purple);
+            box-shadow: 0 0 20px rgba(179, 102, 255, 0.55);
+        }
+
+        .turn-pill {
+            position: absolute;
+            top: -10px;
+            left: 16px;
+            padding: 2px 10px;
+            border-radius: 20px;
+            font-size: 0.68rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            display: none;
+        }
+
+        .active-turn .turn-pill { display: block; }
+        .team-1 .turn-pill { background: var(--neon-blue); color: #050210; }
+        .team-2 .turn-pill { background: var(--neon-purple); color: #fff; }
+
+        .score-info { cursor: pointer; }
+        .score-team-name { font-size: 1.1rem; font-weight: 800; }
+        .team-1 .score-team-name { color: var(--neon-blue); }
+        .team-2 .score-team-name { color: var(--neon-purple); }
+        .score-captains { font-size: 0.78rem; color: var(--text-muted); }
+
+        .score-right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .score-value {
+            font-size: 1.65rem;
+            font-weight: 900;
+            color: var(--neon-gold);
+            min-width: 90px;
+            text-align: right;
+        }
+
+        .score-adjust {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+
+        .mini-btn {
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            color: #fff;
+            border-radius: 6px;
+            width: 26px;
+            height: 20px;
+            font-weight: 800;
+            font-size: 0.85rem;
+            cursor: pointer;
+            line-height: 1;
+        }
+
+        .mini-btn:hover {
+            background: rgba(255, 215, 0, 0.3);
+            border-color: var(--neon-gold);
+        }
+
+        .round-badge {
+            text-align: center;
+            padding: 6px 18px;
+            background: rgba(255, 215, 0, 0.12);
+            border: 2px solid var(--neon-gold);
+            border-radius: 14px;
+        }
+
+        .round-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--neon-gold);
+            font-weight: 800;
+        }
+
+        .round-value {
+            font-size: 1.2rem;
+            font-weight: 900;
+        }
+
+        /* ================= 2. ТАБЛО С 12 КАТЕГОРИИ (4x3) ================= */
+        .board-grid {
+            flex: 1;
+            min-height: 0;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-template-rows: repeat(3, 1fr);
+            gap: 12px;
+            padding: 2px 0;
+        }
+
+        .category-card {
+            background: linear-gradient(155deg, #271366 0%, #15093d 100%);
+            border: 2px solid rgba(0, 229, 255, 0.45);
+            border-radius: 16px;
+            padding: 10px 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            min-height: 0;
+            overflow: hidden;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35), inset 0 0 14px rgba(0, 229, 255, 0.08);
+        }
+
+        .category-card:hover:not(.played) {
+            transform: translateY(-3px) scale(1.02);
+            border-color: var(--neon-gold);
+            box-shadow: 0 8px 24px rgba(255, 215, 0, 0.35);
+        }
+
+        .category-icon {
+            font-size: clamp(1.4rem, 3.2vh, 2.2rem);
+            margin-bottom: 4px;
+        }
+
+        .category-title {
+            font-size: clamp(0.88rem, 1.8vh, 1.15rem);
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 6px;
+        }
+
+        .category-price {
+            font-size: 0.85rem;
+            font-weight: 800;
+            color: var(--neon-gold);
+            background: rgba(255, 215, 0, 0.14);
+            padding: 2px 10px;
+            border-radius: 20px;
+        }
+
+        .category-card.played {
+            opacity: 0.28;
+            filter: grayscale(0.8);
+            border-color: rgba(255, 255, 255, 0.12);
+            cursor: default;
+        }
+
+        .board-footer {
+            flex-shrink: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        /* ================= 3. ЕКРАН НА ВЪПРОСА ================= */
+        .question-wrapper {
+            flex: 1;
+            min-height: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .question-card {
+            width: 100%;
+            max-width: 1080px;
+            max-height: 100%;
+            background: linear-gradient(160deg, rgba(31, 16, 82, 0.96), rgba(14, 7, 40, 0.98));
+            border: 3px solid var(--neon-gold);
+            border-radius: 22px;
+            padding: 20px 28px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            overflow: hidden;
+            box-shadow: 0 0 36px rgba(255, 215, 0, 0.2);
+        }
+
+        .question-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .meta-badge {
+            background: rgba(0, 229, 255, 0.15);
+            border: 1px solid var(--neon-blue);
+            color: var(--neon-blue);
+            padding: 5px 14px;
+            border-radius: 25px;
+            font-weight: 800;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+        }
+
+        .meta-value {
+            background: linear-gradient(135deg, #ffd700, #ff9900);
+            color: #160a38;
+            padding: 5px 16px;
+            border-radius: 25px;
+            font-weight: 900;
+            font-size: 1rem;
+        }
+
+        .question-text {
+            font-size: clamp(1.2rem, 2.5vh, 1.85rem);
+            font-weight: 800;
+            line-height: 1.3;
+            text-align: center;
+            flex-shrink: 0;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        @media (max-width: 700px) {
+            .options-grid { grid-template-columns: 1fr; }
+        }
+
+        .option-btn {
+            background: rgba(255, 255, 255, 0.06);
+            border: 2px solid rgba(255, 255, 255, 0.22);
+            border-radius: 14px;
+            padding: 12px 16px;
+            color: #fff;
+            font-size: clamp(0.98rem, 1.9vh, 1.22rem);
+            font-weight: 700;
+            text-align: left;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: all 0.18s ease;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            background: rgba(255, 255, 255, 0.13);
+            border-color: var(--neon-blue);
+        }
+
+        .option-letter {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: rgba(0, 229, 255, 0.2);
+            border: 2px solid var(--neon-blue);
+            color: var(--neon-blue);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            flex-shrink: 0;
+        }
+
+        .option-btn.selected {
+            border-color: var(--neon-gold);
+            background: rgba(255, 215, 0, 0.18);
+            box-shadow: 0 0 18px rgba(255, 215, 0, 0.4);
+        }
+
+        .option-btn.selected .option-letter {
+            background: var(--neon-gold);
+            border-color: var(--neon-gold);
+            color: #160a38;
+        }
+
+        .option-btn.correct {
+            border-color: var(--correct-green) !important;
+            background: rgba(0, 230, 118, 0.22) !important;
+        }
+
+        .option-btn.correct .option-letter {
+            background: var(--correct-green) !important;
+            border-color: var(--correct-green) !important;
+            color: #042111 !important;
+        }
+
+        .option-btn.wrong {
+            border-color: var(--wrong-red) !important;
+            background: rgba(255, 23, 68, 0.22) !important;
+        }
+
+        .option-btn.wrong .option-letter {
+            background: var(--wrong-red) !important;
+            border-color: var(--wrong-red) !important;
+            color: #fff !important;
+        }
+
+        .explanation-box {
+            display: none;
+            background: rgba(0, 230, 118, 0.1);
+            border: 2px solid var(--correct-green);
+            border-radius: 12px;
+            padding: 10px 16px;
+            font-size: 0.96rem;
+            line-height: 1.4;
+            color: #e8fff2;
+        }
+
+        .explanation-box.show { display: block; }
+
+        .question-actions {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            flex-shrink: 0;
+        }
+
+        /* ================= 4. ФИНАЛЕН РУНД ================= */
+        .final-bets-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .bet-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 16px;
+            padding: 14px;
+            text-align: center;
+        }
+
+        .bet-card.team-1 { border-color: var(--neon-blue); }
+        .bet-card.team-2 { border-color: var(--neon-purple); }
+
+        .bet-current-score {
+            font-size: 1.45rem;
+            font-weight: 900;
+            color: var(--neon-gold);
+            margin: 4px 0 8px;
+        }
+
+        .final-pick-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        .final-team-picker {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 10px;
+            border: 2px solid rgba(255, 255, 255, 0.16);
+        }
+
+        .picker-btns {
+            display: flex;
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        .pick-chip {
+            flex: 1;
+            padding: 7px;
+            border-radius: 8px;
+            border: 2px solid rgba(255, 255, 255, 0.25);
+            background: rgba(0, 0, 0, 0.35);
+            color: #fff;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .pick-chip.active {
+            background: var(--neon-gold);
+            border-color: var(--neon-gold);
+            color: #160a38;
+        }
+
+        .winner-banner {
+            display: none;
+            text-align: center;
+            padding: 12px 18px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.24), rgba(179, 102, 255, 0.24));
+            border: 2px solid var(--neon-gold);
+        }
+
+        .winner-banner.show { display: block; }
+        .winner-title { font-size: 1.6rem; font-weight: 900; color: var(--neon-gold); }
+
+        /* ================= 5. МОДАЛНИ ПРОЗОРЦИ (АДМИН, РЕДАКТОР, PARSER) ================= */
+        .modal-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(4, 2, 14, 0.82);
+            backdrop-filter: blur(6px);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+        }
+
+        .modal-box {
+            width: 100%;
+            max-width: 1040px;
+            max-height: 90vh;
+            background: linear-gradient(160deg, #1a0d42, #0d0626);
+            border: 2px solid var(--neon-blue);
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
+        }
+
+        .modal-box.small {
+            max-width: 440px;
+            border-color: var(--neon-gold);
+        }
+
+        .modal-header {
+            padding: 14px 22px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-shrink: 0;
+        }
+
+        .modal-header h2 {
+            font-size: 1.25rem;
+            color: var(--neon-gold);
+        }
+
+        .modal-body {
+            padding: 18px 22px;
+            overflow-y: auto;
+            flex: 1;
+        }
+
+        .tabs-row {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 8px 16px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.06);
+            color: #fff;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .tab-btn.active {
+            background: var(--neon-blue);
+            color: #050210;
+            border-color: var(--neon-blue);
+        }
+
+        .tab-panel { display: none; }
+        .tab-panel.active { display: block; }
+
+        .editor-grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 12px;
+        }
+
+        .cat-rename-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 10px;
+        }
+
+        .cat-rename-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.04);
+            padding: 8px 10px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .list-box {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .q-item {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 12px;
+            padding: 10px 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .q-item-meta { font-size: 0.78rem; color: var(--neon-blue); font-weight: 700; }
+        .q-item-text { font-size: 0.95rem; font-weight: 700; margin: 2px 0; }
+        .q-item-ans { font-size: 0.85rem; color: var(--correct-green); }
+
+        /* Toast уведомление */
+        .toast {
+            position: fixed;
+            bottom: 18px;
+            left: 50%;
+            transform: translateX(-50%) translateY(90px);
+            background: #1a0d47;
+            border: 2px solid var(--neon-gold);
+            color: #fff;
+            padding: 10px 24px;
+            border-radius: 40px;
+            font-weight: 700;
+            z-index: 2000;
+            transition: transform 0.25s ease;
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.6);
+        }
+
+        .toast.show { transform: translateX(-50%) translateY(0); }
+
+        .pass-wrap {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .pass-wrap input { padding-right: 44px; }
+
+        .pass-eye {
+            position: absolute;
+            right: 10px;
+            background: none;
+            border: none;
+            color: #fff;
+            cursor: pointer;
+            font-size: 1.1rem;
+        }
+    </style>
+</head>
+<body>
+    <canvas id="confetti-canvas"></canvas>
+
+    <div class="app-shell">
+        <!-- ГОРНА ЛЕНТА -->
+        <header class="top-bar">
+            <div class="top-bar-left">
+                <button id="btn-home-top" class="icon-btn" style="display:none;" onclick="goToHome()">🏠 Начало</button>
+                <span class="admin-badge">🛡️ Админ режим</span>
+            </div>
+            <div class="top-bar-right">
+                <button id="btn-mode-toggle" class="icon-btn" onclick="toggleScoreUnit()">💶 Режим: Евро (€)</button>
+                <button id="btn-sound-toggle" class="icon-btn" onclick="toggleSound()">🔊 Звук: ВКЛ</button>
+                <button id="btn-admin-panel" class="icon-btn admin-only admin-active" onclick="openAdminModal()">⚙️ Редактор</button>
+                <button id="btn-admin-logout" class="icon-btn admin-only" onclick="logoutAdmin()">🚪 Изход</button>
+                <button id="btn-admin-login" class="icon-btn" onclick="openLoginModal()">🔒 Администратор</button>
+            </div>
+        </header>
+
+        <!-- ОБЩ SCOREBOARD -->
+        <div id="shared-scoreboard" class="scoreboard">
+            <div id="panel-team-1" class="score-panel team-1 active-turn">
+                <div class="turn-pill">На ход</div>
+                <div class="score-info" onclick="setActiveTeam(0)" title="Кликни за смяна на хода">
+                    <div id="display-team1-name" class="score-team-name">Отбор 1</div>
+                    <div id="display-team1-captains" class="score-captains">Участници 1</div>
+                </div>
+                <div class="score-right">
+                    <div id="display-team1-score" class="score-value">0 €</div>
+                    <div class="score-adjust">
+                        <button class="mini-btn" onclick="adjustScore(0, 50)">+</button>
+                        <button class="mini-btn" onclick="adjustScore(0, -50)">−</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="round-badge">
+                <div id="display-round-name" class="round-label">Кръг 1</div>
+                <div id="display-round-value" class="round-value">100 €</div>
+            </div>
+
+            <div id="panel-team-2" class="score-panel team-2">
+                <div class="turn-pill">На ход</div>
+                <div class="score-info" onclick="setActiveTeam(1)" title="Кликни за смяна на хода">
+                    <div id="display-team2-name" class="score-team-name">Отбор 2</div>
+                    <div id="display-team2-captains" class="score-captains">Участници 2</div>
+                </div>
+                <div class="score-right">
+                    <div id="display-team2-score" class="score-value">0 €</div>
+                    <div class="score-adjust">
+                        <button class="mini-btn" onclick="adjustScore(1, 50)">+</button>
+                        <button class="mini-btn" onclick="adjustScore(1, -50)">−</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 1. НАЧАЛЕН ЕКРАН -->
+        <section id="screen-setup" class="screen active">
+            <div class="setup-container">
+                <div>
+                    <div class="logo-badge">
+                        <div class="logo-title">КОЙ ДА ЗНАЕ?</div>
+                    </div>
+                    <div class="logo-subtitle">Икономическо издание • Ученическо куиз шоу</div>
+                </div>
+
+                <div class="setup-teams">
+                    <div class="team-card team-1">
+                        <h2>⚡ Отбор 1</h2>
+                        <div class="form-group">
+                            <label for="input-team1-name">Име на отбора</label>
+                            <input id="input-team1-name" class="form-control" type="text" value="Инвеститори">
+                        </div>
+                        <div class="form-group">
+                            <label for="input-team1-captains">Участници</label>
+                            <input id="input-team1-captains" class="form-control" type="text" value="Ученически отбор 1">
+                        </div>
+                    </div>
+
+                    <div class="team-card team-2">
+                        <h2>🚀 Отбор 2</h2>
+                        <div class="form-group">
+                            <label for="input-team2-name">Име на отбора</label>
+                            <input id="input-team2-name" class="form-control" type="text" value="Предприемачи">
+                        </div>
+                        <div class="form-group">
+                            <label for="input-team2-captains">Участници</label>
+                            <input id="input-team2-captains" class="form-control" type="text" value="Ученически отбор 2">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mode-switch-row">
+                    <button id="btn-unit-eur" class="btn btn-blue" onclick="setScoreUnit('eur')">💶 Игра в Евро (€)</button>
+                    <button id="btn-unit-pts" class="btn btn-outline" onclick="setScoreUnit('pts')">🏅 Игра в Точки (т.)</button>
+                </div>
+
+                <button class="btn btn-gold" style="padding: 14px 44px; font-size: 1.2rem;" onclick="startGame()">▶ ЗАПОЧНИ ИГРАТА</button>
+            </div>
+        </section>
+
+        <!-- 2. ТАБЛО С 12 КАТЕГОРИИ (4x3) -->
+        <section id="screen-board" class="screen">
+            <div id="categories-grid" class="board-grid"></div>
+            <div class="board-footer">
+                <button id="btn-switch-round" class="btn btn-blue" onclick="toggleRound()">🔄 Към Кръг 2 (200 €)</button>
+                <button class="btn btn-pink" onclick="openFinalRound()">🏆 КЪМ ФИНАЛА</button>
+                <button class="btn btn-outline" onclick="resetCurrentGame()">♻️ Нова игра</button>
+            </div>
+        </section>
+
+        <!-- 3. ЕКРАН НА ВЪПРОСА -->
+        <section id="screen-question" class="screen">
+            <div class="question-wrapper">
+                <div class="question-card">
+                    <div class="question-meta">
+                        <div id="q-category-badge" class="meta-badge">Категория</div>
+                        <div id="q-value-badge" class="meta-value">100 €</div>
+                    </div>
+
+                    <div id="q-text" class="question-text">Въпрос...</div>
+                    <div id="q-options" class="options-grid"></div>
+
+                    <div id="q-explanation" class="explanation-box">
+                        <strong style="color: var(--correct-green);">💡 Любопитен факт: </strong>
+                        <span id="q-explanation-text"></span>
+                    </div>
+
+                    <div class="question-actions">
+                        <button id="btn-check-answer" class="btn btn-gold" onclick="checkAnswer()" disabled>✔ ПРОВЕРИ ОТГОВОРА</button>
+                        <button id="btn-back-board" class="btn btn-blue" onclick="backToBoard(true)" style="display:none;">↩ КЪМ ТАБЛОТО</button>
+                        <button class="btn btn-outline" onclick="backToBoard(false)">Отказ</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. ФИНАЛЕН РУНД -->
+        <section id="screen-final" class="screen">
+            <div class="question-wrapper">
+                <div class="question-card" style="border-color: var(--neon-pink);">
+                    <div class="question-meta">
+                        <div class="meta-badge" style="border-color: var(--neon-pink); color: var(--neon-pink);">🏆 ФИНАЛЕН РУНД • ЗАЛОЗИ</div>
+                        <button class="btn btn-outline" style="padding: 5px 14px; font-size: 0.85rem;" onclick="backToBoard(false)">↩ Табло</button>
+                    </div>
+
+                    <!-- Фаза 1: Залози -->
+                    <div id="final-bets-phase" style="display:flex; flex-direction:column; gap:14px;">
+                        <div class="question-text">Направете своите залози!</div>
+                        <div class="final-bets-grid">
+                            <div class="bet-card team-1">
+                                <h3 id="final-bet-team1-name" style="color: var(--neon-blue);">Отбор 1</h3>
+                                <div id="final-bet-team1-score" class="bet-current-score">0 €</div>
+                                <label id="label-bet-1" for="input-bet-1" style="font-size:0.85rem; color:var(--text-muted);">Залог (€)</label>
+                                <input id="input-bet-1" class="form-control" type="number" min="0" value="0" style="text-align:center; font-size:1.2rem; font-weight:800; margin-top:4px;">
+                            </div>
+                            <div class="bet-card team-2">
+                                <h3 id="final-bet-team2-name" style="color: var(--neon-purple);">Отбор 2</h3>
+                                <div id="final-bet-team2-score" class="bet-current-score">0 €</div>
+                                <label id="label-bet-2" for="input-bet-2" style="font-size:0.85rem; color:var(--text-muted);">Залог (€)</label>
+                                <input id="input-bet-2" class="form-control" type="number" min="0" value="0" style="text-align:center; font-size:1.2rem; font-weight:800; margin-top:4px;">
+                            </div>
+                        </div>
+                        <div class="question-actions">
+                            <button class="btn btn-gold" onclick="showFinalQuestion()">🔥 ПОКАЖИ ФИНАЛНИЯ ВЪПРОС</button>
+                        </div>
+                    </div>
+
+                    <!-- Фаза 2: Финален въпрос -->
+                    <div id="final-question-phase" style="display:none; flex-direction:column; gap:12px;">
+                        <div id="final-q-text" class="question-text">Финален въпрос...</div>
+                        <div id="final-q-options" class="options-grid"></div>
+
+                        <div class="final-pick-row">
+                            <div class="final-team-picker">
+                                <div id="picker-team1-label" style="color: var(--neon-blue); font-weight:800; font-size:0.9rem;">Отбор 1</div>
+                                <div id="picker-team1-btns" class="picker-btns"></div>
+                            </div>
+                            <div class="final-team-picker">
+                                <div id="picker-team2-label" style="color: var(--neon-purple); font-weight:800; font-size:0.9rem;">Отбор 2</div>
+                                <div id="picker-team2-btns" class="picker-btns"></div>
+                            </div>
+                        </div>
+
+                        <div id="final-explanation" class="explanation-box">
+                            <strong style="color: var(--correct-green);">💡 Любопитен факт: </strong>
+                            <span id="final-explanation-text"></span>
+                        </div>
+
+                        <div id="winner-banner" class="winner-banner">
+                            <div id="winner-title" class="winner-title">ПОБЕДИТЕЛ!</div>
+                            <div id="winner-subtitle" style="font-size:1.05rem;"></div>
+                        </div>
+
+                        <div class="question-actions">
+                            <button id="btn-check-final" class="btn btn-gold" onclick="checkFinalAnswer()" disabled>🏆 РАЗКРИЙ ПОБЕДИТЕЛЯ</button>
+                            <button class="btn btn-outline" onclick="openFinalRound()">🔁 Друг финал</button>
+                            <button class="btn btn-blue" onclick="goToHome()">🏠 Начало</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- МОДАЛЕН ПРОЗОРЕЦ ЗА ВХОД НА АДМИНИСТРАТОР -->
+    <div id="modal-login" class="modal-backdrop">
+        <div class="modal-box small">
+            <div class="modal-header">
+                <h2>🔒 Вход за администратор</h2>
+                <button class="icon-btn" onclick="closeLoginModal()">✖</button>
+            </div>
+            <div class="modal-body">
+                <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:12px;">
+                    Въведете администраторската парола (по подразбиране: <strong>1234</strong>).
+                </p>
+                <div class="form-group">
+                    <label for="admin-pass-input">Парола</label>
+                    <div class="pass-wrap">
+                        <input id="admin-pass-input" class="form-control" type="password" placeholder="Въведете парола..." onkeydown="if(event.key==='Enter') submitAdminLogin()">
+                        <button class="pass-eye" type="button" onclick="togglePassVisibility('admin-pass-input', this)">👁️</button>
+                    </div>
+                </div>
+                <div id="login-error" style="color:var(--wrong-red); font-size:0.85rem; margin:8px 0; display:none;">Грешна парола!</div>
+                <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:14px;">
+                    <button class="btn btn-outline" style="padding:8px 16px; font-size:0.9rem;" onclick="closeLoginModal()">Отказ</button>
+                    <button class="btn btn-gold" style="padding:8px 20px; font-size:0.9rem;" onclick="submitAdminLogin()">Вход</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- МОДАЛЕН ПРОЗОРЕЦ: АДМИН ПАНЕЛ (РЕДАКТОР, PARSER, JSON, ПАРОЛА) -->
+    <div id="modal-admin" class="modal-backdrop">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h2>⚙️ Администраторски панел</h2>
+                <button class="icon-btn" onclick="closeAdminModal()">✖ Затвори</button>
+            </div>
+            <div class="modal-body">
+                <div class="tabs-row">
+                    <button class="tab-btn active" onclick="switchAdminTab('tab-questions', this)">❓ Въпроси</button>
+                    <button class="tab-btn" onclick="switchAdminTab('tab-categories', this)">🗂️ Категории</button>
+                    <button class="tab-btn" onclick="switchAdminTab('tab-parser', this)">📄 Smart Text Parser</button>
+                    <button class="tab-btn" onclick="switchAdminTab('tab-settings', this)">💾 JSON и Парола</button>
+                </div>
+
+                <!-- ТАБ 1: ВЪПРОСИ -->
+                <div id="tab-questions" class="tab-panel active">
+                    <div style="background:rgba(255,255,255,0.04); padding:14px; border-radius:14px; margin-bottom:16px;">
+                        <h3 id="editor-form-title" style="color:var(--neon-blue); margin-bottom:10px;">Добави нов въпрос</h3>
+                        <input type="hidden" id="edit-q-id" value="">
+                        <div class="editor-grid-2">
+                            <div class="form-group">
+                                <label>Категория</label>
+                                <select id="edit-category" class="form-control"></select>
+                            </div>
+                            <div class="form-group">
+                                <label>Верен отговор</label>
+                                <select id="edit-correct" class="form-control">
+                                    <option value="0">А</option>
+                                    <option value="1">Б</option>
+                                    <option value="2">В</option>
+                                    <option value="3">Г (ако има 4-ти)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group" style="margin-top:8px;">
+                            <label>Текст на въпроса</label>
+                            <input id="edit-question" class="form-control" type="text" placeholder="Въведете въпроса...">
+                        </div>
+                        <div class="editor-grid-2" style="margin-top:8px;">
+                            <input id="edit-opt-0" class="form-control" type="text" placeholder="Вариант А *">
+                            <input id="edit-opt-1" class="form-control" type="text" placeholder="Вариант Б *">
+                            <input id="edit-opt-2" class="form-control" type="text" placeholder="Вариант В *">
+                            <input id="edit-opt-3" class="form-control" type="text" placeholder="Вариант Г (по избор)">
+                        </div>
+                        <div class="form-group" style="margin-top:8px;">
+                            <label>Любопитен факт / обяснение</label>
+                            <input id="edit-explanation" class="form-control" type="text" placeholder="Кратко обяснение...">
+                        </div>
+                        <div style="display:flex; gap:10px; margin-top:10px;">
+                            <button class="btn btn-gold" style="padding:8px 20px; font-size:0.9rem;" onclick="saveQuestion()">💾 Запази</button>
+                            <button class="btn btn-outline" style="padding:8px 16px; font-size:0.9rem;" onclick="clearEditorForm()">Изчисти</button>
+                        </div>
+                    </div>
+
+                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+                        <select id="filter-category" class="form-control" style="max-width:280px;" onchange="renderQuestionsList()"></select>
+                        <span id="questions-count" style="color:var(--text-muted); font-size:0.9rem;"></span>
+                    </div>
+                    <div id="questions-list" class="list-box"></div>
+                </div>
+
+                <!-- ТАБ 2: КАТЕГОРИИ -->
+                <div id="tab-categories" class="tab-panel">
+                    <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:12px;">Преименувайте икономическите категории по ваш избор:</p>
+                    <div id="cat-rename-grid" class="cat-rename-grid"></div>
+                    <div style="margin-top:14px;">
+                        <button class="btn btn-gold" style="padding:8px 22px; font-size:0.9rem;" onclick="saveCategories()">💾 Запази имената на категориите</button>
+                    </div>
+                </div>
+
+                <!-- ТАБ 3: SMART TEXT PARSER -->
+                <div id="tab-parser" class="tab-panel">
+                    <div class="editor-grid-2" style="margin-bottom:10px;">
+                        <div class="form-group">
+                            <label>Режим на извличане</label>
+                            <select id="parser-mode" class="form-control">
+                                <option value="structured">Разпознаване на готови въпроси (А/Б/В + Верен:)</option>
+                                <option value="auto">Автоматично генериране от учебен текст</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Категория за добавяне</label>
+                            <select id="parser-category" class="form-control"></select>
+                        </div>
+                    </div>
+
+                    <div class="form-group" style="margin-bottom:10px;">
+                        <label>Качете файл (.txt / .md) или поставете текст по-долу:</label>
+                        <input id="parser-file" type="file" accept=".txt,.md" class="form-control" onchange="handleParserFile(event)">
+                    </div>
+
+                    <textarea id="parser-text" class="form-control" rows="6" placeholder="Поставете текст тук...
+Пример за готови въпроси:
+Какво е инфлация?
+А) Спад на цените
+Б) Повишаване на общото ниво на цените
+В) Увеличаване на износа
+Верен: Б"></textarea>
+
+                    <div style="display:flex; gap:10px; margin:12px 0; flex-wrap:wrap;">
+                        <button class="btn btn-purple" style="padding:8px 20px; font-size:0.9rem;" onclick="runSmartParser()">✨ Анализирай текста</button>
+                        <button id="btn-import-parsed" class="btn btn-gold" style="padding:8px 20px; font-size:0.9rem; display:none;" onclick="addParsedQuestions()">➕ Добави избраните в играта</button>
+                    </div>
+
+                    <div id="parser-preview" class="list-box"></div>
+                </div>
+
+                <!-- ТАБ 4: JSON И ПАРОЛА -->
+                <div id="tab-settings" class="tab-panel">
+                    <div style="display:flex; flex-wrap:wrap; gap:12px; margin-bottom:20px;">
+                        <button class="btn btn-blue" style="padding:10px 20px; font-size:0.9rem;" onclick="exportDataJSON()">⬇ Експорт на базата (JSON)</button>
+                        <label class="btn btn-purple" style="padding:10px 20px; font-size:0.9rem; cursor:pointer;">
+                            ⬆ Импорт на базата (JSON)
+                            <input type="file" accept=".json" style="display:none;" onchange="importDataJSON(event)">
+                        </label>
+                        <button class="btn btn-outline" style="padding:10px 20px; font-size:0.9rem;" onclick="resetToDefaults()">↺ Върни стандартните въпроси</button>
+                    </div>
+
+                    <div style="background:rgba(255,255,255,0.04); padding:16px; border-radius:14px; max-width:460px;">
+                        <h3 style="color:var(--neon-gold); margin-bottom:10px;">🔑 Смяна на администраторска парола</h3>
+                        <div class="form-group">
+                            <label for="new-admin-pass">Нова парола</label>
+                            <div class="pass-wrap">
+                                <input id="new-admin-pass" class="form-control" type="password" placeholder="Въведете нова парола...">
+                                <button class="pass-eye" type="button" onclick="togglePassVisibility('new-admin-pass', this)">👁️</button>
+                            </div>
+                        </div>
+                        <button class="btn btn-gold" style="padding:8px 20px; font-size:0.9rem; margin-top:10px;" onclick="changeAdminPassword()">Запази паролата</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast" class="toast">Съобщение</div>
+
+    <script>
+        /* =========================================================
+           1. СТАНДАРТНИ ДАННИ (12 КАТЕГОРИИ + 24 ВЪПРОСА + 3 ФИНАЛНИ)
+           ========================================================= */
+        const DEFAULT_CATEGORIES = [
+            { id: 'macro', name: 'Макроикономика', icon: '📈' },
+            { id: 'micro', name: 'Микроикономика', icon: '⚖️' },
+            { id: 'finance', name: 'Финанси', icon: '💰' },
+            { id: 'marketing', name: 'Маркетинг', icon: '🎯' },
+            { id: 'accounting', name: 'Счетоводство', icon: '📒' },
+            { id: 'management', name: 'Мениджмънт', icon: '👔' },
+            { id: 'taxes', name: 'Данъци и бюджет', icon: '🏛️' },
+            { id: 'global', name: 'Световна икономика', icon: '🌍' },
+            { id: 'entrepreneur', name: 'Предприемачество', icon: '🚀' },
+            { id: 'banks', name: 'Банки и кредит', icon: '🏦' },
+            { id: 'markets', name: 'Пазари и цени', icon: '🏷️' },
+            { id: 'history', name: 'Икономическа история', icon: '📜' },
+            { id: 'final', name: 'Финални въпроси', icon: '⭐' }
+        ];
+
+        const DEFAULT_QUESTIONS = [
+            // 1. Макроикономика
+            { id: 1, categoryId: 'macro', question: 'Какво измерва Брутният вътрешен продукт (БВП)?', options: ['Общата стойност на стоките и услугите в страната за период', 'Общия размер на спестяванията на гражданите', 'Само стойността на износа'], correct: 0, explanation: 'БВП е основният измерител за мащаба и растежа на една национална икономика.' },
+            { id: 2, categoryId: 'macro', question: 'Как се нарича трайното повишаване на общото равнище на цените?', options: ['Дефлация', 'Инфлация', 'Стагнация'], correct: 1, explanation: 'Инфлацията намалява покупателната способност на парите.' },
+            // 2. Микроикономика
+            { id: 3, categoryId: 'micro', question: 'Какво обикновено се случва с търсенето на дадена стока при повишаване на цената ѝ?', options: ['Намалява', 'Увеличава се', 'Не се променя'], correct: 0, explanation: 'Според закона за търсенето между цената и търсеното количество има обратна зависимост.' },
+            { id: 4, categoryId: 'micro', question: 'Какво означава „алтернативен разход“?', options: ['Разход за реклама', 'Стойността на най-добрата пропусната възможност', 'Допълнителен данък'], correct: 1, explanation: 'Всеки избор в икономиката има цена – това, от което се отказваме.' },
+            // 3. Финанси
+            { id: 5, categoryId: 'finance', question: 'Кой от следните инструменти представлява дял от собствеността в компания?', options: ['Акция', 'Облигация', 'Депозит'], correct: 0, explanation: 'Притежателят на акция е акционер и може да получава дивидент.' },
+            { id: 6, categoryId: 'finance', question: 'Какво означава диверсификация на инвестициите?', options: ['Влагане на всички пари в една фирма', 'Разпределяне на риска между различни активи', 'Изтегляне на всички спестявания'], correct: 1, explanation: 'Поговорката гласи: „Не слагай всички яйца в една кошница“.' },
+            // 4. Маркетинг
+            { id: 7, categoryId: 'marketing', question: 'Кои са класическите „4P“ на маркетинговия микс?', options: ['Продукт, Цена, Място, Промоция', 'Печалба, План, Персонал, Права', 'Пазар, Потребител, Процент, Пакет'], correct: 0, explanation: 'На английски: Product, Price, Place, Promotion.' },
+            { id: 8, categoryId: 'marketing', question: 'Какво е основната цел на брандирането?', options: ['Да увеличи данъците', 'Да направи продукта разпознаваем и предпочитан', 'Да намали качеството'], correct: 1, explanation: 'Силната марка изгражда доверие и лоялност у клиентите.' },
+            // 5. Счетоводство
+            { id: 9, categoryId: 'accounting', question: 'Как се нарича основното счетоводно уравнение?', options: ['Активи = Пасиви + Собствен капитал', 'Приходи = Данъци + Печалба', 'Разходи = Активи − Кредити'], correct: 0, explanation: 'Балансът винаги трябва да е уравновесен между двете страни.' },
+            { id: 10, categoryId: 'accounting', question: 'Кое от следните е пример за актив на фирмата?', options: ['Банков заем', 'Сграда и машини', 'Неплатени заплати'], correct: 1, explanation: 'Активите са ресурси, които носят бъдеща икономическа изгода.' },
+            // 6. Мениджмънт
+            { id: 11, categoryId: 'management', question: 'Какво означава буквата „S“ в SWOT анализа?', options: ['Силни страни (Strengths)', 'Стратегия (Strategy)', 'Продажби (Sales)'], correct: 0, explanation: 'SWOT включва Силни страни, Слаби страни, Възможности и Заплахи.' },
+            { id: 12, categoryId: 'management', question: 'Кой е първият етап в управленския процес?', options: ['Контрол', 'Планиране', 'Мотивиране'], correct: 1, explanation: 'Без ясен план и цели управлението няма посока.' },
+            // 7. Данъци и бюджет
+            { id: 13, categoryId: 'taxes', question: 'Кой от следните данъци е косвен данък?', options: ['Данък добавена стойност (ДДС)', 'Данък върху доходите', 'Данък печалба'], correct: 0, explanation: 'Косвените данъци са включени в цената на стоките и услугите.' },
+            { id: 14, categoryId: 'taxes', question: 'Какво е бюджетен дефицит?', options: ['Когато приходите са повече от разходите', 'Когато разходите надвишават приходите', 'Когато няма инфлация'], correct: 1, explanation: 'При дефицит държавата обикновено финансира разликата чрез дълг.' },
+            // 8. Световна икономика
+            { id: 15, categoryId: 'global', question: 'Какво означава валутният термин „експорт“?', options: ['Внос на стоки', 'Износ на стоки и услуги в чужбина', 'Обмяна на валута'], correct: 1, explanation: 'Износът носи приходи в чуждестранна валута за страната.' },
+            { id: 16, categoryId: 'global', question: 'Коя организация следи за стабилността на световната валутна система?', options: ['Международен валутен фонд (МВФ)', 'Световна здравна организация', 'ЮНЕСКО'], correct: 0, explanation: 'МВФ подпомага държави с финансови затруднения и насърчава сътрудничеството.' },
+            // 9. Предприемачество
+            { id: 17, categoryId: 'entrepreneur', question: 'Какво е „стартъп“?', options: ['Голяма държавна банка', 'Млада иновативна компания с потенциал за бърз растеж', 'Вид счетоводен отчет'], correct: 1, explanation: 'Стартъпите често предлагат ново технологично решение или бизнес модел.' },
+            { id: 18, categoryId: 'entrepreneur', question: 'За какво служи бизнес планът?', options: ['Да описва целите, пазара и финансовите прогнози', 'Да замества трудовия договор', 'Да изчислява само ДДС'], correct: 0, explanation: 'Бизнес планът е пътната карта на всяко начинание и привлича инвеститори.' },
+            // 10. Банки и кредит
+            { id: 19, categoryId: 'banks', question: 'Как се нарича цената, която плащаме за използването на заемни пари?', options: ['Дивидент', 'Лихва', 'Комисионна за карта'], correct: 1, explanation: 'Лихвата се изразява като процент от главницата за определен период.' },
+            { id: 20, categoryId: 'banks', question: 'Коя институция в България е централна банка?', options: ['Българска народна банка (БНБ)', 'Министерство на икономиката', 'Национална агенция за приходите'], correct: 0, explanation: 'БНБ регулира банковата система и следи за финансовата стабилност.' },
+            // 11. Пазари и цени
+            { id: 21, categoryId: 'markets', question: 'Как се нарича пазар с един-единствен продавач на дадена стока?', options: ['Олигопол', 'Монопол', 'Свободна конкуренция'], correct: 1, explanation: 'При монопола липсва конкуренция, което дава силен контрол върху цената.' },
+            { id: 22, categoryId: 'markets', question: 'Какво е „равновесна цена“?', options: ['Най-високата цена на пазара', 'Цената, при която търсеното и предлаганото количество съвпадат', 'Цената без данъци'], correct: 1, explanation: 'При равновесната цена няма нито излишък, нито недостиг.' },
+            // 12. Икономическа история
+            { id: 23, categoryId: 'history', question: 'Кой е авторът на прочутия труд „Богатството на народите“ (1776 г.)?', options: ['Адам Смит', 'Джон Мейнард Кейнс', 'Карл Маркс'], correct: 0, explanation: 'Адам Смит е наричан „бащата на съвременната икономика“.' },
+            { id: 24, categoryId: 'history', question: 'Как се нарича световната икономическа криза, започнала през 1929 г.?', options: ['Голямата депресия', 'Златният стандарт', 'Индустриалната революция'], correct: 0, explanation: 'Тя започва с краха на фондовата борса в Ню Йорк през октомври 1929 г.' },
+            // Финални въпроси
+            { id: 25, categoryId: 'final', question: 'Каква е основната разлика между реалния и номиналния БВП?', options: ['Реалният отчита ефекта на инфлацията', 'Номиналният не включва услугите', 'Няма никаква разлика'], correct: 0, explanation: 'Реалният БВП показва истинския ръст на производството, без да се изкривява от цените.' },
+            { id: 26, categoryId: 'final', question: 'Какво представлява „невидимата ръка на пазара“ според Адам Смит?', options: ['Държавен контрол на цените', 'Саморегулирането на пазара чрез личния интерес и конкуренцията', 'Забраната на вноса'], correct: 1, explanation: 'Когато хората и фирмите преследват своя интерес в конкурентна среда, ресурсите се насочват ефективно.' },
+            { id: 27, categoryId: 'final', question: 'Кой от следните показатели измерва неравенството в разпределението на доходите?', options: ['Коефициент на Джини', 'Индекс на потребителските цени', 'Основен лихвен процент'], correct: 0, explanation: 'Стойността му е между 0 (пълно равенство) и 1 (пълно неравенство).' }
+        ];
+
+        const KEY_CATEGORIES = 'kdz_econ_categories_v3';
+        const KEY_QUESTIONS = 'kdz_econ_questions_v3';
+        const KEY_PASS = 'kdz_econ_admin_pass_v3';
+        const KEY_UNIT = 'kdz_econ_score_unit_v3';
+        const LETTERS = ['А', 'Б', 'В', 'Г'];
+
+        /* =========================================================
+           2. СЪСТОЯНИЕ НА ПРИЛОЖЕНИЕТО
+           ========================================================= */
+        let categories = loadJson(KEY_CATEGORIES, DEFAULT_CATEGORIES);
+        let questions = loadJson(KEY_QUESTIONS, DEFAULT_QUESTIONS);
+        let adminPassword = localStorage.getItem(KEY_PASS) || '1234';
+        let scoreUnit = localStorage.getItem(KEY_UNIT) || 'eur';
+        let isAdmin = false;
+        let soundEnabled = true;
+        let audioCtx = null;
+        let parsedCandidates = [];
+
+        const state = {
+            teams: [
+                { name: 'Инвеститори', captains: 'Ученически отбор 1', score: 0 },
+                { name: 'Предприемачи', captains: 'Ученически отбор 2', score: 0 }
+            ],
+            activeTeam: 0,
+            round: 1,
+            playedCategories: [],
+            usedQuestionIds: [],
+            currentCategory: null,
+            currentQuestion: null,
+            selectedOption: null,
+            answerChecked: false,
+            finalQuestion: null,
+            finalBets: [0, 0],
+            finalPicks: [null, null],
+            finalChecked: false
+        };
+
+        /* =========================================================
+           3. ПОМОЩНИ ФУНКЦИИ И ЗВУКОВИ ЕФЕКТИ (Web Audio API)
+           ========================================================= */
+        function loadJson(key, fallback) {
+            try {
+                const raw = localStorage.getItem(key);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+                }
+            } catch (e) {}
+            return JSON.parse(JSON.stringify(fallback));
+        }
+
+        function saveJson(key, data) {
+            try {
+                localStorage.setItem(key, JSON.stringify(data));
+            } catch (e) {}
+        }
+
+        function showToast(msg) {
+            const t = document.getElementById('toast');
+            t.textContent = msg;
+            t.classList.add('show');
+            setTimeout(() => t.classList.remove('show'), 2500);
+        }
+
+        function formatScore(val) {
+            return scoreUnit === 'pts' ? `${val} т.` : `${val} €`;
+        }
+
+        function getRoundValue() {
+            return state.round === 1 ? 100 : 200;
+        }
+
+        function getAudioCtx() {
+            if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+            return audioCtx;
+        }
+
+        function playTone(freq, dur, type = 'sine', delay = 0, vol = 0.14) {
+            if (!soundEnabled) return;
+            try {
+                const ctx = getAudioCtx();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, ctx.currentTime + delay);
+                gain.gain.setValueAtTime(vol, ctx.currentTime + delay);
+                gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + dur);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start(ctx.currentTime + delay);
+                osc.stop(ctx.currentTime + delay + dur);
+            } catch (e) {}
+        }
+
+        const SFX = {
+            click: () => playTone(520, 0.08, 'triangle', 0, 0.12),
+            select: () => playTone(660, 0.12, 'sine', 0, 0.14),
+            correct: () => {
+                playTone(523.25, 0.16, 'triangle', 0, 0.16);
+                playTone(659.25, 0.16, 'triangle', 0.11, 0.16);
+                playTone(783.99, 0.28, 'triangle', 0.22, 0.18);
+            },
+            wrong: () => {
+                playTone(250, 0.25, 'sawtooth', 0, 0.13);
+                playTone(190, 0.4, 'sawtooth', 0.2, 0.14);
+            },
+            fanfare: () => {
+                [523.25, 659.25, 783.99, 1046.5, 783.99, 1046.5].forEach((n, i) => {
+                    playTone(n, 0.3, 'triangle', i * 0.11, 0.18);
+                });
+            }
+        };
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            document.getElementById('btn-sound-toggle').textContent = soundEnabled ? '🔊 Звук: ВКЛ' : '🔇 Звук: ИЗКЛ';
+            if (soundEnabled) SFX.click();
+        }
+
+        /* =========================================================
+           4. РЕЖИМ ЕВРО (€) / ТОЧКИ (т.)
+           ========================================================= */
+        function setScoreUnit(unit, silent = false) {
+            scoreUnit = unit === 'pts' ? 'pts' : 'eur';
+            localStorage.setItem(KEY_UNIT, scoreUnit);
+
+            document.getElementById('btn-unit-eur').className = scoreUnit === 'eur' ? 'btn btn-blue' : 'btn btn-outline';
+            document.getElementById('btn-unit-pts').className = scoreUnit === 'pts' ? 'btn btn-blue' : 'btn btn-outline';
+            document.getElementById('btn-mode-toggle').textContent = scoreUnit === 'pts' ? '🏅 Режим: Точки (т.)' : '💶 Режим: Евро (€)';
+            document.getElementById('label-bet-1').textContent = scoreUnit === 'pts' ? 'Залог (т.)' : 'Залог (€)';
+            document.getElementById('label-bet-2').textContent = scoreUnit === 'pts' ? 'Залог (т.)' : 'Залог (€)';
+
+            updateScoreboard();
+            if (document.getElementById('screen-board').classList.contains('active')) renderBoard();
+            if (document.getElementById('screen-question').classList.contains('active')) {
+                document.getElementById('q-value-badge').textContent = formatScore(getRoundValue());
+            }
+            if (!silent) SFX.click();
+        }
+
+        function toggleScoreUnit() {
+            setScoreUnit(scoreUnit === 'eur' ? 'pts' : 'eur');
+            showToast(scoreUnit === 'pts' ? 'Режим: Точки (т.)' : 'Режим: Евро (€)');
+        }
+
+        /* =========================================================
+           5. НАВИГАЦИЯ И ОСНОВНА ИГРА
+           ========================================================= */
+        function showScreen(id) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            const showHeader = (id === 'screen-board' || id === 'screen-question' || id === 'screen-final');
+            document.getElementById('shared-scoreboard').classList.toggle('visible', showHeader);
+            document.getElementById('btn-home-top').style.display = id === 'screen-setup' ? 'none' : 'inline-flex';
+        }
+
+        function goToHome() {
+            SFX.click();
+            stopConfetti();
+            showScreen('screen-setup');
+        }
+
+        function startGame() {
+            SFX.correct();
+            state.teams[0].name = document.getElementById('input-team1-name').value.trim() || 'Отбор 1';
+            state.teams[0].captains = document.getElementById('input-team1-captains').value.trim() || 'Участници 1';
+            state.teams[1].name = document.getElementById('input-team2-name').value.trim() || 'Отбор 2';
+            state.teams[1].captains = document.getElementById('input-team2-captains').value.trim() || 'Участници 2';
+            state.teams[0].score = 0;
+            state.teams[1].score = 0;
+            state.activeTeam = 0;
+            state.round = 1;
+            state.playedCategories = [];
+            state.usedQuestionIds = [];
+            updateScoreboard();
+            renderBoard();
+            showScreen('screen-board');
+        }
+
+        function resetCurrentGame() {
+            SFX.click();
+            state.teams[0].score = 0;
+            state.teams[1].score = 0;
+            state.activeTeam = 0;
+            state.round = 1;
+            state.playedCategories = [];
+            state.usedQuestionIds = [];
+            updateScoreboard();
+            renderBoard();
+            showToast('Нова игра!');
+        }
+
+        function updateScoreboard() {
+            document.getElementById('display-team1-name').textContent = state.teams[0].name;
+            document.getElementById('display-team1-captains').textContent = state.teams[0].captains;
+            document.getElementById('display-team1-score').textContent = formatScore(state.teams[0].score);
+
+            document.getElementById('display-team2-name').textContent = state.teams[1].name;
+            document.getElementById('display-team2-captains').textContent = state.teams[1].captains;
+            document.getElementById('display-team2-score').textContent = formatScore(state.teams[1].score);
+
+            document.getElementById('panel-team-1').classList.toggle('active-turn', state.activeTeam === 0);
+            document.getElementById('panel-team-2').classList.toggle('active-turn', state.activeTeam === 1);
+
+            document.getElementById('display-round-name').textContent = `Кръг ${state.round}`;
+            document.getElementById('display-round-value').textContent = formatScore(getRoundValue());
+            document.getElementById('btn-switch-round').textContent = state.round === 1
+                ? `🔄 Към Кръг 2 (${formatScore(200)})`
+                : `🔄 Към Кръг 1 (${formatScore(100)})`;
+        }
+
+        function setActiveTeam(idx) {
+            SFX.click();
+            state.activeTeam = idx;
+            updateScoreboard();
+        }
+
+        function adjustScore(teamIdx, delta) {
+            SFX.click();
+            state.teams[teamIdx].score += delta;
+            updateScoreboard();
+        }
+
+        function toggleRound() {
+            SFX.click();
+            state.round = state.round === 1 ? 2 : 1;
+            state.playedCategories = [];
+            updateScoreboard();
+            renderBoard();
+            showToast(`Кръг ${state.round} – ${formatScore(getRoundValue())}!`);
+        }
+
+        function renderBoard() {
+            const grid = document.getElementById('categories-grid');
+            grid.innerHTML = '';
+            categories.filter(c => c.id !== 'final').forEach(cat => {
+                const played = state.playedCategories.includes(cat.id);
+                const card = document.createElement('div');
+                card.className = 'category-card' + (played ? ' played' : '');
+                card.innerHTML = `
+                    <div class="category-icon">${cat.icon}</div>
+                    <div class="category-title">${cat.name}</div>
+                    <div class="category-price">${played ? 'Изиграна' : formatScore(getRoundValue())}</div>
+                `;
+                if (!played) card.onclick = () => openCategoryQuestion(cat);
+                grid.appendChild(card);
+            });
+        }
+
+        /* =========================================================
+           6. ВЪПРОС И ОТГОВОР
+           ========================================================= */
+        function openCategoryQuestion(cat) {
+            SFX.click();
+            const catQs = questions.filter(q => q.categoryId === cat.id);
+            if (!catQs.length) {
+                showToast('Няма въпроси в тази категория!');
+                return;
+            }
+            let avail = catQs.filter(q => !state.usedQuestionIds.includes(q.id));
+            if (!avail.length) avail = catQs;
+            const chosen = avail[Math.floor(Math.random() * avail.length)];
+
+            state.currentCategory = cat;
+            state.currentQuestion = chosen;
+            state.selectedOption = null;
+            state.answerChecked = false;
+
+            document.getElementById('q-category-badge').textContent = `${cat.icon} ${cat.name}`;
+            document.getElementById('q-value-badge').textContent = formatScore(getRoundValue());
+            document.getElementById('q-text').textContent = chosen.question;
+
+            const opts = document.getElementById('q-options');
+            opts.innerHTML = '';
+            chosen.options.forEach((txt, i) => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn';
+                btn.innerHTML = `<span class="option-letter">${LETTERS[i]}</span><span>${txt}</span>`;
+                btn.onclick = () => selectOption(i);
+                opts.appendChild(btn);
+            });
+
+            document.getElementById('q-explanation').classList.remove('show');
+            document.getElementById('btn-check-answer').disabled = true;
+            document.getElementById('btn-check-answer').style.display = 'inline-flex';
+            document.getElementById('btn-back-board').style.display = 'none';
+            showScreen('screen-question');
+        }
+
+        function selectOption(idx) {
+            if (state.answerChecked) return;
+            SFX.select();
+            state.selectedOption = idx;
+            document.querySelectorAll('#q-options .option-btn').forEach((b, i) => b.classList.toggle('selected', i === idx));
+            document.getElementById('btn-check-answer').disabled = false;
+        }
+
+        function checkAnswer() {
+            if (state.answerChecked || state.selectedOption === null) return;
+            state.answerChecked = true;
+            const q = state.currentQuestion;
+            const ok = state.selectedOption === q.correct;
+
+            document.querySelectorAll('#q-options .option-btn').forEach((b, i) => {
+                b.disabled = true;
+                b.classList.remove('selected');
+                if (i === q.correct) b.classList.add('correct');
+                else if (i === state.selectedOption && !ok) b.classList.add('wrong');
+            });
+
+            if (ok) {
+                SFX.correct();
+                state.teams[state.activeTeam].score += getRoundValue();
+                showToast(`Браво, ${state.teams[state.activeTeam].name}! +${formatScore(getRoundValue())}`);
+            } else {
+                SFX.wrong();
+                showToast('Грешен отговор!');
+            }
+
+            if (!state.usedQuestionIds.includes(q.id)) state.usedQuestionIds.push(q.id);
+            if (!state.playedCategories.includes(state.currentCategory.id)) state.playedCategories.push(state.currentCategory.id);
+
+            document.getElementById('q-explanation-text').textContent = q.explanation || '';
+            document.getElementById('q-explanation').classList.add('show');
+            document.getElementById('btn-check-answer').style.display = 'none';
+            document.getElementById('btn-back-board').style.display = 'inline-flex';
+            updateScoreboard();
+        }
+
+        function backToBoard(switchTurn = true) {
+            SFX.click();
+            if (switchTurn && state.answerChecked) {
+                state.activeTeam = state.activeTeam === 0 ? 1 : 0;
+            }
+            updateScoreboard();
+            renderBoard();
+            showScreen('screen-board');
+        }
+
+        /* =========================================================
+           7. ФИНАЛЕН РУНД
+           ========================================================= */
+        function openFinalRound() {
+            SFX.click();
+            stopConfetti();
+            document.getElementById('final-bet-team1-name').textContent = state.teams[0].name;
+            document.getElementById('final-bet-team1-score').textContent = formatScore(state.teams[0].score);
+            document.getElementById('input-bet-1').value = Math.max(0, state.teams[0].score);
+
+            document.getElementById('final-bet-team2-name').textContent = state.teams[1].name;
+            document.getElementById('final-bet-team2-score').textContent = formatScore(state.teams[1].score);
+            document.getElementById('input-bet-2').value = Math.max(0, state.teams[1].score);
+
+            document.getElementById('final-bets-phase').style.display = 'flex';
+            document.getElementById('final-question-phase').style.display = 'none';
+            document.getElementById('winner-banner').classList.remove('show');
+            document.getElementById('final-explanation').classList.remove('show');
+            showScreen('screen-final');
+        }
+
+        function showFinalQuestion() {
+            SFX.click();
+            const b1 = Math.max(0, parseInt(document.getElementById('input-bet-1').value, 10) || 0);
+            const b2 = Math.max(0, parseInt(document.getElementById('input-bet-2').value, 10) || 0);
+            state.finalBets = [b1, b2];
+            state.finalPicks = [null, null];
+            state.finalChecked = false;
+
+            const pool = questions.filter(q => q.categoryId === 'final');
+            const list = pool.length ? pool : questions;
+            const chosen = list[Math.floor(Math.random() * list.length)];
+            state.finalQuestion = chosen;
+
+            document.getElementById('final-q-text').textContent = chosen.question;
+            const opts = document.getElementById('final-q-options');
+            opts.innerHTML = '';
+            chosen.options.forEach((txt, i) => {
+                const div = document.createElement('div');
+                div.className = 'option-btn';
+                div.style.cursor = 'default';
+                div.innerHTML = `<span class="option-letter">${LETTERS[i]}</span><span>${txt}</span>`;
+                opts.appendChild(div);
+            });
+
+            document.getElementById('picker-team1-label').textContent = `${state.teams[0].name} (залог: ${formatScore(b1)})`;
+            document.getElementById('picker-team2-label').textContent = `${state.teams[1].name} (залог: ${formatScore(b2)})`;
+
+            [0, 1].forEach(t => {
+                const box = document.getElementById(`picker-team${t + 1}-btns`);
+                box.innerHTML = '';
+                chosen.options.forEach((_, i) => {
+                    const chip = document.createElement('button');
+                    chip.className = 'pick-chip';
+                    chip.textContent = LETTERS[i];
+                    chip.onclick = () => selectFinalPick(t, i);
+                    box.appendChild(chip);
+                });
+            });
+
+            document.getElementById('btn-check-final').disabled = true;
+            document.getElementById('btn-check-final').style.display = 'inline-flex';
+            document.getElementById('final-bets-phase').style.display = 'none';
+            document.getElementById('final-question-phase').style.display = 'flex';
+        }
+
+        function selectFinalPick(teamIdx, optIdx) {
+            if (state.finalChecked) return;
+            SFX.select();
+            state.finalPicks[teamIdx] = optIdx;
+            document.querySelectorAll(`#picker-team${teamIdx + 1}-btns .pick-chip`).forEach((c, i) => {
+                c.classList.toggle('active', i === optIdx);
+            });
+            document.getElementById('btn-check-final').disabled = (state.finalPicks[0] === null || state.finalPicks[1] === null);
+        }
+
+        function checkFinalAnswer() {
+            if (state.finalChecked) return;
+            state.finalChecked = true;
+            const q = state.finalQuestion;
+            document.querySelectorAll('#final-q-options .option-btn').forEach((b, i) => {
+                if (i === q.correct) b.classList.add('correct');
+            });
+
+            [0, 1].forEach(t => {
+                if (state.finalPicks[t] === q.correct) state.teams[t].score += state.finalBets[t];
+                else state.teams[t].score -= state.finalBets[t];
+            });
+
+            updateScoreboard();
+            document.getElementById('final-explanation-text').textContent = q.explanation || '';
+            document.getElementById('final-explanation').classList.add('show');
+            document.getElementById('btn-check-final').style.display = 'none';
+
+            const s1 = state.teams[0].score, s2 = state.teams[1].score;
+            const title = document.getElementById('winner-title');
+            const sub = document.getElementById('winner-subtitle');
+            if (s1 > s2) {
+                title.textContent = `🎉 ПОБЕДИТЕЛ: ${state.teams[0].name}!`;
+                sub.textContent = `${formatScore(s1)} срещу ${formatScore(s2)}`;
+            } else if (s2 > s1) {
+                title.textContent = `🎉 ПОБЕДИТЕЛ: ${state.teams[1].name}!`;
+                sub.textContent = `${formatScore(s2)} срещу ${formatScore(s1)}`;
+            } else {
+                title.textContent = `🤝 РАВЕНСТВО!`;
+                sub.textContent = `И двата отбора завършват с ${formatScore(s1)}`;
+            }
+            document.getElementById('winner-banner').classList.add('show');
+            SFX.fanfare();
+            startConfetti();
+        }
+
+        /* =========================================================
+           8. АДМИНИСТРАТОРСКИ ВХОД И ПАНЕЛ
+           ========================================================= */
+        function togglePassVisibility(inputId, btn) {
+            const inp = document.getElementById(inputId);
+            if (inp.type === 'password') {
+                inp.type = 'text';
+                btn.textContent = '🙈';
+            } else {
+                inp.type = 'password';
+                btn.textContent = '👁️';
+            }
+        }
+
+        function openLoginModal() {
+            SFX.click();
+            document.getElementById('admin-pass-input').value = '';
+            document.getElementById('login-error').style.display = 'none';
+            document.getElementById('modal-login').classList.add('open');
+            setTimeout(() => document.getElementById('admin-pass-input').focus(), 100);
+        }
+
+        function closeLoginModal() {
+            document.getElementById('modal-login').classList.remove('open');
+        }
+
+        function submitAdminLogin() {
+            const val = document.getElementById('admin-pass-input').value;
+            if (val === adminPassword) {
+                isAdmin = true;
+                document.body.classList.add('is-admin');
+                document.getElementById('btn-admin-login').style.display = 'none';
+                closeLoginModal();
+                SFX.correct();
+                showToast('Успешен вход в администраторски режим!');
+            } else {
+                SFX.wrong();
+                document.getElementById('login-error').style.display = 'block';
+            }
+        }
+
+        function logoutAdmin() {
+            SFX.click();
+            isAdmin = false;
+            document.body.classList.remove('is-admin');
+            document.getElementById('btn-admin-login').style.display = 'inline-flex';
+            closeAdminModal();
+            showToast('Излязохте от администраторски режим.');
+        }
+
+        function openAdminModal() {
+            if (!isAdmin) return;
+            SFX.click();
+            populateAdminSelects();
+            renderQuestionsList();
+            renderCategoryRenameList();
+            document.getElementById('modal-admin').classList.add('open');
+        }
+
+        function closeAdminModal() {
+            document.getElementById('modal-admin').classList.remove('open');
+        }
+
+        function switchAdminTab(tabId, btn) {
+            SFX.click();
+            document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            btn.classList.add('active');
+        }
+
+        function populateAdminSelects() {
+            const ids = ['edit-category', 'parser-category', 'filter-category'];
+            ids.forEach(id => {
+                const el = document.getElementById(id);
+                el.innerHTML = id === 'filter-category' ? '<option value="all">Всички категории</option>' : '';
+                categories.forEach(c => {
+                    el.innerHTML += `<option value="${c.id}">${c.icon} ${c.name}</option>`;
+                });
+            });
+        }
+
+        function renderQuestionsList() {
+            const filter = document.getElementById('filter-category').value;
+            const list = document.getElementById('questions-list');
+            list.innerHTML = '';
+            const items = filter === 'all' ? questions : questions.filter(q => q.categoryId === filter);
+            document.getElementById('questions-count').textContent = `Общо: ${items.length} въпроса`;
+
+            items.forEach(q => {
+                const cat = categories.find(c => c.id === q.categoryId) || { name: 'Друга', icon: '❓' };
+                const div = document.createElement('div');
+                div.className = 'q-item';
+                div.innerHTML = `
+                    <div>
+                        <div class="q-item-meta">${cat.icon} ${cat.name}</div>
+                        <div class="q-item-text">${q.question}</div>
+                        <div class="q-item-ans">Верен: ${LETTERS[q.correct]} – ${q.options[q.correct] || ''}</div>
+                    </div>
+                    <div style="display:flex; gap:6px; flex-shrink:0;">
+                        <button class="mini-btn" style="width:auto; padding:0 8px;" onclick="editQuestion(${q.id})">✏️</button>
+                        <button class="mini-btn" style="width:auto; padding:0 8px; border-color:var(--wrong-red);" onclick="deleteQuestion(${q.id})">🗑️</button>
+                    </div>
+                `;
+                list.appendChild(div);
+            });
+        }
+
+        function clearEditorForm() {
+            document.getElementById('edit-q-id').value = '';
+            document.getElementById('editor-form-title').textContent = 'Добави нов въпрос';
+            document.getElementById('edit-question').value = '';
+            [0, 1, 2, 3].forEach(i => document.getElementById(`edit-opt-${i}`).value = '');
+            document.getElementById('edit-explanation').value = '';
+            document.getElementById('edit-correct').value = '0';
+        }
+
+        function saveQuestion() {
+            const idVal = document.getElementById('edit-q-id').value;
+            const categoryId = document.getElementById('edit-category').value;
+            const question = document.getElementById('edit-question').value.trim();
+            const o0 = document.getElementById('edit-opt-0').value.trim();
+            const o1 = document.getElementById('edit-opt-1').value.trim();
+            const o2 = document.getElementById('edit-opt-2').value.trim();
+            const o3 = document.getElementById('edit-opt-3').value.trim();
+            const options = o3 ? [o0, o1, o2, o3] : [o0, o1, o2];
+            let correct = parseInt(document.getElementById('edit-correct').value, 10);
+            if (correct >= options.length) correct = 0;
+            const explanation = document.getElementById('edit-explanation').value.trim();
+
+            if (!question || !o0 || !o1 || !o2) {
+                showToast('Попълнете въпроса и поне 3 варианта!');
+                return;
+            }
+
+            if (idVal) {
+                const idx = questions.findIndex(q => q.id === parseInt(idVal, 10));
+                if (idx !== -1) questions[idx] = { id: parseInt(idVal, 10), categoryId, question, options, correct, explanation };
+                showToast('Въпросът е обновен!');
+            } else {
+                const newId = questions.length ? Math.max(...questions.map(q => q.id)) + 1 : 1;
+                questions.unshift({ id: newId, categoryId, question, options, correct, explanation });
+                showToast('Въпросът е добавен!');
+            }
+
+            saveJson(KEY_QUESTIONS, questions);
+            clearEditorForm();
+            renderQuestionsList();
+            SFX.correct();
+        }
+
+        function editQuestion(id) {
+            const q = questions.find(x => x.id === id);
+            if (!q) return;
+            document.getElementById('edit-q-id').value = q.id;
+            document.getElementById('editor-form-title').textContent = 'Редакция на въпрос';
+            document.getElementById('edit-category').value = q.categoryId;
+            document.getElementById('edit-question').value = q.question;
+            [0, 1, 2, 3].forEach(i => document.getElementById(`edit-opt-${i}`).value = q.options[i] || '');
+            document.getElementById('edit-correct').value = String(q.correct);
+            document.getElementById('edit-explanation').value = q.explanation || '';
+        }
+
+        function deleteQuestion(id) {
+            questions = questions.filter(q => q.id !== id);
+            saveJson(KEY_QUESTIONS, questions);
+            renderQuestionsList();
+            showToast('Въпросът е изтрит.');
+        }
+
+        function renderCategoryRenameList() {
+            const grid = document.getElementById('cat-rename-grid');
+            grid.innerHTML = '';
+            categories.filter(c => c.id !== 'final').forEach(c => {
+                const div = document.createElement('div');
+                div.className = 'cat-rename-item';
+                div.innerHTML = `
+                    <span style="font-size:1.3rem;">${c.icon}</span>
+                    <input class="form-control" data-cat-id="${c.id}" value="${c.name}">
+                `;
+                grid.appendChild(div);
+            });
+        }
+
+        function saveCategories() {
+            document.querySelectorAll('#cat-rename-grid input[data-cat-id]').forEach(inp => {
+                const id = inp.getAttribute('data-cat-id');
+                const cat = categories.find(c => c.id === id);
+                if (cat && inp.value.trim()) cat.name = inp.value.trim();
+            });
+            saveJson(KEY_CATEGORIES, categories);
+            populateAdminSelects();
+            if (document.getElementById('screen-board').classList.contains('active')) renderBoard();
+            SFX.correct();
+            showToast('Категориите са запазени!');
+        }
+
+        /* =========================================================
+           9. SMART TEXT PARSER
+           ========================================================= */
+        function handleParserFile(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = ev => {
+                document.getElementById('parser-text').value = ev.target.result || '';
+                showToast('Файлът е зареден!');
+            };
+            reader.readAsText(file, 'UTF-8');
+        }
+
+        function runSmartParser() {
+            const text = document.getElementById('parser-text').value.trim();
+            const mode = document.getElementById('parser-mode').value;
+            const categoryId = document.getElementById('parser-category').value;
+            if (!text) {
+                showToast('Моля, поставете текст или качете файл!');
+                return;
+            }
+
+            parsedCandidates = [];
+            if (mode === 'structured') {
+                const blocks = text.split(/\n\s*\n+/);
+                blocks.forEach(block => {
+                    const lines = block.split('\n').map(l => l.trim()).filter(Boolean);
+                    if (lines.length < 3) return;
+                    const qText = lines[0];
+                    const opts = [];
+                    let correct = 0;
+                    lines.slice(1).forEach(line => {
+                        const optMatch = line.match(/^([АБВГABCD])[\)\.\-]\s*(.+)/i);
+                        const ansMatch = line.match(/^(?:Верен|Отговор|Answer)\s*[:\-]\s*([АБВГABCD])/i);
+                        if (optMatch) {
+                            opts.push(optMatch[2].trim());
+                        } else if (ansMatch) {
+                            const ch = ansMatch[1].toUpperCase();
+                            correct = Math.max(0, ['А', 'Б', 'В', 'Г'].indexOf(ch));
+                            if (correct === 0 && ['B', 'C', 'D'].includes(ch)) correct = ['A', 'B', 'C', 'D'].indexOf(ch);
+                        }
+                    });
+                    if (opts.length >= 3) {
+                        parsedCandidates.push({
+                            categoryId,
+                            question: qText,
+                            options: opts.slice(0, 4),
+                            correct: correct < opts.length ? correct : 0,
+                            explanation: 'Извлечен от текст.'
+                        });
+                    }
+                });
+            } else {
+                const sentences = text.split(/(?<=[.!?])\s+/).map(s => s.trim()).filter(s => s.length > 28);
+                sentences.slice(0, 6).forEach(s => {
+                    const words = s.replace(/[.,!?;:()"]/g, '').split(/\s+/).filter(w => w.length > 5);
+                    if (words.length < 3) return;
+                    const keyword = words[Math.floor(words.length / 2)];
+                    const blanked = s.replace(keyword, '__________');
+                    parsedCandidates.push({
+                        categoryId,
+                        question: `Допълнете липсващия термин: ${blanked}`,
+                        options: [keyword, 'Инфлация', 'Бюджет'].slice(0, 3),
+                        correct: 0,
+                        explanation: s
+                    });
+                });
+            }
+
+            const prev = document.getElementById('parser-preview');
+            prev.innerHTML = '';
+            if (!parsedCandidates.length) {
+                prev.innerHTML = '<div style="color:var(--wrong-red);">Не бяха открити въпроси. Проверете формата на текста.</div>';
+                document.getElementById('btn-import-parsed').style.display = 'none';
+                return;
+            }
+
+            parsedCandidates.forEach((c, idx) => {
+                const div = document.createElement('div');
+                div.className = 'q-item';
+                div.innerHTML = `
+                    <div>
+                        <div class="q-item-meta">Кандидат #${idx + 1}</div>
+                        <div class="q-item-text">${c.question}</div>
+                        <div class="q-item-ans">${c.options.map((o, i) => `${LETTERS[i]}) ${o}`).join(' | ')}</div>
+                    </div>
+                `;
+                prev.appendChild(div);
+            });
+            document.getElementById('btn-import-parsed').style.display = 'inline-flex';
+            SFX.correct();
+            showToast(`Открити са ${parsedCandidates.length} въпроса!`);
+        }
+
+        function addParsedQuestions() {
+            if (!parsedCandidates.length) return;
+            let nextId = questions.length ? Math.max(...questions.map(q => q.id)) + 1 : 1;
+            parsedCandidates.forEach(c => {
+                questions.unshift({ id: nextId++, ...c });
+            });
+            saveJson(KEY_QUESTIONS, questions);
+            parsedCandidates = [];
+            document.getElementById('parser-preview').innerHTML = '';
+            document.getElementById('btn-import-parsed').style.display = 'none';
+            renderQuestionsList();
+            SFX.correct();
+            showToast('Въпросите са добавени в играта!');
+        }
+
+        /* =========================================================
+           10. JSON ЕКСПОРТ / ИМПОРТ И ПАРОЛА
+           ========================================================= */
+        function exportDataJSON() {
+            const payload = { categories, questions };
+            const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'koi_da_znae_baza.json';
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('Базата е изтеглена!');
+        }
+
+        function importDataJSON(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = ev => {
+                try {
+                    const data = JSON.parse(ev.target.result);
+                    if (Array.isArray(data.categories)) categories = data.categories;
+                    if (Array.isArray(data.questions)) questions = data.questions;
+                    saveJson(KEY_CATEGORIES, categories);
+                    saveJson(KEY_QUESTIONS, questions);
+                    populateAdminSelects();
+                    renderQuestionsList();
+                    renderCategoryRenameList();
+                    if (document.getElementById('screen-board').classList.contains('active')) renderBoard();
+                    SFX.correct();
+                    showToast('Базата е заредена успешно!');
+                } catch (err) {
+                    SFX.wrong();
+                    showToast('Невалиден JSON файл!');
+                }
+            };
+            reader.readAsText(file, 'UTF-8');
+        }
+
+        function resetToDefaults() {
+            categories = JSON.parse(JSON.stringify(DEFAULT_CATEGORIES));
+            questions = JSON.parse(JSON.stringify(DEFAULT_QUESTIONS));
+            saveJson(KEY_CATEGORIES, categories);
+            saveJson(KEY_QUESTIONS, questions);
+            populateAdminSelects();
+            renderQuestionsList();
+            renderCategoryRenameList();
+            if (document.getElementById('screen-board').classList.contains('active')) renderBoard();
+            SFX.correct();
+            showToast('Възстановени са стандартните въпроси!');
+        }
+
+        function changeAdminPassword() {
+            const val = document.getElementById('new-admin-pass').value.trim();
+            if (val.length < 3) {
+                showToast('Паролата трябва да е поне 3 символа!');
+                return;
+            }
+            adminPassword = val;
+            localStorage.setItem(KEY_PASS, val);
+            document.getElementById('new-admin-pass').value = '';
+            SFX.correct();
+            showToast('Паролата е променена успешно!');
+        }
+
+        /* =========================================================
+           11. КОНФЕТИ АНИМАЦИЯ
+           ========================================================= */
+        let confettiAnim = null;
+        let confettiParticles = [];
+        const canvas = document.getElementById('confetti-canvas');
+        const ctx = canvas.getContext('2d');
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        function startConfetti() {
+            confettiParticles = [];
+            const colors = ['#ffd700', '#00e5ff', '#b366ff', '#00e676', '#ffffff'];
+            for (let i = 0; i < 130; i++) {
+                confettiParticles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * -canvas.height,
+                    w: Math.random() * 10 + 5,
+                    h: Math.random() * 6 + 4,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    vy: Math.random() * 3.5 + 2,
+                    vx: Math.random() * 2 - 1,
+                    angle: Math.random() * 360
+                });
+            }
+            if (confettiAnim) cancelAnimationFrame(confettiAnim);
+            drawConfetti();
+        }
+
+        function drawConfetti() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            confettiParticles.forEach(p => {
+                p.y += p.vy;
+                p.x += p.vx;
+                p.angle += 4;
+                if (p.y > canvas.height) p.y = -12;
+                ctx.save();
+                ctx.translate(p.x, p.y);
+                ctx.rotate((p.angle * Math.PI) / 180);
+                ctx.fillStyle = p.color;
+                ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+                ctx.restore();
+            });
+            confettiAnim = requestAnimationFrame(drawConfetti);
+        }
+
+        function stopConfetti() {
+            if (confettiAnim) cancelAnimationFrame(confettiAnim);
+            confettiAnim = null;
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+
+        /* Начална инициализация */
+        setScoreUnit(scoreUnit, true);
+    </script>
+</body>
+</html>
