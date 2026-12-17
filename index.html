@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Кой да знае? – Икономическо издание</title>
-    <!-- Firebase SDK (compat v10 от CDN) за онлайн мултиплейър -->
+    <title>Кой да знае? – Телевизионна куиз игра</title>
+    <!-- Firebase SDK (compat v10 от CDN) -->
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
     <style>
         /* =========================================================
-           1. ДИЗАЙН ТОКЕНИ И ОСНОВНИ СТИЛОВЕ (ТВ СТУДИО)
+           1. ДИЗАЙН ТОКЕНИ И ОСНОВНИ СТИЛОВЕ (НЕОНОВА ТВ ТЕМА)
            ========================================================= */
         :root {
             --bg-dark: #060214;
@@ -47,7 +47,7 @@
             color: var(--text-main);
             min-height: 100vh;
             min-height: 100dvh;
-            overflow: hidden; /* Без скрол на десктоп */
+            overflow: hidden;
             display: flex;
             flex-direction: column;
         }
@@ -147,7 +147,6 @@
             border-radius: 999px;
             font-size: 0.82rem;
             font-weight: 800;
-            letter-spacing: 0.5px;
         }
 
         body.is-admin .admin-only { display: inline-flex !important; }
@@ -162,7 +161,6 @@
             min-height: 0;
             animation: fadeIn 0.25s ease;
         }
-
         .screen.active { display: flex; }
 
         @keyframes fadeIn {
@@ -174,8 +172,8 @@
         .btn {
             border: none;
             border-radius: 999px;
-            padding: 12px 26px;
-            font-size: 1rem;
+            padding: 12px 24px;
+            font-size: 0.98rem;
             font-weight: 800;
             text-transform: uppercase;
             letter-spacing: 0.6px;
@@ -200,44 +198,28 @@
             color: #160a38;
             box-shadow: 0 5px 18px rgba(255, 193, 7, 0.4);
         }
-
-        .btn-gold:hover:not(:disabled) {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 26px rgba(255, 215, 0, 0.65);
-        }
+        .btn-gold:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 8px 26px rgba(255, 215, 0, 0.65); }
 
         .btn-blue {
             background: linear-gradient(135deg, #00e5ff, #0077ff);
             color: #ffffff;
             box-shadow: 0 5px 18px rgba(0, 229, 255, 0.35);
         }
-
-        .btn-blue:hover:not(:disabled) {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 24px rgba(0, 229, 255, 0.55);
-        }
+        .btn-blue:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0, 229, 255, 0.55); }
 
         .btn-pink {
             background: linear-gradient(135deg, #ff2a85, #b0005a);
             color: #ffffff;
             box-shadow: 0 5px 18px rgba(255, 42, 133, 0.35);
         }
-
-        .btn-pink:hover:not(:disabled) {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 24px rgba(255, 42, 133, 0.6);
-        }
+        .btn-pink:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(255, 42, 133, 0.6); }
 
         .btn-outline {
             background: rgba(255, 255, 255, 0.06);
             color: #fff;
             border: 2px solid rgba(255, 255, 255, 0.28);
         }
-
-        .btn-outline:hover:not(:disabled) {
-            border-color: var(--neon-blue);
-            background: rgba(0, 229, 255, 0.14);
-        }
+        .btn-outline:hover:not(:disabled) { border-color: var(--neon-blue); background: rgba(0, 229, 255, 0.14); }
 
         /* ================= 1. НАЧАЛЕН ЕКРАН ================= */
         .setup-container {
@@ -260,7 +242,7 @@
         }
 
         .logo-title {
-            font-size: clamp(1.8rem, 4vw, 3.2rem);
+            font-size: clamp(1.8rem, 4vw, 3.1rem);
             font-weight: 900;
             letter-spacing: 2px;
             text-transform: uppercase;
@@ -270,54 +252,54 @@
         }
 
         .logo-subtitle {
-            font-size: 0.9rem;
+            font-size: 0.88rem;
             color: var(--neon-blue);
-            letter-spacing: 2.5px;
+            letter-spacing: 2px;
             text-transform: uppercase;
             font-weight: 700;
             margin-top: 2px;
         }
 
-        .mode-switcher {
+        .setup-main-grid {
             display: flex;
-            gap: 10px;
-            flex-wrap: wrap;
             justify-content: center;
-        }
-
-        .setup-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 16px;
+            align-items: stretch;
+            flex-wrap: wrap;
+            gap: 20px;
             width: 100%;
-            max-width: 820px;
+            max-width: 960px;
         }
 
-        .team-setup-card {
-            background: linear-gradient(160deg, rgba(29, 16, 74, 0.92), rgba(14, 7, 42, 0.96));
+        .setup-main-grid .panel-card {
+            flex: 1 1 320px;
+            max-width: 450px;
+        }
+
+        .panel-card {
+            background: linear-gradient(160deg, rgba(29, 16, 74, 0.94), rgba(14, 7, 42, 0.97));
             border: 2px solid rgba(255, 255, 255, 0.16);
             border-radius: var(--radius-lg);
-            padding: 16px 20px;
+            padding: 18px 20px;
             box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
         }
 
-        .team-setup-card.team-1 { border-color: rgba(0, 229, 255, 0.65); }
-        .team-setup-card.team-2 { border-color: rgba(255, 42, 133, 0.65); }
+        .panel-card.gold { border-color: rgba(255, 215, 0, 0.65); }
+        .panel-card.blue { border-color: rgba(0, 229, 255, 0.65); }
 
-        .team-setup-card h2 {
-            font-size: 1.15rem;
-            margin-bottom: 10px;
+        .panel-card h3 {
+            font-size: 1.12rem;
+            color: var(--neon-gold);
             display: flex;
             align-items: center;
             gap: 8px;
         }
+        .panel-card.blue h3 { color: var(--neon-blue); }
 
-        .team-1 h2 { color: var(--neon-blue); }
-        .team-2 h2 { color: var(--neon-pink); }
-
-        .form-group { margin-bottom: 10px; }
+        .form-group { margin-bottom: 8px; }
         .form-group:last-child { margin-bottom: 0; }
-
         .form-group label {
             display: block;
             font-size: 0.82rem;
@@ -337,53 +319,7 @@
             outline: none;
             transition: border-color 0.2s;
         }
-
         .form-control:focus { border-color: var(--neon-gold); }
-
-        /* Онлайн лоби панел */
-        .online-panel {
-            display: none;
-            width: 100%;
-            max-width: 820px;
-            background: linear-gradient(160deg, rgba(29, 16, 74, 0.94), rgba(14, 7, 42, 0.98));
-            border: 2px solid rgba(255, 215, 0, 0.55);
-            border-radius: var(--radius-lg);
-            padding: 16px 20px;
-        }
-
-        .online-panel.active { display: block; }
-
-        .fb-warning {
-            background: rgba(255, 193, 7, 0.12);
-            border: 1px solid var(--neon-gold);
-            color: #ffe899;
-            border-radius: 10px;
-            padding: 8px 12px;
-            font-size: 0.82rem;
-            margin-bottom: 12px;
-            line-height: 1.4;
-        }
-
-        .online-cols {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 16px;
-        }
-
-        .online-box {
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            border-radius: 14px;
-            padding: 14px;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-
-        .online-box h3 {
-            font-size: 1.05rem;
-            color: var(--neon-gold);
-        }
 
         .room-code-display {
             font-size: 2rem;
@@ -391,7 +327,7 @@
             letter-spacing: 6px;
             text-align: center;
             color: var(--neon-gold);
-            background: rgba(0, 0, 0, 0.4);
+            background: rgba(0, 0, 0, 0.45);
             border: 2px dashed var(--neon-gold);
             border-radius: 12px;
             padding: 8px;
@@ -400,33 +336,25 @@
         .lobby-status {
             display: flex;
             justify-content: space-between;
-            font-size: 0.85rem;
+            font-size: 0.84rem;
             gap: 8px;
         }
 
         .status-chip {
             flex: 1;
-            padding: 6px 10px;
+            padding: 7px 10px;
             border-radius: 8px;
             background: rgba(255, 255, 255, 0.06);
             text-align: center;
             font-weight: 700;
         }
-
         .status-chip.ready {
             background: rgba(0, 230, 118, 0.18);
             border: 1px solid var(--correct-green);
             color: var(--correct-green);
         }
 
-        .setup-actions {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 10px;
-        }
-
-        /* ================= ОБЩ SCOREBOARD ================= */
+        /* ================= SCOREBOARD ================= */
         .scoreboard {
             display: grid;
             grid-template-columns: 1fr auto 1fr;
@@ -473,28 +401,15 @@
         .team-1 .turn-pill { background: var(--neon-blue); color: #050210; }
         .team-2 .turn-pill { background: var(--neon-pink); color: #fff; }
 
-        .score-info { cursor: pointer; min-width: 0; }
-        .score-team-name {
-            font-size: 1.05rem;
-            font-weight: 800;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
+        .score-team-name { font-size: 1.05rem; font-weight: 800; }
         .team-1 .score-team-name { color: var(--neon-blue); }
         .team-2 .score-team-name { color: var(--neon-pink); }
-        .score-captains { font-size: 0.78rem; color: var(--text-muted); }
+        .score-captains { font-size: 0.76rem; color: var(--text-muted); }
 
         .score-right { display: flex; align-items: center; gap: 8px; }
-        .score-value {
-            font-size: 1.55rem;
-            font-weight: 900;
-            color: var(--neon-gold);
-            min-width: 78px;
-            text-align: right;
-        }
-
-        .score-adjust { display: flex; flex-direction: column; gap: 2px; }
+        .score-value { font-size: 1.55rem; font-weight: 900; color: var(--neon-gold); min-width: 78px; text-align: right; }
+        .score-adjust { display: none !important; flex-direction: column; gap: 2px; }
+        body.is-admin .score-adjust.host-score-controls.visible { display: flex !important; }
         .mini-btn {
             background: rgba(255, 255, 255, 0.1);
             border: 1px solid rgba(255, 255, 255, 0.25);
@@ -520,6 +435,23 @@
         .round-value { font-size: 1.15rem; font-weight: 900; color: #fff; }
 
         /* ================= 2. ТАБЛО С 12 КАТЕГОРИИ ================= */
+        .turn-banner {
+            text-align: center;
+            padding: 6px 14px;
+            margin-bottom: 8px;
+            border-radius: 999px;
+            font-weight: 800;
+            font-size: 0.92rem;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            flex-shrink: 0;
+        }
+        .turn-banner.your-turn {
+            background: rgba(0, 230, 118, 0.18);
+            border-color: var(--correct-green);
+            color: var(--correct-green);
+        }
+
         .board-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
@@ -546,14 +478,19 @@
             min-height: 0;
         }
 
-        .category-card:hover:not(.played) {
+        .category-card:hover:not(.played):not(.locked) {
             transform: translateY(-3px) scale(1.02);
             border-color: var(--neon-gold);
             box-shadow: 0 10px 24px rgba(255, 215, 0, 0.35);
         }
 
-        .category-icon { font-size: clamp(1.6rem, 3vh, 2.3rem); margin-bottom: 4px; }
-        .category-title { font-size: clamp(0.88rem, 1.8vh, 1.12rem); font-weight: 800; line-height: 1.2; margin-bottom: 5px; }
+        .category-card.locked {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .category-icon { font-size: clamp(1.55rem, 3vh, 2.2rem); margin-bottom: 4px; }
+        .category-title { font-size: clamp(0.86rem, 1.75vh, 1.1rem); font-weight: 800; line-height: 1.2; margin-bottom: 5px; }
         .category-price {
             font-size: 0.82rem;
             font-weight: 800;
@@ -564,8 +501,8 @@
         }
 
         .category-card.played {
-            opacity: 0.26;
-            filter: grayscale(0.8);
+            opacity: 0.24;
+            filter: grayscale(0.85);
             border-color: rgba(255, 255, 255, 0.12);
             cursor: default;
         }
@@ -577,8 +514,7 @@
             gap: 10px;
             flex-shrink: 0;
         }
-
-        .board-footer .btn { padding: 9px 20px; font-size: 0.88rem; min-height: 40px; }
+        .board-footer .btn { padding: 9px 18px; font-size: 0.85rem; min-height: 40px; }
 
         /* ================= 3. ЕКРАН НА ВЪПРОСА ================= */
         .question-card {
@@ -598,14 +534,7 @@
             gap: 12px;
         }
 
-        .question-meta {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
-
+        .question-meta { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
         .meta-badge {
             background: rgba(0, 229, 255, 0.15);
             border: 1px solid var(--neon-blue);
@@ -616,7 +545,6 @@
             font-size: 0.88rem;
             text-transform: uppercase;
         }
-
         .meta-value {
             background: linear-gradient(135deg, #ffd700, #ff9900);
             color: #160a38;
@@ -626,19 +554,9 @@
             font-size: 1rem;
         }
 
-        .question-text {
-            font-size: clamp(1.2rem, 2.5vh, 1.85rem);
-            font-weight: 800;
-            line-height: 1.3;
-            text-align: center;
-            color: #fff;
-        }
+        .question-text { font-size: clamp(1.18rem, 2.5vh, 1.85rem); font-weight: 800; line-height: 1.3; text-align: center; }
 
-        .options-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 10px;
-        }
+        .options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
         .option-btn {
             background: rgba(255, 255, 255, 0.06);
@@ -646,7 +564,7 @@
             border-radius: 14px;
             padding: 12px 16px;
             color: #fff;
-            font-size: clamp(0.95rem, 1.8vh, 1.2rem);
+            font-size: clamp(0.95rem, 1.8vh, 1.18rem);
             font-weight: 700;
             text-align: left;
             cursor: pointer;
@@ -656,11 +574,7 @@
             min-height: 48px;
             transition: all 0.18s ease;
         }
-
-        .option-btn:hover:not(:disabled) {
-            background: rgba(255, 255, 255, 0.14);
-            border-color: var(--neon-blue);
-        }
+        .option-btn:hover:not(:disabled) { background: rgba(255, 255, 255, 0.14); border-color: var(--neon-blue); }
 
         .option-letter {
             width: 36px;
@@ -677,33 +591,17 @@
             flex-shrink: 0;
         }
 
-        .option-btn.selected {
-            border-color: var(--neon-gold);
-            background: rgba(255, 215, 0, 0.18);
-            box-shadow: 0 0 18px rgba(255, 215, 0, 0.4);
-        }
+        .option-btn.selected { border-color: var(--neon-gold); background: rgba(255, 215, 0, 0.18); box-shadow: 0 0 18px rgba(255, 215, 0, 0.4); }
         .option-btn.selected .option-letter { background: var(--neon-gold); border-color: var(--neon-gold); color: #160a38; }
 
-        .option-btn.correct {
-            border-color: var(--correct-green) !important;
-            background: rgba(0, 230, 118, 0.22) !important;
-        }
+        .option-btn.correct { border-color: var(--correct-green) !important; background: rgba(0, 230, 118, 0.22) !important; }
         .option-btn.correct .option-letter { background: var(--correct-green) !important; border-color: var(--correct-green) !important; color: #042111 !important; }
 
-        .option-btn.wrong {
-            border-color: var(--wrong-red) !important;
-            background: rgba(255, 23, 68, 0.22) !important;
-        }
+        .option-btn.wrong { border-color: var(--wrong-red) !important; background: rgba(255, 23, 68, 0.22) !important; }
         .option-btn.wrong .option-letter { background: var(--wrong-red) !important; border-color: var(--wrong-red) !important; color: #fff !important; }
 
-        .live-answers-bar {
-            display: none;
-            justify-content: center;
-            gap: 14px;
-            flex-wrap: wrap;
-        }
+        .live-answers-bar { display: none; justify-content: center; gap: 14px; flex-wrap: wrap; }
         .live-answers-bar.show { display: flex; }
-
         .live-pill {
             padding: 6px 14px;
             border-radius: 999px;
@@ -721,28 +619,17 @@
             border: 2px solid var(--correct-green);
             border-radius: 12px;
             padding: 10px 16px;
-            font-size: 0.95rem;
+            font-size: 0.94rem;
             line-height: 1.4;
             color: #e8fff2;
         }
         .explanation-box.show { display: block; }
-        .explanation-title { font-weight: 900; color: var(--correct-green); font-size: 0.85rem; text-transform: uppercase; margin-bottom: 3px; }
+        .explanation-title { font-weight: 900; color: var(--correct-green); font-size: 0.82rem; text-transform: uppercase; margin-bottom: 2px; }
 
-        .question-actions {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 10px;
-        }
+        .question-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
 
         /* ================= 4. ФИНАЛЕН РУНД ================= */
-        .final-bets-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 16px;
-            margin: 8px 0;
-        }
-
+        .final-bets-grid, .final-pick-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
         .bet-card {
             background: rgba(255, 255, 255, 0.05);
             border: 2px solid rgba(255, 255, 255, 0.2);
@@ -753,12 +640,6 @@
         .bet-card.team-1 { border-color: var(--neon-blue); }
         .bet-card.team-2 { border-color: var(--neon-pink); }
         .bet-current-score { font-size: 1.5rem; font-weight: 900; color: var(--neon-gold); margin: 6px 0 10px; }
-
-        .final-pick-row {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 14px;
-        }
 
         .final-team-picker {
             background: rgba(255, 255, 255, 0.05);
@@ -793,21 +674,20 @@
             border: 3px solid var(--neon-gold);
         }
         .winner-banner.show { display: block; }
-        .winner-title { font-size: clamp(1.3rem, 3vw, 2.2rem); font-weight: 900; color: var(--neon-gold); }
+        .winner-title { font-size: clamp(1.3rem, 3vw, 2.1rem); font-weight: 900; color: var(--neon-gold); }
 
-        /* ================= 5. МОДАЛНИ ПРОЗОРЦИ (АДМИН, ПАРТИШЪН, ПАРОЛА) ================= */
+        /* ================= 5. МОДАЛНИ ПРОЗОРЦИ ================= */
         .modal-backdrop {
             display: none;
             position: fixed;
             inset: 0;
-            background: rgba(4, 1, 16, 0.82);
+            background: rgba(4, 1, 16, 0.84);
             backdrop-filter: blur(6px);
             z-index: 1200;
             align-items: center;
             justify-content: center;
             padding: 16px;
         }
-
         .modal-backdrop.open { display: flex; }
 
         .modal-box {
@@ -815,14 +695,13 @@
             border: 2px solid var(--neon-gold);
             border-radius: 20px;
             width: 100%;
-            max-width: 960px;
+            max-width: 980px;
             max-height: 90vh;
             display: flex;
             flex-direction: column;
             box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
             overflow: hidden;
         }
-
         .modal-box.small { max-width: 420px; }
 
         .modal-header {
@@ -833,9 +712,7 @@
             align-items: center;
             flex-shrink: 0;
         }
-
-        .modal-header h2 { font-size: 1.25rem; color: var(--neon-gold); }
-
+        .modal-header h2 { font-size: 1.22rem; color: var(--neon-gold); }
         .modal-close {
             background: rgba(255, 255, 255, 0.1);
             border: none;
@@ -856,7 +733,6 @@
             flex-wrap: wrap;
             flex-shrink: 0;
         }
-
         .tab-btn {
             background: rgba(255, 255, 255, 0.08);
             border: 1px solid rgba(255, 255, 255, 0.2);
@@ -864,35 +740,21 @@
             padding: 7px 14px;
             border-radius: 999px;
             font-weight: 700;
-            font-size: 0.85rem;
+            font-size: 0.84rem;
             cursor: pointer;
         }
-        .tab-btn.active {
-            background: var(--neon-blue);
-            border-color: var(--neon-blue);
-            color: #050210;
-        }
+        .tab-btn.active { background: var(--neon-blue); border-color: var(--neon-blue); color: #050210; }
 
-        .modal-body {
-            padding: 18px 20px;
-            overflow-y: auto;
-            flex: 1;
-        }
-
+        .modal-body { padding: 18px 20px; overflow-y: auto; flex: 1; }
         .admin-tab-pane { display: none; }
         .admin-tab-pane.active { display: block; }
 
-        .editor-grid-2 {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 10px;
-        }
-
+        .editor-grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
         .q-list-item {
             background: rgba(255, 255, 255, 0.05);
             border: 1px solid rgba(255, 255, 255, 0.14);
             border-radius: 12px;
-            padding: 12px 14px;
+            padding: 11px 14px;
             display: flex;
             justify-content: space-between;
             align-items: flex-start;
@@ -903,12 +765,11 @@
         .dropzone {
             border: 2px dashed var(--neon-blue);
             border-radius: 14px;
-            padding: 18px;
+            padding: 16px;
             text-align: center;
             background: rgba(0, 229, 255, 0.06);
             cursor: pointer;
             margin-bottom: 12px;
-            transition: background 0.2s;
         }
         .dropzone.dragover { background: rgba(0, 229, 255, 0.2); }
 
@@ -932,49 +793,17 @@
         }
         .toast.show { transform: translateX(-50%) translateY(0); }
 
-        /* =========================================================
-           6. МОБИЛНА И ТАБЛЕТ ВЕРСИЯ (<= 768px)
-           ========================================================= */
+        /* ================= 6. МОБИЛНА ВЕРСИЯ (<= 768px) ================= */
         @media (max-width: 768px) {
-            body {
-                overflow-y: auto;
-            }
-            .app-wrapper {
-                height: auto;
-                min-height: 100dvh;
-                overflow: visible;
-                padding: 10px 12px 28px;
-            }
-            .setup-grid,
-            .online-cols,
-            .scoreboard,
-            .options-grid,
-            .final-bets-grid,
-            .final-pick-row {
-                grid-template-columns: 1fr;
-            }
-            .round-center-badge {
-                order: -1;
-            }
-            .board-grid {
-                grid-template-columns: repeat(2, 1fr);
-                grid-template-rows: auto;
-                gap: 10px;
-            }
-            .category-card {
-                min-height: 104px;
-                padding: 12px 8px;
-            }
-            .btn, .option-btn, .pick-chip, .icon-btn {
-                min-height: 48px;
-            }
-            .question-card {
-                padding: 16px 14px;
-                flex: none;
-            }
-            .score-value {
-                font-size: 1.35rem;
-            }
+            body { overflow-y: auto; }
+            .app-wrapper { height: auto; min-height: 100dvh; overflow: visible; padding: 10px 12px 28px; }
+            .setup-main-grid, .scoreboard, .options-grid, .final-bets-grid, .final-pick-row { grid-template-columns: 1fr; }
+            .round-center-badge { order: -1; }
+            .board-grid { grid-template-columns: repeat(2, 1fr); grid-template-rows: auto; gap: 10px; }
+            .category-card { min-height: 104px; padding: 12px 8px; }
+            .btn, .option-btn, .pick-chip, .icon-btn { min-height: 48px; }
+            .question-card { padding: 16px 14px; flex: none; }
+            .score-value { font-size: 1.35rem; }
         }
     </style>
 </head>
@@ -982,17 +811,18 @@
     <canvas id="confetti-canvas"></canvas>
 
     <div class="app-wrapper">
-        <!-- ГОРНА НАВИГАЦИЯ -->
+        <!-- ГОРНА ЛЕНТА -->
         <div class="top-controls">
             <div class="top-left">
                 <button id="btn-home-top" class="icon-btn" style="display:none;" onclick="goToHome()">🏠 Начало</button>
-                <button id="btn-mode-toggle" class="icon-btn" onclick="toggleScoreUnit()">💶 Режим: Евро (€)</button>
+                <button id="btn-mode-toggle" class="icon-btn admin-only" onclick="toggleScoreUnit()">💶 Режим: Евро (€)</button>
                 <span id="room-status-badge" class="room-badge">📡 Стая: ----</span>
             </div>
             <div class="top-right">
+                <button class="icon-btn" onclick="openHelpModal()">❓ Помощ</button>
                 <button id="btn-sound-toggle" class="icon-btn" onclick="toggleSound()">🔊 Звук: ВКЛ</button>
-                <span class="admin-badge admin-only">🛡️ Админ режим</span>
-                <button class="icon-btn admin-only" onclick="openAdminModal()">⚙️ Редактор</button>
+                <span class="admin-badge admin-only">🛡️ Админ</span>
+                <button class="icon-btn admin-only" onclick="openAdminModal()">⚙️ Редактор и теми</button>
                 <button class="icon-btn admin-only" onclick="logoutAdmin()">🚪 Изход</button>
                 <button class="icon-btn admin-login-btn" onclick="openLoginModal()">🔒 Администратор</button>
             </div>
@@ -1003,87 +833,48 @@
             <div class="setup-container">
                 <div class="logo-badge">
                     <div class="logo-title">КОЙ ДА ЗНАЕ?</div>
-                    <div class="logo-subtitle">Икономическо издание</div>
+                    <div id="setup-theme-subtitle" class="logo-subtitle">Мултитематична куиз игра</div>
                 </div>
 
-                <!-- Избор на режим: Локална vs Онлайн -->
-                <div class="mode-switcher">
-                    <button id="btn-play-local" class="btn btn-blue" onclick="setPlayMode('local')">🖥️ Локална игра (1 екран)</button>
-                    <button id="btn-play-online" class="btn btn-outline" onclick="setPlayMode('online')">🌐 Онлайн мултиплейър (2+ устройства)</button>
-                </div>
-
-                <!-- ЛОКАЛЕН РЕЖИМ -->
-                <div id="local-setup-panel" class="setup-grid">
-                    <div class="team-setup-card team-1">
-                        <h2>⚡ Отбор 1</h2>
+                <div id="setup-main-grid" class="setup-main-grid single-col">
+                    <!-- КАРТА ЗА УЧЕНИЦИ (СВОБОДЕН ДОСТЪП) -->
+                    <div class="panel-card blue">
+                        <h3>🎮 Присъедини се към игра</h3>
                         <div class="form-group">
-                            <label for="input-team1-name">Име на отбора</label>
-                            <input id="input-team1-name" class="form-control" type="text" value="Отбор 1">
+                            <label for="join-room-code">4-цифрен код на стаята</label>
+                            <input id="join-room-code" class="form-control" type="text" maxlength="4" placeholder="напр. 4821" style="text-align:center; font-size:1.3rem; font-weight:800; letter-spacing:5px;">
                         </div>
                         <div class="form-group">
-                            <label for="input-team1-captains">Участници / Капитани</label>
-                            <input id="input-team1-captains" class="form-control" type="text" value="Икономисти А">
+                            <label for="join-team-name">Име на вашия отбор</label>
+                            <input id="join-team-name" class="form-control" type="text" placeholder="напр. Банкерите">
                         </div>
+                        <div style="display:flex; gap:10px; margin-top:4px;">
+                            <button class="btn btn-blue" style="flex:1; padding:10px; font-size:0.9rem;" onclick="joinOnlineRoom(1)">⚡ Отбор 1</button>
+                            <button class="btn btn-pink" style="flex:1; padding:10px; font-size:0.9rem;" onclick="joinOnlineRoom(2)">🔥 Отбор 2</button>
+                        </div>
+                        <div id="player-wait-msg" style="display:none; text-align:center; color:var(--correct-green); font-weight:700; font-size:0.9rem; margin-top:6px;"></div>
                     </div>
-                    <div class="team-setup-card team-2">
-                        <h2>🔥 Отбор 2</h2>
+
+                    <!-- КАРТА ЗА ВОДЕЩ / АДМИНИСТРАТОР (САМО ЗА АДМИН) -->
+                    <div class="panel-card gold admin-only" style="display:none; flex-direction:column;">
+                        <h3>👑 Водещ (Администратор)</h3>
                         <div class="form-group">
-                            <label for="input-team2-name">Име на отбора</label>
-                            <input id="input-team2-name" class="form-control" type="text" value="Отбор 2">
+                            <label for="setup-theme-select">Активна тема</label>
+                            <select id="setup-theme-select" class="form-control" onchange="selectActiveTheme(this.value)"></select>
                         </div>
-                        <div class="form-group">
-                            <label for="input-team2-captains">Участници / Капитани</label>
-                            <input id="input-team2-captains" class="form-control" type="text" value="Икономисти Б">
+                        <div style="display:flex; gap:8px;">
+                            <button class="btn btn-gold" style="flex:1; font-size:0.86rem; padding:10px;" onclick="createOnlineRoom()">🌐 Създай онлайн стая</button>
+                            <button class="btn btn-outline" style="flex:1; font-size:0.86rem; padding:10px;" onclick="startLocalGame()">🖥️ Локална игра</button>
                         </div>
-                    </div>
-                </div>
-
-                <!-- ОНЛАЙН МУЛТИПЛЕЙЪР РЕЖИМ -->
-                <div id="online-setup-panel" class="online-panel">
-                    <div id="fb-config-warning" class="fb-warning" style="display:none;">
-                        ⚠️ <b>Режим на симулация:</b> За да свържете реални различни устройства, поставете вашия безплатен Firebase ключ в <code>const FIREBASE_CONFIG = { ... }</code> най-горе в скрипта на <code>index.html</code>.
-                    </div>
-                    <div class="online-cols">
-                        <div class="online-box">
-                            <h3>👑 Водещ (Хост)</h3>
-                            <p style="font-size:0.84rem; color:var(--text-muted);">Създайте стая и споделете 4-цифрения код с двата отбора.</p>
-                            <button id="btn-create-room" class="btn btn-gold" onclick="createOnlineRoom()">✨ Създай стая</button>
-                            <div id="host-lobby-info" style="display:none;">
-                                <div id="host-room-code" class="room-code-display">----</div>
-                                <div class="lobby-status" style="margin:8px 0;">
-                                    <div id="lobby-t1-status" class="status-chip">Отбор 1: изчакване...</div>
-                                    <div id="lobby-t2-status" class="status-chip">Отбор 2: изчакване...</div>
-                                </div>
-                                <button class="btn btn-blue" style="width:100%;" onclick="startOnlineGame()">▶ Старт на онлайн играта</button>
+                        <div id="host-lobby-info" style="display:none; margin-top:6px;">
+                            <div id="host-room-code" class="room-code-display">----</div>
+                            <div class="lobby-status" style="margin:8px 0;">
+                                <div id="lobby-t1-status" class="status-chip">Отбор 1: изчакване...</div>
+                                <div id="lobby-t2-status" class="status-chip">Отбор 2: изчакване...</div>
                             </div>
-                        </div>
-
-                        <div class="online-box">
-                            <h3>🎮 Присъедини се като отбор</h3>
-                            <div class="form-group">
-                                <label for="join-room-code">4-цифрен код на стаята</label>
-                                <input id="join-room-code" class="form-control" type="text" maxlength="4" placeholder="напр. 4821" style="text-align:center; font-weight:800; letter-spacing:4px;">
-                            </div>
-                            <div class="form-group">
-                                <label for="join-team-name">Име на вашия отбор</label>
-                                <input id="join-team-name" class="form-control" type="text" placeholder="напр. Банкерите">
-                            </div>
-                            <div style="display:flex; gap:8px;">
-                                <button class="btn btn-blue" style="flex:1; padding:10px; font-size:0.88rem;" onclick="joinOnlineRoom(0)">⚡ Отбор 1</button>
-                                <button class="btn btn-pink" style="flex:1; padding:10px; font-size:0.88rem;" onclick="joinOnlineRoom(1)">🔥 Отбор 2</button>
-                            </div>
-                            <div id="player-wait-msg" style="display:none; text-align:center; color:var(--correct-green); font-weight:700; font-size:0.88rem; margin-top:4px;"></div>
+                            <button class="btn btn-blue" style="width:100%;" onclick="startOnlineGame()">▶ Стартирай онлайн играта</button>
                         </div>
                     </div>
-                </div>
-
-                <!-- Действия на началния екран -->
-                <div class="setup-actions" id="local-start-actions">
-                    <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center;">
-                        <button id="btn-unit-eur" class="btn btn-blue" style="padding: 8px 18px; font-size: 0.9rem; min-height: 38px;" onclick="setScoreUnit('eur')">💶 Игра в Евро (€)</button>
-                        <button id="btn-unit-pts" class="btn btn-outline" style="padding: 8px 18px; font-size: 0.9rem; min-height: 38px;" onclick="setScoreUnit('pts')">🏅 Игра в Точки (т.)</button>
-                    </div>
-                    <button class="btn btn-gold" style="padding: 14px 38px; font-size: 1.15rem;" onclick="startLocalGame()">▶ ЗАПОЧНИ ИГРАТА</button>
                 </div>
             </div>
         </section>
@@ -1092,13 +883,13 @@
         <div id="shared-scoreboard" class="scoreboard" style="display:none;">
             <div id="panel-team-1" class="score-panel team-1 active-turn">
                 <div class="turn-pill">На ход</div>
-                <div class="score-info" onclick="hostSetActiveTeam(0)" title="Кликни за смяна на реда">
+                <div>
                     <div id="display-team1-name" class="score-team-name">Отбор 1</div>
-                    <div id="display-team1-captains" class="score-captains">Икономисти А</div>
+                    <div id="display-team1-status" class="score-captains"></div>
                 </div>
                 <div class="score-right">
                     <div id="display-team1-score" class="score-value">0 €</div>
-                    <div class="score-adjust host-only">
+                    <div class="score-adjust host-score-controls">
                         <button class="mini-btn" onclick="adjustScore(0, 50)">+</button>
                         <button class="mini-btn" onclick="adjustScore(0, -50)">−</button>
                     </div>
@@ -1112,13 +903,13 @@
 
             <div id="panel-team-2" class="score-panel team-2">
                 <div class="turn-pill">На ход</div>
-                <div class="score-info" onclick="hostSetActiveTeam(1)" title="Кликни за смяна на реда">
+                <div>
                     <div id="display-team2-name" class="score-team-name">Отбор 2</div>
-                    <div id="display-team2-captains" class="score-captains">Икономисти Б</div>
+                    <div id="display-team2-status" class="score-captains"></div>
                 </div>
                 <div class="score-right">
                     <div id="display-team2-score" class="score-value">0 €</div>
-                    <div class="score-adjust host-only">
+                    <div class="score-adjust host-score-controls">
                         <button class="mini-btn" onclick="adjustScore(1, 50)">+</button>
                         <button class="mini-btn" onclick="adjustScore(1, -50)">−</button>
                     </div>
@@ -1128,14 +919,13 @@
 
         <!-- 2. ТАБЛО С 12 КАТЕГОРИИ -->
         <section id="screen-board" class="screen">
+            <div id="turn-banner" class="turn-banner">Зареждане...</div>
             <div id="categories-grid" class="board-grid"></div>
             <div class="board-footer host-only">
+                <button class="btn btn-outline" onclick="hostSwapTurn()">🔁 Смени ход</button>
                 <button id="btn-switch-round" class="btn btn-blue" onclick="toggleRound()">🔄 Към Кръг 2 (200 €)</button>
                 <button class="btn btn-pink" onclick="openFinalRound()">🏆 КЪМ ФИНАЛА</button>
                 <button class="btn btn-outline" onclick="resetCurrentGame()">♻️ Нова игра</button>
-            </div>
-            <div id="player-board-wait" style="display:none; text-align:center; color:var(--neon-blue); font-weight:700; padding:8px;">
-                ⏳ Водещият избира следващата категория...
             </div>
         </section>
 
@@ -1146,23 +936,18 @@
                     <div id="q-category-badge" class="meta-badge">Категория</div>
                     <div id="q-value-badge" class="meta-value">100 €</div>
                 </div>
-
                 <div id="q-text" class="question-text">Въпрос...</div>
                 <div id="q-options" class="options-grid"></div>
-
-                <!-- Статус на отговорите на живо в онлайн режим -->
                 <div id="live-answers-bar" class="live-answers-bar">
                     <span id="live-t1-ans" class="live-pill t1">Отбор 1: мисли...</span>
                     <span id="live-t2-ans" class="live-pill t2">Отбор 2: мисли...</span>
                 </div>
-
                 <div id="q-explanation" class="explanation-box">
                     <div class="explanation-title">💡 Любопитен факт:</div>
                     <div id="q-explanation-text"></div>
                 </div>
-
                 <div class="question-actions host-only">
-                    <button id="btn-check-answer" class="btn btn-gold" onclick="checkAnswer()" disabled>✔ ПРОВЕРИ ОТГОВОРА</button>
+                    <button id="btn-check-answer" class="btn btn-gold" onclick="checkAnswer()" disabled>✔ ПОКАЖИ ОТГОВОРА</button>
                     <button id="btn-back-board" class="btn btn-blue" onclick="backToBoard(true)" style="display:none;">↩ КЪМ ТАБЛОТО</button>
                     <button class="btn btn-outline" onclick="backToBoard(false)">Отказ</button>
                 </div>
@@ -1174,30 +959,28 @@
         <section id="screen-final" class="screen">
             <div class="question-card" style="border-color: var(--neon-pink);">
                 <div class="question-meta">
-                    <div class="meta-badge" style="border-color: var(--neon-pink); color: var(--neon-pink); background: rgba(255,42,133,0.15);">🏆 ФИНАЛЕН РУНД • ЗАЛОЗИ</div>
+                    <div class="meta-badge" style="border-color: var(--neon-pink); color: var(--neon-pink); background: rgba(255,42,133,0.15);">🏆 ФИНАЛЕН РУНД • ТАЙНИ ЗАЛОЗИ</div>
                     <button class="btn btn-outline host-only" style="padding: 6px 14px; font-size: 0.85rem; min-height: 36px;" onclick="backToBoard(false)">↩ Табло</button>
                 </div>
 
-                <!-- Фаза 1: Залози -->
                 <div id="final-bets-phase">
-                    <div class="question-text" style="margin-bottom: 10px;">Направете своите залози!</div>
+                    <div class="question-text" style="margin-bottom: 10px;">Направете своите тайни залози!</div>
                     <div class="final-bets-grid">
                         <div id="final-bet-card-1" class="bet-card team-1">
                             <h3 id="final-bet-team1-name" style="color: var(--neon-blue);">Отбор 1</h3>
                             <div id="final-bet-team1-score" class="bet-current-score">0 €</div>
                             <div class="form-group">
-                                <label for="input-bet-1" id="label-bet-1">Залог (€)</label>
-                                <input id="input-bet-1" class="form-control" type="number" min="0" value="0" style="text-align:center; font-size: 1.25rem; font-weight: 800;">
+                                <label id="label-bet-1" for="input-bet-1">Залог (€)</label>
+                                <input id="input-bet-1" class="form-control" type="number" min="0" value="0" style="text-align:center; font-size:1.25rem; font-weight:800;">
                             </div>
                             <button id="btn-lock-bet-1" class="btn btn-blue" style="width:100%; display:none;" onclick="lockOnlineBet(0)">🔒 Заключи залога</button>
                         </div>
-
                         <div id="final-bet-card-2" class="bet-card team-2">
                             <h3 id="final-bet-team2-name" style="color: var(--neon-pink);">Отбор 2</h3>
                             <div id="final-bet-team2-score" class="bet-current-score">0 €</div>
                             <div class="form-group">
-                                <label for="input-bet-2" id="label-bet-2">Залог (€)</label>
-                                <input id="input-bet-2" class="form-control" type="number" min="0" value="0" style="text-align:center; font-size: 1.25rem; font-weight: 800;">
+                                <label id="label-bet-2" for="input-bet-2">Залог (€)</label>
+                                <input id="input-bet-2" class="form-control" type="number" min="0" value="0" style="text-align:center; font-size:1.25rem; font-weight:800;">
                             </div>
                             <button id="btn-lock-bet-2" class="btn btn-pink" style="width:100%; display:none;" onclick="lockOnlineBet(1)">🔒 Заключи залога</button>
                         </div>
@@ -1207,33 +990,28 @@
                     </div>
                 </div>
 
-                <!-- Фаза 2: Финален въпрос -->
                 <div id="final-question-phase" style="display:none; flex-direction:column; gap:10px;">
                     <div id="final-q-text" class="question-text">Финален въпрос...</div>
                     <div id="final-q-options" class="options-grid"></div>
-
                     <div class="final-pick-row">
-                        <div id="final-picker-1" class="final-team-picker team-1">
-                            <div id="picker-team1-label" style="color: var(--neon-blue); font-weight: 800; font-size:0.9rem;">Отбор 1</div>
+                        <div class="final-team-picker team-1">
+                            <div id="picker-team1-label" style="color: var(--neon-blue); font-weight:800; font-size:0.9rem;">Отбор 1</div>
                             <div class="picker-btns" id="picker-team1-btns"></div>
                         </div>
-                        <div id="final-picker-2" class="final-team-picker team-2">
-                            <div id="picker-team2-label" style="color: var(--neon-pink); font-weight: 800; font-size:0.9rem;">Отбор 2</div>
+                        <div class="final-team-picker team-2">
+                            <div id="picker-team2-label" style="color: var(--neon-pink); font-weight:800; font-size:0.9rem;">Отбор 2</div>
                             <div class="picker-btns" id="picker-team2-btns"></div>
                         </div>
                     </div>
-
                     <div id="final-explanation" class="explanation-box">
                         <div class="explanation-title">💡 Обяснение:</div>
                         <div id="final-explanation-text"></div>
                     </div>
-
                     <div class="question-actions host-only">
                         <button id="btn-check-final" class="btn btn-gold" onclick="checkFinalAnswer()" disabled>🏆 РАЗКРИЙ ПОБЕДИТЕЛЯ</button>
                         <button class="btn btn-outline" onclick="openFinalRound()">🔁 Друг въпрос</button>
                         <button class="btn btn-blue" onclick="goToHome()">🏠 Начало</button>
                     </div>
-
                     <div id="winner-banner" class="winner-banner">
                         <div id="winner-title" class="winner-title">ПОБЕДИТЕЛ!</div>
                         <div id="winner-subtitle" style="font-size: 1.05rem; color: #fff; margin-top:4px;"></div>
@@ -1260,6 +1038,66 @@
         </div>
     </div>
 
+    <!-- МОДАЛ: ПОМОЩ / РЪКОВОДСТВО -->
+    <div id="modal-help" class="modal-backdrop">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h2>❓ Ръководство за играта „Кой да знае?“</h2>
+                <button class="modal-close" onclick="closeHelpModal()">✕</button>
+            </div>
+            <div class="modal-tabs">
+                <button class="tab-btn active" onclick="switchHelpTab('help-tab-players', this)">🎮 За играчите (Отбори)</button>
+                <button class="tab-btn" onclick="switchHelpTab('help-tab-admin', this)">👑 За администратора (Водещ)</button>
+            </div>
+            <div class="modal-body" style="line-height: 1.55; font-size: 0.95rem;">
+                <div id="help-tab-players" class="help-tab-pane">
+                    <h3 style="color:var(--neon-blue); margin-bottom:8px;">1. Присъединяване към онлайн стая</h3>
+                    <ol style="padding-left:20px; margin-bottom:14px; color:var(--text-muted);">
+                        <li>Въведете <b>4-цифрения код на стаята</b>, даден ви от водещия.</li>
+                        <li>Напишете <b>името на вашия отбор</b> (напр. <i>Банкерите</i>).</li>
+                        <li>Натиснете <b>„⚡ Отбор 1“</b> или <b>„🔥 Отбор 2“</b> и изчакайте играта да започне.</li>
+                    </ol>
+                    <h3 style="color:var(--neon-blue); margin-bottom:8px;">2. Как се играе (Кръг 1 и Кръг 2)</h3>
+                    <ul style="padding-left:20px; margin-bottom:14px; color:var(--text-muted);">
+                        <li>В началото играта избира на <b>случаен принцип (рандъм)</b> кой отбор започва пръв.</li>
+                        <li>Когато над таблото видите <b>„🟢 ВАШ РЕД Е!“</b>, кликнете върху желаната категория.</li>
+                        <li>След като въпросът се отвори на всички екрани, изберете вашия отговор (<b>А, Б, В или Г</b>).</li>
+                        <li>Водещият разкрива верния отговор и точките се начисляват автоматично.</li>
+                    </ul>
+                    <h3 style="color:var(--neon-blue); margin-bottom:8px;">3. Финален рунд (Тайни залози)</h3>
+                    <ul style="padding-left:20px; margin-bottom:14px; color:var(--text-muted);">
+                        <li>Въведете своя залог (от 0 до текущия си резултат) и натиснете <b>„🔒 Заключи залога“</b>.</li>
+                        <li>Когато се появи финалният въпрос, изберете своя отговор. При верен отговор залогът се добавя, при грешен – се изважда.</li>
+                    </ul>
+                    <p style="color:var(--neon-gold); font-size:0.88rem;"><b>Съвет:</b> Ако презаредите страницата или ви прекъсне връзката, влезте отново със същия 4-цифрен код и изберете своя отбор.</p>
+                </div>
+
+                <div id="help-tab-admin" class="help-tab-pane" style="display:none;">
+                    <h3 style="color:var(--neon-gold); margin-bottom:8px;">1. Вход и настройки</h3>
+                    <ul style="padding-left:20px; margin-bottom:14px; color:var(--text-muted);">
+                        <li>Натиснете <b>„🔒 Администратор“</b> горе вдясно и въведете паролата (по подразбиране: <b>1234</b>).</li>
+                        <li>Изберете активна тема от 5-те вградени теми и режим на точкуване: <b>Евро (€)</b> или <b>Точки (т.)</b>.</li>
+                    </ul>
+                    <h3 style="color:var(--neon-gold); margin-bottom:8px;">2. Стартиране на игра</h3>
+                    <ul style="padding-left:20px; margin-bottom:14px; color:var(--text-muted);">
+                        <li><b>Онлайн стая:</b> Натиснете <b>„🌐 Създай онлайн стая“</b>, дайте 4-цифрения код на отборите и след като двата светнат в зелено, натиснете <b>„▶ Стартирай онлайн играта“</b>. Системата ще хвърли случаен жребий кой започва пръв.</li>
+                        <li><b>Локална игра:</b> Натиснете <b>„🖥️ Локална игра“</b> за игра на един компютър/проектор.</li>
+                    </ul>
+                    <h3 style="color:var(--neon-gold); margin-bottom:8px;">3. Контрол по време на игра</h3>
+                    <ul style="padding-left:20px; margin-bottom:14px; color:var(--text-muted);">
+                        <li><b>„✔ ПОКАЖИ ОТГОВОРА“</b> – разкрива верния отговор и начислява точките.</li>
+                        <li><b>„🔁 Смени ход“</b> – авариен бутон за ръчна смяна на реда.</li>
+                        <li><b>„+ / −“ до резултата</b> – ръчна корекция (видима <b>само</b> за администратора).</li>
+                        <li><b>„🔄 Към Кръг 2“</b> – удвоява стойността на въпросите на 200.</li>
+                        <li><b>„🏆 КЪМ ФИНАЛА“</b> – стартира финалния рунд с тайни залози.</li>
+                    </ul>
+                    <h3 style="color:var(--neon-gold); margin-bottom:8px;">4. Теми, въпроси и Smart Text Parser</h3>
+                    <p style="color:var(--text-muted);">От бутона <b>„⚙️ Редактор и теми“</b> можете да създавате нови теми (<b>+ Нова</b>), да редактирате въпроси и категории, да извличате въпроси от текст/файлове и да правите <b>JSON Експорт / Импорт</b>.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- МОДАЛ: АДМИНИСТРАТОРСКИ ПАНЕЛ -->
     <div id="modal-admin" class="modal-backdrop">
         <div class="modal-box">
@@ -1268,111 +1106,100 @@
                 <button class="modal-close" onclick="closeAdminModal()">✕</button>
             </div>
             <div class="modal-tabs">
-                <button class="tab-btn active" onclick="switchAdminTab('tab-questions', this)">📝 Въпроси</button>
+                <button class="tab-btn active" onclick="switchAdminTab('tab-themes', this)">📚 Теми</button>
+                <button class="tab-btn" onclick="switchAdminTab('tab-questions', this)">📝 Въпроси</button>
                 <button class="tab-btn" onclick="switchAdminTab('tab-categories', this)">🗂️ Категории</button>
                 <button class="tab-btn" onclick="switchAdminTab('tab-parser', this)">📄 Smart Text Parser</button>
                 <button class="tab-btn" onclick="switchAdminTab('tab-settings', this)">💾 Експорт / Настройки</button>
             </div>
             <div class="modal-body">
-                <!-- ТАБ 1: ВЪПРОСИ -->
-                <div id="tab-questions" class="admin-tab-pane active">
+                <!-- ТАБ 1: ТЕМИ -->
+                <div id="tab-themes" class="admin-tab-pane active">
+                    <div class="editor-grid-2" style="margin-bottom:14px;">
+                        <div class="form-group">
+                            <label>Избери активна тема</label>
+                            <select id="admin-theme-select" class="form-control" onchange="selectActiveTheme(this.value)"></select>
+                        </div>
+                        <div class="form-group">
+                            <label>Създай нова тема</label>
+                            <div style="display:flex; gap:8px;">
+                                <input id="new-theme-name" class="form-control" type="text" placeholder="напр. Български език">
+                                <button class="btn btn-gold" style="padding:8px 16px; min-height:40px; font-size:0.85rem;" onclick="createNewTheme()">+ Нова</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="themes-list"></div>
+                </div>
+
+                <!-- ТАБ 2: ВЪПРОСИ -->
+                <div id="tab-questions" class="admin-tab-pane">
                     <input type="hidden" id="edit-q-id" value="">
                     <div class="editor-grid-2">
-                        <div class="form-group">
-                            <label>Категория</label>
-                            <select id="edit-category" class="form-control"></select>
-                        </div>
-                        <div class="form-group">
-                            <label>Верен отговор</label>
-                            <select id="edit-correct" class="form-control">
-                                <option value="0">А</option>
-                                <option value="1">Б</option>
-                                <option value="2">В</option>
-                                <option value="3">Г</option>
-                            </select>
-                        </div>
+                        <div class="form-group"><label>Категория</label><select id="edit-category" class="form-control"></select></div>
+                        <div class="form-group"><label>Верен отговор</label><select id="edit-correct" class="form-control"><option value="0">А</option><option value="1">Б</option><option value="2">В</option><option value="3">Г</option></select></div>
                     </div>
-                    <div class="form-group">
-                        <label>Текст на въпроса</label>
-                        <input id="edit-question" class="form-control" type="text" placeholder="Въведете въпрос...">
-                    </div>
+                    <div class="form-group"><label>Текст на въпроса</label><input id="edit-question" class="form-control" type="text"></div>
                     <div class="editor-grid-2">
                         <div class="form-group"><label>Вариант А</label><input id="edit-opt-0" class="form-control" type="text"></div>
                         <div class="form-group"><label>Вариант Б</label><input id="edit-opt-1" class="form-control" type="text"></div>
                         <div class="form-group"><label>Вариант В</label><input id="edit-opt-2" class="form-control" type="text"></div>
                         <div class="form-group"><label>Вариант Г (по желание)</label><input id="edit-opt-3" class="form-control" type="text"></div>
                     </div>
-                    <div class="form-group">
-                        <label>Любопитен факт / обяснение</label>
-                        <input id="edit-explanation" class="form-control" type="text">
-                    </div>
-                    <div style="display:flex; gap:10px; margin-bottom:16px; flex-wrap:wrap;">
-                        <button class="btn btn-gold" style="padding:8px 20px; font-size:0.9rem; min-height:38px;" onclick="saveQuestion()">💾 Запази</button>
-                        <button class="btn btn-outline" style="padding:8px 16px; font-size:0.9rem; min-height:38px;" onclick="clearEditorForm()">Изчисти</button>
+                    <div class="form-group"><label>Любопитен факт / обяснение</label><input id="edit-explanation" class="form-control" type="text"></div>
+                    <div style="display:flex; gap:10px; margin-bottom:14px; flex-wrap:wrap;">
+                        <button class="btn btn-gold" style="padding:8px 20px; font-size:0.88rem; min-height:38px;" onclick="saveQuestion()">💾 Запази</button>
+                        <button class="btn btn-outline" style="padding:8px 16px; font-size:0.88rem; min-height:38px;" onclick="clearEditorForm()">Изчисти</button>
                         <select id="filter-category" class="form-control" style="max-width:240px;" onchange="renderQuestionsList()"></select>
                     </div>
                     <div id="questions-list"></div>
                 </div>
 
-                <!-- ТАБ 2: КАТЕГОРИИ -->
+                <!-- ТАБ 3: КАТЕГОРИИ -->
                 <div id="tab-categories" class="admin-tab-pane">
                     <div id="categories-editor-list" class="editor-grid-2"></div>
-                    <button class="btn btn-gold" style="margin-top:14px;" onclick="saveCategoryNames()">💾 Запази имената на категориите</button>
+                    <button class="btn btn-gold" style="margin-top:12px;" onclick="saveCategoryNames()">💾 Запази категориите</button>
                 </div>
 
-                <!-- ТАБ 3: SMART TEXT PARSER -->
+                <!-- ТАБ 4: SMART TEXT PARSER -->
                 <div id="tab-parser" class="admin-tab-pane">
                     <div id="parser-dropzone" class="dropzone" onclick="document.getElementById('parser-file-input').click()">
                         📂 Провлачете <b>.txt</b> или <b>.md</b> файл тук или кликнете за избор
                         <input id="parser-file-input" type="file" accept=".txt,.md" style="display:none;" onchange="handleParserFile(event)">
                     </div>
                     <div class="editor-grid-2">
-                        <div class="form-group">
-                            <label>Режим на извличане</label>
-                            <select id="parser-mode" class="form-control">
-                                <option value="structured">Разпознаване на готови въпроси (А/Б/В/Г + Верен:)</option>
-                                <option value="generate">Автоматично генериране от учебен текст</option>
-                            </select>
-                        </div>
-                        <div class="form-group">
-                            <label>Добави в категория</label>
-                            <select id="parser-category" class="form-control"></select>
-                        </div>
+                        <div class="form-group"><label>Режим</label><select id="parser-mode" class="form-control"><option value="structured">Готови въпроси (А/Б/В/Г + Верен:)</option><option value="generate">Генериране от учебен текст</option></select></div>
+                        <div class="form-group"><label>Категория</label><select id="parser-category" class="form-control"></select></div>
                     </div>
-                    <div class="form-group">
-                        <label>Или поставете текст директно тук:</label>
-                        <textarea id="parser-text" class="form-control" rows="5" placeholder="Пример:&#10;В: Какво е инфлация?&#10;А) Спад на цените&#10;Б) Общо повишение на цените&#10;В) Ръст на износа&#10;Верен: Б"></textarea>
-                    </div>
-                    <div style="display:flex; gap:10px; margin-bottom:14px; flex-wrap:wrap;">
-                        <button class="btn btn-blue" style="padding:8px 18px; font-size:0.9rem; min-height:38px;" onclick="runSmartParser()">🔍 Извлечи въпроси</button>
-                        <button id="btn-commit-parsed" class="btn btn-gold" style="padding:8px 18px; font-size:0.9rem; min-height:38px; display:none;" onclick="commitParsedQuestions()">➕ Добави избраните</button>
+                    <div class="form-group"><label>Текст:</label><textarea id="parser-text" class="form-control" rows="5" placeholder="В: Какво е инфлация?&#10;А) Спад на цените&#10;Б) Общо повишение на цените&#10;В) Ръст на износа&#10;Верен: Б"></textarea></div>
+                    <div style="display:flex; gap:10px; margin-bottom:12px;">
+                        <button class="btn btn-blue" style="padding:8px 18px; min-height:38px; font-size:0.88rem;" onclick="runSmartParser()">🔍 Извлечи въпроси</button>
+                        <button id="btn-commit-parsed" class="btn btn-gold" style="padding:8px 18px; min-height:38px; font-size:0.88rem; display:none;" onclick="commitParsedQuestions()">➕ Добави извлечените</button>
                     </div>
                     <div id="parser-preview"></div>
                 </div>
 
-                <!-- ТАБ 4: ЕКСПОРТ / ИМПОРТ / ПАРОЛА -->
+                <!-- ТАБ 5: ЕКСПОРТ / ИМПОРТ / ПАРОЛА -->
                 <div id="tab-settings" class="admin-tab-pane">
-                    <div class="editor-grid-2" style="margin-bottom:20px;">
-                        <div class="online-box">
+                    <div class="editor-grid-2" style="margin-bottom:16px;">
+                        <div class="panel-card">
                             <h3>📤 Експорт (JSON)</h3>
-                            <p style="font-size:0.85rem; color:var(--text-muted);">Изтеглете всички категории и въпроси като файл за резервно копие или прехвърляне.</p>
-                            <button class="btn btn-blue" onclick="exportDatabase()">Изтегли базата (JSON)</button>
+                            <button class="btn btn-blue" onclick="exportDatabase(false)">Текущата тема</button>
+                            <button class="btn btn-outline" onclick="exportDatabase(true)">Цялата база теми</button>
                         </div>
-                        <div class="online-box">
+                        <div class="panel-card">
                             <h3>📥 Импорт (JSON)</h3>
-                            <p style="font-size:0.85rem; color:var(--text-muted);">Заредете предварително запазен JSON файл с ваши авторски въпроси.</p>
                             <button class="btn btn-gold" onclick="document.getElementById('import-json-input').click()">Зареди JSON файл</button>
                             <input id="import-json-input" type="file" accept=".json" style="display:none;" onchange="importDatabase(event)">
                         </div>
                     </div>
-                    <div class="online-box" style="margin-bottom:16px;">
-                        <h3>🔑 Смяна на администраторска парола</h3>
+                    <div class="panel-card" style="margin-bottom:14px;">
+                        <h3>🔑 Смяна на парола</h3>
                         <div style="display:flex; gap:10px; flex-wrap:wrap;">
                             <input id="new-admin-pass" class="form-control" type="password" placeholder="Нова парола" style="max-width:260px;">
-                            <button class="btn btn-pink" style="padding:8px 20px; font-size:0.9rem;" onclick="changeAdminPassword()">Обнови паролата</button>
+                            <button class="btn btn-pink" style="padding:8px 20px; font-size:0.88rem;" onclick="changeAdminPassword()">Обнови</button>
                         </div>
                     </div>
-                    <button class="btn btn-outline" onclick="resetQuestionsToDefault()">↺ Възстанови началните 24+3 икономически въпроса</button>
+                    <button class="btn btn-outline" onclick="resetAllThemesToDefault()">↺ Възстанови всички 5 вградени теми</button>
                 </div>
             </div>
         </div>
@@ -1382,7 +1209,7 @@
 
     <script>
         /* =========================================================
-           НАСТРОЙКА НА FIREBASE (ПОСТАВЕТЕ ВАШИЯ БЕЗПЛАТЕН КЛЮЧ ТУК)
+           1. FIREBASE REALTIME DATABASE (ВГРАДЕН КОНФИГ)
            ========================================================= */
         const FIREBASE_CONFIG = {
             apiKey: "AIzaSyC_Pzq8wEMxjpXXUj88BK4M2RbjIbKkCpA",
@@ -1394,79 +1221,284 @@
             appId: "1:1036545360658:web:8733e62f9c677c026569cb"
         };
 
-        const IS_FIREBASE_CONFIGURED = Boolean(FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.databaseURL);
         let fbDb = null;
         let roomRef = null;
-
-        if (IS_FIREBASE_CONFIGURED && typeof firebase !== 'undefined') {
-            try {
+        try {
+            if (typeof firebase !== 'undefined') {
                 firebase.initializeApp(FIREBASE_CONFIG);
                 fbDb = firebase.database();
-            } catch (e) {
-                console.warn('Firebase init error:', e);
             }
-        }
+        } catch (e) { console.warn('Firebase init error:', e); }
 
         /* =========================================================
-           1. ДАННИ: 12 ИКОНОМИЧЕСКИ КАТЕГОРИИ + 24 + 3 ВЪПРОСА
+           2. 5 ВГРАДЕНИ ТЕМИ (ПО 12 КАТЕГОРИИ, 24 + 3 ВЪПРОСА)
            ========================================================= */
-        const DEFAULT_CATEGORIES = [
-            { id: 'macro', name: 'Макроикономика', icon: '📈' },
-            { id: 'micro', name: 'Микроикономика', icon: '⚖️' },
-            { id: 'finance', name: 'Финанси', icon: '💰' },
-            { id: 'marketing', name: 'Маркетинг', icon: '📣' },
-            { id: 'accounting', name: 'Счетоводство', icon: '📒' },
-            { id: 'management', name: 'Мениджмънт', icon: '👔' },
-            { id: 'taxes', name: 'Данъци и бюджет', icon: '🏛️' },
-            { id: 'global', name: 'Световна икономика', icon: '🌍' },
-            { id: 'startup', name: 'Предприемачество', icon: '🚀' },
-            { id: 'banking', name: 'Банки и кредит', icon: '🏦' },
-            { id: 'markets', name: 'Пазари и цени', icon: '🏷️' },
-            { id: 'history', name: 'Иконом. история', icon: '📜' },
-            { id: 'final', name: 'Финални въпроси', icon: '⭐' }
+        const DEFAULT_THEMES = [
+            {
+                id: 'economics',
+                name: 'Икономика и бизнес',
+                icon: '📈',
+                builtIn: true,
+                categories: [
+                    { id: 'c1', name: 'Макроикономика', icon: '📈' },
+                    { id: 'c2', name: 'Микроикономика', icon: '⚖️' },
+                    { id: 'c3', name: 'Финанси', icon: '💰' },
+                    { id: 'c4', name: 'Маркетинг', icon: '📣' },
+                    { id: 'c5', name: 'Счетоводство', icon: '📒' },
+                    { id: 'c6', name: 'Мениджмънт', icon: '👔' },
+                    { id: 'c7', name: 'Данъци и бюджет', icon: '🏛️' },
+                    { id: 'c8', name: 'Световна икономика', icon: '🌍' },
+                    { id: 'c9', name: 'Предприемачество', icon: '🚀' },
+                    { id: 'c10', name: 'Банки и кредит', icon: '🏦' },
+                    { id: 'c11', name: 'Пазари и цени', icon: '🏷️' },
+                    { id: 'c12', name: 'Икономическа история', icon: '📜' },
+                    { id: 'final', name: 'Финални въпроси', icon: '⭐' }
+                ],
+                questions: [
+                    { id: 1, categoryId: 'c1', question: 'Какво измерва Брутният вътрешен продукт (БВП)?', options: ['Стойността на крайните стоки и услуги в страната за година', 'Само приходите от данъци', 'Общия брой на работещите'], correct: 0, explanation: 'БВП е основният измерител за размера и растежа на икономиката.' },
+                    { id: 2, categoryId: 'c1', question: 'Как се нарича трайното намаляване на общото равнище на цените?', options: ['Инфлация', 'Дефлация', 'Стагфлация'], correct: 1, explanation: 'Дефлацията често кара хората да отлагат покупки и забавя икономиката.' },
+                    { id: 3, categoryId: 'c2', question: 'Какво се случва с търсенето на нормална стока при по-висока цена?', options: ['Намалява', 'Увеличава се', 'Не се променя'], correct: 0, explanation: 'Според закона за търсенето цената и търсеното количество са обратно пропорционални.' },
+                    { id: 4, categoryId: 'c2', question: 'Пазар с един-единствен продавач на уникална стока се нарича:', options: ['Олигопол', 'Монопол', 'Дуопол'], correct: 1, explanation: 'От гръцки „монопол“ означава един продавач.' },
+                    { id: 5, categoryId: 'c3', question: 'Как се нарича разпределянето на инвестициите в различни активи?', options: ['Диверсификация', 'Спекулация', 'Амортизация'], correct: 0, explanation: 'Диверсификацията намалява риска от голяма загуба.' },
+                    { id: 6, categoryId: 'c3', question: 'Какво представлява „сложната лихва“?', options: ['Лихва само върху главницата', 'Лихва върху главницата и натрупаните лихви', 'Такса за теглене'], correct: 1, explanation: 'При дълги периоди сложната лихва води до експоненциален растеж.' },
+                    { id: 7, categoryId: 'c4', question: 'Кои са класическите 4P в маркетинг микса?', options: ['Product, Price, Place, Promotion', 'People, Profit, Plan, Power', 'Print, Post, Phone, Pay'], correct: 0, explanation: 'Продукт, Цена, Дистрибуция и Комуникация.' },
+                    { id: 8, categoryId: 'c4', question: 'Как се нарича разпознаваемият образ на една марка в съзнанието на клиентите?', options: ['Бранд', 'Баланс', 'Бруто'], correct: 0, explanation: 'Силният бранд носи доверие и по-висока стойност.' },
+                    { id: 9, categoryId: 'c5', question: 'Кое е основното счетоводно уравнение?', options: ['Активи = Собствен капитал + Пасиви', 'Приходи = Данъци + Разходи', 'Печалба = Активи − Кредити'], correct: 0, explanation: 'Балансът винаги е равен от двете страни.' },
+                    { id: 10, categoryId: 'c5', question: 'Постепенното изхабяване на дълготраен актив в разходите се нарича:', options: ['Амортизация', 'Инвентаризация', 'Ликвидация'], correct: 0, explanation: 'Машините и сградите губят стойност във времето.' },
+                    { id: 11, categoryId: 'c6', question: 'Какво означава „S“ в целите SMART?', options: ['Specific (Конкретна)', 'Simple (Проста)', 'Secret (Тайна)'], correct: 0, explanation: 'SMART целите са конкретни, измерими, постижими, релевантни и срочни.' },
+                    { id: 12, categoryId: 'c6', question: 'Кой анализ оценява силните, слабите страни, възможностите и заплахите?', options: ['SWOT анализ', 'PEST анализ', 'ABC анализ'], correct: 0, explanation: 'Използва се в почти всяка бизнес стратегия.' },
+                    { id: 13, categoryId: 'c7', question: 'Какъв е стандартният процент на ДДС в България?', options: ['10%', '20%', '25%'], correct: 1, explanation: 'ДДС е косвен данък върху крайното потребление.' },
+                    { id: 14, categoryId: 'c7', question: 'Когато разходите на бюджета надвишават приходите, имаме:', options: ['Бюджетен излишък', 'Бюджетен дефицит', 'Балансиран бюджет'], correct: 1, explanation: 'Дефицитът обикновено се финансира с държавен дълг.' },
+                    { id: 15, categoryId: 'c8', question: 'Продажбата на български стоки в чужбина се нарича:', options: ['Внос (Импорт)', 'Износ (Експорт)', 'Квота'], correct: 1, explanation: 'Превишението на износа над вноса дава положително търговско салдо.' },
+                    { id: 16, categoryId: 'c8', question: 'Коя е общата валута на Еврозоната?', options: ['Евро (€)', 'Франк', 'Долар'], correct: 0, explanation: 'Използва се от над 20 държави в ЕС.' },
+                    { id: 17, categoryId: 'c9', question: 'Какво означава MVP при стартъп?', options: ['Минимално жизнеспособен продукт', 'Най-скъп продукт', 'Месечен валутен план'], correct: 0, explanation: 'MVP служи за бърз тест с реални клиенти.' },
+                    { id: 18, categoryId: 'c9', question: 'Кой инвестира капитал срещу дял в бързорастящ стартъп?', options: ['Венчър инвеститор (VC)', 'Нотариус', 'Касиер'], correct: 0, explanation: 'VC фондовете поемат висок риск за висок потенциал.' },
+                    { id: 19, categoryId: 'c10', question: 'Коя институция определя основния лихвен процент?', options: ['Централната банка', 'Търговската банка', 'Общината'], correct: 0, explanation: 'Тя отговаря за паричната стабилност.' },
+                    { id: 20, categoryId: 'c10', question: 'Какво показва ГПР при кредит?', options: ['Годишният процент на разходите', 'Гарантиран пазарен ръст', 'Годишна печалба'], correct: 0, explanation: 'Включва лихвата плюс всички задължителни такси.' },
+                    { id: 21, categoryId: 'c11', question: 'Точката, в която търсенето и предлагането са равни, е:', options: ['Пазарно равновесие', 'Ценови таван', 'Криза'], correct: 0, explanation: 'Там няма нито излишък, нито дефицит.' },
+                    { id: 22, categoryId: 'c11', question: 'Нелегалната или неотчетена търговия се нарича:', options: ['Черен пазар', 'Открит пазар', 'Фондов пазар'], correct: 0, explanation: 'Често възниква при забрани или високи данъци.' },
+                    { id: 23, categoryId: 'c12', question: 'Кой е авторът на „Богатството на народите“?', options: ['Адам Смит', 'Кейнс', 'Маркс'], correct: 0, explanation: 'Издадена през 1776 г., книгата полага основите на модерната икономика.' },
+                    { id: 24, categoryId: 'c12', question: 'Кой балон от XVII в. в Нидерландия е свързан с цветя?', options: ['Лалеманията', 'Розовият бум', 'Ирисовата криза'], correct: 0, explanation: 'Една рядка луковица е струвала колкото къща в Амстердам.' },
+                    { id: 25, categoryId: 'final', question: 'Коя страна измерва „Брутно национално щастие“ вместо само БВП?', options: ['Бутан', 'Швейцария', 'Исландия'], correct: 0, explanation: 'Бутан въвежда този индекс през 70-те години.' },
+                    { id: 26, categoryId: 'final', question: 'Какво показва финансовото „правило 72“?', options: ['За колко години парите се удвояват', 'Данък общ доход', 'Минимална заплата'], correct: 0, explanation: '72 делено на годишната лихва дава приблизителните години за удвояване.' },
+                    { id: 27, categoryId: 'final', question: 'Коя компания първа достигна капитализация от 1 трилион долара?', options: ['Apple', 'Microsoft', 'Amazon'], correct: 0, explanation: 'Това се случва на 2 август 2018 г.' }
+                ]
+            },
+            {
+                id: 'general',
+                name: 'Обща култура (ТВ стил)',
+                icon: '🎭',
+                builtIn: true,
+                categories: [
+                    { id: 'c1', name: 'Храна', icon: '🍕' },
+                    { id: 'c2', name: 'Кино', icon: '🎬' },
+                    { id: 'c3', name: 'Пътувания', icon: '✈️' },
+                    { id: 'c4', name: 'България', icon: '🇧🇬' },
+                    { id: 'c5', name: 'Животни', icon: '🦩' },
+                    { id: 'c6', name: 'Музика', icon: '🎵' },
+                    { id: 'c7', name: 'Спорт', icon: '🏆' },
+                    { id: 'c8', name: 'Любопитно', icon: '🤯' },
+                    { id: 'c9', name: 'Изобретения', icon: '💡' },
+                    { id: 'c10', name: 'Изкуство', icon: '🎨' },
+                    { id: 'c11', name: 'Космос', icon: '🚀' },
+                    { id: 'c12', name: 'Ежедневие', icon: '☕' },
+                    { id: 'final', name: 'Финални въпроси', icon: '⭐' }
+                ],
+                questions: [
+                    { id: 1, categoryId: 'c1', question: 'Коя храна може да остане годна за ядене над 3000 години?', options: ['Пчелен мед', 'Ориз', 'Зехтин'], correct: 0, explanation: 'В египетски гробници е намерен годен мед.' },
+                    { id: 2, categoryId: 'c1', question: 'Какво се е ползвало като валута от ацтеките?', options: ['Какаови зърна', 'Семки', 'Орехи'], correct: 0, explanation: 'С 10 зърна можело да се купи заек.' },
+                    { id: 3, categoryId: 'c2', question: 'От какво е направен ревът на Т-Рекс в „Джурасик Парк“?', options: ['Слонче, тигър и алигатор', 'Лъв', 'Мотор'], correct: 0, explanation: 'Звуковият екип смесва няколко животни.' },
+                    { id: 4, categoryId: 'c2', question: 'Колко „Оскар“-а печели „Титаник“?', options: ['7', '11', '14'], correct: 1, explanation: 'Рекордът от 11 статуетки се дели с още два филма.' },
+                    { id: 5, categoryId: 'c3', question: 'В кой град е забранено да пускаш водата в тоалетната след 22 ч.?', options: ['В много блокове в Швейцария', 'Париж', 'Рим'], correct: 0, explanation: 'Правилата за нощна тишина са много строги.' },
+                    { id: 6, categoryId: 'c3', question: 'Коя е най-посещаваната държава от туристи в света?', options: ['Франция', 'Испания', 'САЩ'], correct: 0, explanation: 'Над 80 милиона туристи годишно.' },
+                    { id: 7, categoryId: 'c4', question: 'Кой български град е „Столица на хумора“?', options: ['Габрово', 'Пловдив', 'Трявна'], correct: 0, explanation: 'Известен с Домът на хумора и сатирата.' },
+                    { id: 8, categoryId: 'c4', question: 'Коя е най-високата планина в България и на Балканите?', options: ['Рила', 'Пирин', 'Стара планина'], correct: 0, explanation: 'Връх Мусала е 2925 м.' },
+                    { id: 9, categoryId: 'c5', question: 'Кое животно спи, държейки лапи с партньора си?', options: ['Морската видра', 'Пингвинът', 'Бобърът'], correct: 0, explanation: 'За да не ги отнесе течението.' },
+                    { id: 10, categoryId: 'c5', question: 'Какъв е цветът на кожата на полярната мечка?', options: ['Черен', 'Розов', 'Бял'], correct: 0, explanation: 'Черната кожа задържа топлината на слънцето.' },
+                    { id: 11, categoryId: 'c6', question: 'Коя е първата песен, изсвирена в космоса?', options: ['Jingle Bells', 'Happy Birthday', 'Yesterday'], correct: 0, explanation: 'Изсвирена е на хармоника от астронавти през 1965 г.' },
+                    { id: 12, categoryId: 'c6', question: 'Колко струни има стандартната китара?', options: ['5', '6', '7'], correct: 1, explanation: 'E-A-D-G-B-E.' },
+                    { id: 13, categoryId: 'c7', question: 'Защо топките за голф имат вдлъбнатини?', options: ['За да летят по-далеч', 'За красота', 'За по-лесно хващане'], correct: 0, explanation: 'Намаляват въздушното съпротивление.' },
+                    { id: 14, categoryId: 'c7', question: 'Колко минути трае едно футболно полувреме?', options: ['40', '45', '50'], correct: 1, explanation: 'Плюс добавеното време от съдията.' },
+                    { id: 15, categoryId: 'c8', question: 'Коя държава през 1932 г. губи „война“ срещу птиците ему?', options: ['Австралия', 'Нова Зеландия', 'ЮАР'], correct: 0, explanation: 'Птиците се оказали твърде бързи за войниците.' },
+                    { id: 16, categoryId: 'c8', question: 'Какво означава японската дума „Цундоку“?', options: ['Купуваш книги, без да ги четеш', 'Спиш в метрото', 'Пътуваш сам'], correct: 0, explanation: 'Често срещано хоби сред читателите.' },
+                    { id: 17, categoryId: 'c9', question: 'За какво първоначално е създадено фолиото с балончета (Bubble Wrap)?', options: ['За 3D тапет', 'За изолация на ракети', 'За обувки'], correct: 0, explanation: 'Идеята за тапет се провалила през 1957 г.' },
+                    { id: 18, categoryId: 'c9', question: 'За какво е създадена Кока-Кола през 1886 г.?', options: ['Като лекарство/тоник', 'За спортисти', 'За сладкиши'], correct: 0, explanation: 'Продавана е в аптеките.' },
+                    { id: 19, categoryId: 'c10', question: 'Кой е нарисувал „Мона Лиза“?', options: ['Леонардо да Винчи', 'Микеланджело', 'Ван Гог'], correct: 0, explanation: 'Намира се в Лувъра, Париж.' },
+                    { id: 20, categoryId: 'c10', question: 'Кой е авторът на „Звездна нощ“?', options: ['Винсент ван Гог', 'Пикасо', 'Моне'], correct: 0, explanation: 'Рисувана е през 1889 г.' },
+                    { id: 21, categoryId: 'c11', question: 'На коя планета денонощието е по-дълго от годината?', options: ['Венера', 'Марс', 'Меркурий'], correct: 0, explanation: 'Върти се много бавно около оста си.' },
+                    { id: 22, categoryId: 'c11', question: 'Как мирише Космосът според астронавтите?', options: ['Печено месо и барут', 'Свежа мента', 'Лимон'], correct: 0, explanation: 'Усеща се по скафандрите след космическа разходка.' },
+                    { id: 23, categoryId: 'c12', question: 'Коя е най-кратката пълна дума-изречение в английския език?', options: ['Go!', 'Hi!', 'No!'], correct: 0, explanation: 'Повелително изречение с подразбиращ се подлог.' },
+                    { id: 24, categoryId: 'c12', question: 'С каква скорост излиза въздухът при кихане?', options: ['Около 160 км/ч', '20 км/ч', '5 км/ч'], correct: 0, explanation: 'Сравнима е със скорост на автомобил по магистрала.' },
+                    { id: 25, categoryId: 'final', question: 'В коя страна има около 5 пъти повече овце от хора?', options: ['Нова Зеландия', 'Швейцария', 'Гърция'], correct: 0, explanation: 'Близо 25 млн. овце и 5 млн. жители.' },
+                    { id: 26, categoryId: 'final', question: 'Кой учен отказва да стане президент на Израел през 1952 г.?', options: ['Алберт Айнщайн', 'Никола Тесла', 'Алън Тюринг'], correct: 0, explanation: 'Той казва, че му липсва опит с политиката.' },
+                    { id: 27, categoryId: 'final', question: 'Кое английско число има букви, подредени по азбучен ред?', options: ['Forty (40)', 'Five (5)', 'Ten (10)'], correct: 0, explanation: 'F-O-R-T-Y е единственото такова число.' }
+                ]
+            },
+            {
+                id: 'it',
+                name: 'Информатика и технологии',
+                icon: '💻',
+                builtIn: true,
+                categories: [
+                    { id: 'c1', name: 'Изкуствен интелект', icon: '🤖' },
+                    { id: 'c2', name: 'Киберсигурност', icon: '🛡️' },
+                    { id: 'c3', name: 'Програмиране', icon: '💻' },
+                    { id: 'c4', name: 'Хардуер', icon: '🖥️' },
+                    { id: 'c5', name: 'Интернет', icon: '🌐' },
+                    { id: 'c6', name: 'Гейминг', icon: '🎮' },
+                    { id: 'c7', name: 'Социални мрежи', icon: '📱' },
+                    { id: 'c8', name: 'Софтуер', icon: '🧩' },
+                    { id: 9, id: 'c9', name: 'Алгоритми', icon: '🔢' },
+                    { id: 'c10', name: 'Бази данни', icon: '🗄️' },
+                    { id: 'c11', name: 'Мобилни устройства', icon: '📲' },
+                    { id: 'c12', name: 'Техн. история', icon: '📼' },
+                    { id: 'final', name: 'Финални въпроси', icon: '⭐' }
+                ],
+                questions: [
+                    { id: 1, categoryId: 'c1', question: 'Какво означава съкращението AI?', options: ['Artificial Intelligence', 'Automated Internet', 'Active Input'], correct: 0, explanation: 'Изкуствен интелект.' },
+                    { id: 2, categoryId: 'c1', question: 'Кой тест проверява дали машина може да имитира човек в разговор?', options: ['Тест на Тюринг', 'Тест на Ом', 'Тест на Нютон'], correct: 0, explanation: 'Предложен от Алън Тюринг през 1950 г.' },
+                    { id: 3, categoryId: 'c2', question: 'Как се нарича измама чрез фалшив имейл за кражба на пароли?', options: ['Фишинг', 'Бъг', 'Сърфиране'], correct: 0, explanation: 'Идва от „fishing“ (риболов).' },
+                    { id: 4, categoryId: 'c2', question: 'Какво е 2FA?', options: ['Двуфакторна автентикация', 'Втора папка', 'Бърз интернет'], correct: 0, explanation: 'Добавя втори слой сигурност към паролата.' },
+                    { id: 5, categoryId: 'c3', question: 'Кой език се използва за стилизиране на уеб страници?', options: ['CSS', 'SQL', 'C++'], correct: 0, explanation: 'Cascading Style Sheets.' },
+                    { id: 6, categoryId: 'c3', question: 'Кой символ обикновено бележи коментар в Python?', options: ['#', '//', '<!--'], correct: 0, explanation: 'Всичко след # на реда се игнорира.' },
+                    { id: 7, categoryId: 'c4', question: 'Какво е CPU?', options: ['Централен процесор', 'Видеокарта', 'Захранване'], correct: 0, explanation: 'Мозъкът на компютъра.' },
+                    { id: 8, categoryId: 'c4', question: 'Коя памет губи данните си при изключване на компютъра?', options: ['RAM', 'SSD', 'HDD'], correct: 0, explanation: 'RAM е оперативната (временна) памет.' },
+                    { id: 9, categoryId: 'c5', question: 'Какво означава HTTP?', options: ['HyperText Transfer Protocol', 'High Tech Text Page', 'Home Transfer'], correct: 0, explanation: 'Протокол за пренос на хипертекст.' },
+                    { id: 10, categoryId: 'c5', question: 'Какво превежда домейна (напр. google.com) в IP адрес?', options: ['DNS', 'USB', 'PDF'], correct: 0, explanation: 'Domain Name System – „телефонният указател“ на интернет.' },
+                    { id: 11, categoryId: 'c6', question: 'Коя е най-продаваната видеоигра на всички времена?', options: ['Minecraft', 'Tetris', 'FIFA'], correct: 0, explanation: 'Над 300 милиона продадени копия.' },
+                    { id: 12, categoryId: 'c6', question: 'Какво означава FPS в игрите?', options: ['Frames Per Second', 'Fast Play System', 'Final Player Score'], correct: 0, explanation: 'Брой кадри в секунда.' },
+                    { id: 13, categoryId: 'c7', question: 'Коя мрежа е основана от Марк Зукърбърг през 2004 г.?', options: ['Facebook', 'TikTok', 'LinkedIn'], correct: 0, explanation: 'Стартира в университета Харвард.' },
+                    { id: 14, categoryId: 'c7', question: 'Как се нарича краткият символ # пред дума?', options: ['Хаштаг', 'Хиперлинк', 'Емоджи'], correct: 0, explanation: 'Служи за групиране на публикации по тема.' },
+                    { id: 15, categoryId: 'c8', question: 'Коя операционна система има пингвин за лого?', options: ['Linux', 'Windows', 'macOS'], correct: 0, explanation: 'Пингвинът се казва Tux.' },
+                    { id: 16, categoryId: 'c8', question: 'Какво е Open Source софтуер?', options: ['С отворен код', 'Безплатен само за 1 ден', 'Само за телефони'], correct: 0, explanation: 'Всеки може да разглежда и подобрява кода.' },
+                    { id: 17, categoryId: 'c9', question: 'Как се нарича стъпка по стъпка процедура за решаване на задача?', options: ['Алгоритъм', 'Пиксел', 'Байт'], correct: 0, explanation: 'Кръстена на математика Ал-Хорезми.' },
+                    { id: 18, categoryId: 'c9', question: 'Колко бита има в 1 байт?', options: ['8', '16', '32'], correct: 0, explanation: 'Стандартният байт съдържа 8 бита.' },
+                    { id: 19, categoryId: 'c10', question: 'Кой език е стандарт за работа с релационни бази данни?', options: ['SQL', 'HTML', 'CSS'], correct: 0, explanation: 'Structured Query Language.' },
+                    { id: 20, categoryId: 'c10', question: 'Как се нарича уникалният идентификатор на ред в таблица?', options: ['Primary Key', 'Foreign Word', 'Index Tab'], correct: 0, explanation: 'Първичен ключ.' },
+                    { id: 21, categoryId: 'c11', question: 'Какво означава NFC при безконтактно плащане?', options: ['Near Field Communication', 'New File Copy', 'Net Fast Connect'], correct: 0, explanation: 'Връзка на много близко разстояние.' },
+                    { id: 22, categoryId: 'c11', question: 'Коя компания разработва Android?', options: ['Google', 'Apple', 'Microsoft'], correct: 0, explanation: 'Най-използваната мобилна ОС в света.' },
+                    { id: 23, categoryId: 'c12', question: 'Кой е смятан за първия програмист в историята?', options: ['Ада Лъвлейс', 'Бил Гейтс', 'Стив Джобс'], correct: 0, explanation: 'Пише алгоритъм още през XIX век.' },
+                    { id: 24, categoryId: 'c12', question: 'От какво е направена първата компютърна мишка през 1964 г.?', options: ['От дърво', 'От метал', 'От стъкло'], correct: 0, explanation: 'Създадена е от Дъглас Енгълбарт.' },
+                    { id: 25, categoryId: 'final', question: 'Защо грешките в софтуера се наричат „bugs“ (буболечки)?', options: ['Истинска молец попаднала в реле на компютър', 'Заради шрифта', 'Случайна дума'], correct: 0, explanation: 'Случаят е от 1947 г. с Грейс Хопър.' },
+                    { id: 26, categoryId: 'final', question: 'Кой е създателят на World Wide Web (WWW)?', options: ['Тим Бърнърс-Лий', 'Илон Мъск', 'Джеф Безос'], correct: 0, explanation: 'Създаден е в CERN през 1989 г.' },
+                    { id: 27, categoryId: 'final', question: 'Колко мегабайта приблизително е 1 гигабайт (двоично)?', options: ['1024 MB', '512 MB', '2000 MB'], correct: 0, explanation: '2 на десета степен = 1024.' }
+                ]
+            },
+            {
+                id: 'history_geo',
+                name: 'История и география',
+                icon: '🌍',
+                builtIn: true,
+                categories: [
+                    { id: 'c1', name: 'Българска история', icon: '🇧🇬' },
+                    { id: 'c2', name: 'Древен свят', icon: '🏛️' },
+                    { id: 'c3', name: 'Средновековие', icon: '⚔️' },
+                    { id: 'c4', name: 'Съвременна история', icon: '📰' },
+                    { id: 'c5', name: 'Столици', icon: '🏙️' },
+                    { id: 'c6', name: 'Реки и планини', icon: '⛰️' },
+                    { id: 'c7', name: 'Държави и знамена', icon: '🚩' },
+                    { id: 'c8', name: 'Велики открития', icon: '🧭' },
+                    { id: 'c9', name: 'Геогр. рекорди', icon: '🥇' },
+                    { id: 'c10', name: 'Култури и традиции', icon: '🎎' },
+                    { id: 'c11', name: 'Изобретения', icon: '⚙️' },
+                    { id: 'c12', name: 'Карти и компаси', icon: '🗺️' },
+                    { id: 'final', name: 'Финални въпроси', icon: '⭐' }
+                ],
+                questions: [
+                    { id: 1, categoryId: 'c1', question: 'През коя година е основана Дунавска България?', options: ['681 г.', '864 г.', '1878 г.'], correct: 0, explanation: 'От хан Аспарух.' },
+                    { id: 2, categoryId: 'c1', question: 'Кой създава глаголицата?', options: ['Св. Кирил и Методий', 'Хан Крум', 'Цар Симеон'], correct: 0, explanation: 'През 855 г.' },
+                    { id: 3, categoryId: 'c2', question: 'Къде са построени Великите пирамиди?', options: ['Египет', 'Гърция', 'Месопотамия'], correct: 0, explanation: 'В Гиза край Кайро.' },
+                    { id: 4, categoryId: 'c2', question: 'Кой е главният бог на Олимп?', options: ['Зевс', 'Аполон', 'Посейдон'], correct: 0, explanation: 'Бог на гръмотевиците.' },
+                    { id: 5, categoryId: 'c3', question: 'Коя империя пада през 1453 г.?', options: ['Византийската', 'Римската', 'Персийската'], correct: 0, explanation: 'С превземането на Константинопол.' },
+                    { id: 6, categoryId: 'c3', question: 'Как се нарича документът от 1215 г. в Англия?', options: ['Магна харта', 'Златната була', 'Харта на ООН'], correct: 0, explanation: 'Ограничава властта на краля.' },
+                    { id: 7, categoryId: 'c4', question: 'През коя година пада Берлинската стена?', options: ['1989 г.', '1995 г.', '1979 г.'], correct: 0, explanation: 'Символ на края на Студената война.' },
+                    { id: 8, categoryId: 'c4', question: 'Коя година България се присъединява към ЕС?', options: ['2007 г.', '2004 г.', '2010 г.'], correct: 0, explanation: 'На 1 януари 2007 г.' },
+                    { id: 9, categoryId: 'c5', question: 'Коя е столицата на Австралия?', options: ['Канбера', 'Сидни', 'Мелбърн'], correct: 0, explanation: 'Често бъркана със Сидни.' },
+                    { id: 10, categoryId: 'c5', question: 'Коя е столицата на Канада?', options: ['Отава', 'Торонто', 'Монреал'], correct: 0, explanation: 'Разположена в провинция Онтарио.' },
+                    { id: 11, categoryId: 'c6', question: 'Коя е най-дългата река в България?', options: ['Искър', 'Марица', 'Струма'], correct: 0, explanation: 'Дълга е около 368 км (без Дунав).' },
+                    { id: 12, categoryId: 'c6', question: 'Коя е най-високата планинска верига на Земята?', options: ['Хималаите', 'Андите', 'Алпите'], correct: 0, explanation: 'Там е връх Еверест.' },
+                    { id: 13, categoryId: 'c7', question: 'Коя държава има кленово листо на знамето си?', options: ['Канада', 'Япония', 'Норвегия'], correct: 0, explanation: 'Червено кленово листо.' },
+                    { id: 14, categoryId: 'c7', question: 'Кое е единственото знаме, което не е правоъгълник?', options: ['Непал', 'Швейцария', 'Ватиканът'], correct: 0, explanation: 'Има форма на два триъгълника.' },
+                    { id: 15, categoryId: 'c8', question: 'Кой достига Америка през 1492 г.?', options: ['Христофор Колумб', 'Фернандо Магелан', 'Васко да Гама'], correct: 0, explanation: 'Търсейки западен път към Индия.' },
+                    { id: 16, categoryId: 'c8', question: 'Чия експедиция прави първото околосветско пътешествие?', options: ['Фернандо Магелан', 'Джеймс Кук', 'Марко Поло'], correct: 0, explanation: 'Започва през 1519 г.' },
+                    { id: 17, categoryId: 'c9', question: 'Коя е най-голямата пустиня с пясък в света?', options: ['Сахара', 'Гоби', 'Калахари'], correct: 0, explanation: 'Покрива голяма част от Северна Африка.' },
+                    { id: 18, categoryId: 'c9', question: 'Кой е най-големият океан?', options: ['Тихият океан', 'Атлантическият', 'Индийският'], correct: 0, explanation: 'Покрива около 1/3 от Земята.' },
+                    { id: 19, categoryId: 'c10', question: 'От коя държава произлиза оригами?', options: ['Япония', 'Китай', 'Корея'], correct: 0, explanation: 'Изкуството на сгъване на хартия.' },
+                    { id: 20, categoryId: 'c10', question: 'Къде се провежда известният карнавал в Рио?', options: ['Бразилия', 'Испания', 'Мексико'], correct: 0, explanation: 'Едно от най-големите събития в света.' },
+                    { id: 21, categoryId: 'c11', question: 'Кой изобретява печатарската преса в Европа?', options: ['Йохан Гутенберг', 'Галилей', 'Нютон'], correct: 0, explanation: 'През XV век.' },
+                    { id: 22, categoryId: 'c11', question: 'Кой е изобретателят на телефона?', options: ['Александър Греъм Бел', 'Томас Едисон', 'Тесла'], correct: 0, explanation: 'Патентован през 1876 г.' },
+                    { id: 23, categoryId: 'c12', question: 'Към коя посока сочи червената стрелка на компаса?', options: ['Север', 'Юг', 'Изток'], correct: 0, explanation: 'Заради магнитното поле на Земята.' },
+                    { id: 24, categoryId: 'c12', question: 'Как се нарича линията с 0° географска ширина?', options: ['Екватор', 'Гринуич', 'Тропик'], correct: 0, explanation: 'Разделя Земята на Северно и Южно полукълбо.' },
+                    { id: 25, categoryId: 'final', question: 'Коя е единствената страна на два континента, известна с град Истанбул?', options: ['Турция', 'Гърция', 'Италия'], correct: 0, explanation: 'Босфорът разделя Европа и Азия.' },
+                    { id: 26, categoryId: 'final', question: 'През коя година е издигната Айфеловата кула?', options: ['1889 г.', '1905 г.', '1850 г.'], correct: 0, explanation: 'За Световното изложение в Париж.' },
+                    { id: 27, categoryId: 'final', question: 'Кой е най-малкият континент на Земята?', options: ['Австралия', 'Европа', 'Антарктида'], correct: 0, explanation: 'Едновременно държава и континент.' }
+                ]
+            },
+            {
+                id: 'ecology',
+                name: 'Екология и природни науки',
+                icon: '🌿',
+                builtIn: true,
+                categories: [
+                    { id: 'c1', name: 'Космос и астрономия', icon: '🌌' },
+                    { id: 'c2', name: 'Човешкото тяло', icon: '🧠' },
+                    { id: 'c3', name: 'Животински свят', icon: '🦁' },
+                    { id: 'c4', name: 'Растения', icon: '🌱' },
+                    { id: 'c5', name: 'Климат и време', icon: '🌦️' },
+                    { id: 'c6', name: 'Физика', icon: '⚛️' },
+                    { id: 'c7', name: 'Химия', icon: '🧪' },
+                    { id: 'c8', name: 'Рециклиране', icon: '♻️' },
+                    { id: 'c9', name: 'Възобн. енергия', icon: '☀️' },
+                    { id: 'c10', name: 'Океани и води', icon: '🌊' },
+                    { id: 'c11', name: 'Природни явления', icon: '⚡' },
+                    { id: 'c12', name: 'Биология', icon: '🧬' },
+                    { id: 'final', name: 'Финални въпроси', icon: '⭐' }
+                ],
+                questions: [
+                    { id: 1, categoryId: 'c1', question: 'Коя планета е известна като „Червената планета“?', options: ['Марс', 'Юпитер', 'Венера'], correct: 0, explanation: 'Заради железния оксид по повърхността ѝ.' },
+                    { id: 2, categoryId: 'c1', question: 'Колко планети има в Слънчевата система?', options: ['7', '8', '9'], correct: 1, explanation: 'От 2006 г. Плутон е планета-джудже.' },
+                    { id: 3, categoryId: 'c2', question: 'Кой орган в тялото не усеща болка?', options: ['Мозъкът', 'Сърцето', 'Кожата'], correct: 0, explanation: 'Няма рецептори за болка.' },
+                    { id: 4, categoryId: 'c2', question: 'Кой е най-големият орган на човешкото тяло?', options: ['Кожата', 'Черният дроб', 'Белият дроб'], correct: 0, explanation: 'Около 1.5–2 квадратни метра площ.' },
+                    { id: 5, categoryId: 'c3', question: 'Кой е най-бързият сухоземен хищник?', options: ['Гепардът', 'Лъвът', 'Тигърът'], correct: 0, explanation: 'Развива до 110 км/ч на кратки разстояния.' },
+                    { id: 6, categoryId: 'c3', question: 'Кое е най-голямото животно, живяло някога на Земята?', options: ['Синият кит', 'Тиранозавър Рекс', 'Африкански слон'], correct: 0, explanation: 'Достига над 30 метра дължина.' },
+                    { id: 7, categoryId: 'c4', question: 'Как се нарича процесът, чрез който растенията правят храна от светлина?', options: ['Фотосинтеза', 'Дишане', 'Изпарение'], correct: 0, explanation: 'Отделят кислород в атмосферата.' },
+                    { id: 8, categoryId: 'c4', question: 'Кой пигмент придава зеления цвят на листата?', options: ['Хлорофил', 'Меланин', 'Каротин'], correct: 0, explanation: 'Поглъща слънчева светлина.' },
+                    { id: 9, categoryId: 'c5', question: 'Кой газ е основен причинител на парниковия ефект?', options: ['Въглероден диоксид', 'Кислород', 'Азот'], correct: 0, explanation: 'Задържа топлината в атмосферата.' },
+                    { id: 10, categoryId: 'c5', question: 'Как се нарича слоят, който ни пази от UV лъчите?', options: ['Озонов слой', 'Стратосферна вода', 'Облачен пояс'], correct: 0, explanation: 'Намира се в стратосферата.' },
+                    { id: 11, categoryId: 'c6', question: 'С каква скорост се движи светлината във вакуум?', options: ['~300 000 км/сек', '~1000 км/сек', '~340 м/сек'], correct: 0, explanation: 'Най-високата възможна скорост във Вселената.' },
+                    { id: 12, categoryId: 'c6', question: 'Кой закон е свързан с падащата ябълка?', options: ['Всемирно привличане (Нютон)', 'Закон на Ом', 'Закон на Архимед'], correct: 0, explanation: 'Обяснява гравитацията.' },
+                    { id: 13, categoryId: 'c7', question: 'Какъв е химичният знак на водата?', options: ['H2O', 'CO2', 'O2'], correct: 0, explanation: 'Два атома водород и един кислород.' },
+                    { id: 14, categoryId: 'c7', question: 'Кой елемент има символ „Au“?', options: ['Злато', 'Сребро', 'Алуминий'], correct: 0, explanation: 'От латинското Aurum.' },
+                    { id: 15, categoryId: 'c8', question: 'В кой цвят контейнер се изхвърля пластмасата?', options: ['Жълт', 'Син', 'Зелен'], correct: 0, explanation: 'Син е за хартия, зелен за стъкло.' },
+                    { id: 16, categoryId: 'c8', question: 'Кой материал може да се рециклира безкрайно без загуба на качество?', options: ['Стъклото', 'Хартията', 'Стиропорът'], correct: 0, explanation: 'Стъклото не губи свойствата си.' },
+                    { id: 17, categoryId: 'c9', question: 'Каква енергия използват фотоволтаичните панели?', options: ['Слънчева', 'Вятърна', 'Геотермална'], correct: 0, explanation: 'Превръщат светлината директно в ток.' },
+                    { id: 18, categoryId: 'c9', question: 'Кой източник на енергия НЕ е възобновяем?', options: ['Въглища', 'Вятър', 'Вода'], correct: 0, explanation: 'Изкопаемите горива са ограничени.' },
+                    { id: 19, categoryId: 'c10', question: 'Приблизително колко процента от Земята е покрита с вода?', options: ['71%', '45%', '90%'], correct: 0, explanation: 'Повечето е солена океанска вода.' },
+                    { id: 20, categoryId: 'c10', question: 'Коя е най-дълбоката точка в океаните?', options: ['Марианската падина', 'Черно море', 'Бермудски триъгълник'], correct: 0, explanation: 'Около 11 000 метра дълбочина.' },
+                    { id: 21, categoryId: 'c11', question: 'Как се нарича светенето в небето край полюсите?', options: ['Полярно сияние', 'Метеорен дъжд', 'Затъмнение'], correct: 0, explanation: 'Aurora Borealis / Australis.' },
+                    { id: 22, categoryId: 'c11', question: 'Защо виждаме светкавицата преди да чуем гърма?', options: ['Светлината е по-бърза от звука', 'Звукът тръгва по-късно', 'Вятърът го спира'], correct: 0, explanation: 'Разликата е почти милион пъти.' },
+                    { id: 23, categoryId: 'c12', question: 'Какво означава ДНК?', options: ['Дезоксирибонуклеинова киселина', 'Динамичен код', 'Двойна клетка'], correct: 0, explanation: 'Носи генетичната информация.' },
+                    { id: 24, categoryId: 'c12', question: 'Как се наричат „електроцентралите“ на клетката?', options: ['Митохондрии', 'Ядро', 'Рибозоми'], correct: 0, explanation: 'Произвеждат енергия (АТФ).' },
+                    { id: 25, categoryId: 'final', question: 'Какъв процент от световната сладка вода е заключена в ледници?', options: ['Около 69%', 'Около 10%', 'Около 25%'], correct: 0, explanation: 'По-голямата част е в Антарктида и Гренландия.' },
+                    { id: 26, categoryId: 'final', question: 'Кой газ съставлява около 78% от земната атмосфера?', options: ['Азот', 'Кислород', 'Аргон'], correct: 0, explanation: 'Кислородът е около 21%.' },
+                    { id: 27, categoryId: 'final', question: 'Кое е най-голямото живо дърво по обем в света?', options: ['Секвоята „Генерал Шърман“', 'Баобаб', 'Вековен дъб'], correct: 0, explanation: 'Расте в Калифорния, САЩ.' }
+                ]
+            }
         ];
 
-        const DEFAULT_QUESTIONS = [
-            { id: 1, categoryId: 'macro', question: 'Какво измерва Брутният вътрешен продукт (БВП)?', options: ['Общата стойност на всички крайни стоки и услуги в страната за година', 'Само приходите от данъци на държавата', 'Общия брой на работещите граждани'], correct: 0, explanation: 'БВП е основният измерител за размера и растежа на една национална икономика.' },
-            { id: 2, categoryId: 'macro', question: 'Как се нарича трайното намаляване на общото равнище на цените?', options: ['Инфлация', 'Дефлация', 'Стагфлация'], correct: 1, explanation: 'Дефлацията може да изглежда изгодна, но често кара хората да отлагат покупки и забавя икономиката.' },
-            { id: 3, categoryId: 'micro', question: 'Какво се случва с търсенето на една нормална стока при повишаване на цената ѝ (ceteris paribus)?', options: ['Намалява', 'Увеличава се', 'Остава непроменено'], correct: 0, explanation: 'Според закона за търсенето между цената и търсеното количество има обратна зависимост.' },
-            { id: 4, categoryId: 'micro', question: 'Когато на един пазар има само един продавач на уникална стока, пазарът е:', options: ['Олигопол', 'Монопол', 'Съвършена конкуренция'], correct: 1, explanation: 'Думата монопол идва от гръцки и буквално означава „един продавач“.' },
-            { id: 5, categoryId: 'finance', question: 'Какво означава правилото „Не слагай всички яйца в една кошница“ във финансите?', options: ['Диверсификация на риска', 'Спекулация', 'Амортизация'], correct: 0, explanation: 'Разпределянето на инвестициите в различни активи намалява риска от голяма загуба.' },
-            { id: 6, categoryId: 'finance', question: 'Какво представлява „сложната лихва“?', options: ['Лихва само върху главницата', 'Лихва върху главницата и вече натрупаните лихви', 'Държавна такса по кредит'], correct: 1, explanation: 'Приписват на Айнщайн мисълта, че сложната лихва е „осмото чудо на света“.' },
-            { id: 7, categoryId: 'marketing', question: 'Кои са класическите 4P в маркетинг микса?', options: ['Product, Price, Place, Promotion', 'People, Profit, Plan, Power', 'Paper, Print, Post, Phone'], correct: 0, explanation: 'Продукт, Цена, Дистрибуция (Място) и Комуникация (Промоция) са основата на всяка маркетингова стратегия.' },
-            { id: 8, categoryId: 'marketing', question: 'Как се нарича разпознаваемият образ и обещание на една марка в съзнанието на клиентите?', options: ['Бранд', 'Баланс', 'Бруто'], correct: 0, explanation: 'Силният бранд позволява на компаниите да продават на по-високи цени заради доверието на потребителите.' },
-            { id: 9, categoryId: 'accounting', question: 'Кое е основното счетоводно уравнение?', options: ['Активи = Собствен капитал + Пасиви', 'Приходи = Данъци + Разходи', 'Печалба = Активи − Кредити'], correct: 0, explanation: 'Счетоводният баланс винаги трябва да е равен от двете страни.' },
-            { id: 10, categoryId: 'accounting', question: 'Как се нарича постепенното пренасяне на стойността на дълготраен актив в разходите?', options: ['Амортизация', 'Ликвидация', 'Инвентаризация'], correct: 0, explanation: 'Например една машина губи стойност всяка година и това се отчита като разход за амортизация.' },
-            { id: 11, categoryId: 'management', question: 'Какво означава буквата „S“ в модела за поставяне на цели SMART?', options: ['Specific (Конкретна)', 'Simple (Проста)', 'Secret (Тайна)'], correct: 0, explanation: 'SMART целите са Конкретни, Измерими, Постижими, Релевантни и Ограничени във времето.' },
-            { id: 12, categoryId: 'management', question: 'Кой анализ оценява силните, слабите страни, възможностите и заплахите?', options: ['SWOT анализ', 'PEST анализ', 'ABC анализ'], correct: 0, explanation: 'Strengths, Weaknesses, Opportunities, Threats е един от най-популярните инструменти в бизнеса.' },
-            { id: 13, categoryId: 'taxes', question: 'Какъв е стандартният процент на ДДС в България?', options: ['10%', '20%', '25%'], correct: 1, explanation: 'ДДС е косвен данък, който се плаща от крайния потребител при покупка на стоки и услуги.' },
-            { id: 14, categoryId: 'taxes', question: 'Когато разходите на държавния бюджет надвишават приходите, имаме:', options: ['Бюджетен излишък', 'Бюджетен дефицит', 'Балансиран бюджет'], correct: 1, explanation: 'За да покрие дефицита, държавата обикновено емитира държавни ценни книжа (дълг).' },
-            { id: 15, categoryId: 'global', question: 'Как се нарича продажбата на стоки, произведени в България, към други държави?', options: ['Внос (Импорт)', 'Износ (Експорт)', 'Реекспорт'], correct: 1, explanation: 'Когато износът надвишава вноса, страната има положително търговско салдо.' },
-            { id: 16, categoryId: 'global', question: 'Коя е общата валута на страните от Еврозоната?', options: ['Евро (€)', 'Франк', 'Паунд'], correct: 0, explanation: 'Еврото е в обращение в над 20 държави от Европейския съюз.' },
-            { id: 17, categoryId: 'startup', question: 'Какво означава съкращението MVP при създаване на стартъп?', options: ['Минимално жизнеспособен продукт', 'Най-скъпият видео продукт', 'Месечен валутен план'], correct: 0, explanation: 'MVP позволява на предприемачите да тестват идеята си с реални клиенти при ниски разходи.' },
-            { id: 18, categoryId: 'startup', question: 'Кой предоставя капитал в замяна на дял в млад, бързорастящ бизнес?', options: ['Венчър инвеститор (VC)', 'Нотариус', 'Счетоводител'], correct: 0, explanation: 'Инвеститорите в рисков капитал поемат висок риск, търсейки компании с голям потенциал.' },
-            { id: 19, categoryId: 'banking', question: 'Коя институция определя основния лихвен процент и отговаря за паричната стабилност?', options: ['Централната банка', 'Търговската банка', 'Общината'], correct: 0, explanation: 'В България това е БНБ, а в Еврозоната – Европейската централна банка (ЕЦБ).' },
-            { id: 20, categoryId: 'banking', question: 'Какво показва ГПР при потребителски кредит?', options: ['Годишният процент на разходите', 'Годишната печалба на рентата', 'Гарантираният пазарен риск'], correct: 0, explanation: 'ГПР включва лихвата плюс всички задължителни такси и комисиони по кредита.' },
-            { id: 21, categoryId: 'markets', question: 'Точката, в която търсеното и предлаганото количество са равни, се нарича:', options: ['Пазарно равновесие', 'Ценови таван', 'Кризисна точка'], correct: 0, explanation: 'При равновесната цена на пазара няма нито излишък, нито дефицит.' },
-            { id: 22, categoryId: 'markets', question: 'Какво представлява „черният пазар“?', options: ['Нелегална или неотчетена търговия', 'Нощно пазаруване', 'Магазин за луксозни стоки'], correct: 0, explanation: 'Сивата икономика и черният пазар често възникват при твърде високи данъци или забрани.' },
-            { id: 23, categoryId: 'history', question: 'Кой е авторът на „Богатството на народите“ и баща на модерната икономика?', options: ['Адам Смит', 'Джон Мейнард Кейнс', 'Карл Маркс'], correct: 0, explanation: 'Адам Смит въвежда прочутата метафора за „невидимата ръка на пазара“ през 1776 г.' },
-            { id: 24, categoryId: 'history', question: 'Кой икономически балон през XVII в. в Нидерландия е свързан с цветя?', options: ['Лалеманията', 'Розовият бум', 'Орхидейната криза'], correct: 0, explanation: 'В пика на лалеманията една рядка луковица е струвала колкото къща в Амстердам.' },
-            { id: 25, categoryId: 'final', question: 'Коя е единствената държава в света, която официално измерва „Брутно национално щастие“ вместо само БВП?', options: ['Бутан', 'Швейцария', 'Исландия'], correct: 0, explanation: 'Хималайското кралство Бутан въвежда този индекс през 70-те години на XX век.' },
-            { id: 26, categoryId: 'final', question: 'Какво е средното правило „72“ във финансите?', options: ['72 делено на годишната лихва показва след колко години парите се удвояват', 'Минималният брой акции в портфейл', 'Данъчната ставка за корпорации'], correct: 0, explanation: 'При 8% годишна доходност инвестицията ви се удвоява за приблизително 72 / 8 = 9 години.' },
-            { id: 27, categoryId: 'final', question: 'Коя компания е първата в историята, достигнала пазарна капитализация от 1 трилион долара през 2018 г.?', options: ['Apple', 'Microsoft', 'Amazon'], correct: 0, explanation: 'Apple достига границата от 1 трилион долара на 2 август 2018 г.' }
-        ];
-
-        const STORAGE_KEY_Q = 'koi_da_znae_econ_q_v3';
-        const STORAGE_KEY_C = 'koi_da_znae_econ_c_v3';
-        const STORAGE_KEY_PASS = 'koi_da_znae_admin_pass_v3';
-        const STORAGE_KEY_UNIT = 'koi_da_znae_score_unit_v3';
+        const STORAGE_KEY_THEMES = 'koi_da_znae_themes_v4';
+        const STORAGE_KEY_ACTIVE_THEME = 'koi_da_znae_active_theme_v4';
+        const STORAGE_KEY_PASS = 'koi_da_znae_admin_pass_v4';
+        const STORAGE_KEY_UNIT = 'koi_da_znae_unit_v4';
         const LETTERS = ['А', 'Б', 'В', 'Г'];
 
         /* =========================================================
-           2. СЪСТОЯНИЕ НА ИГРАТА
+           3. СЪСТОЯНИЕ
            ========================================================= */
-        let categories = loadData(STORAGE_KEY_C, DEFAULT_CATEGORIES);
-        let questions = loadData(STORAGE_KEY_Q, DEFAULT_QUESTIONS);
+        let themes = loadThemes();
+        let activeThemeId = localStorage.getItem(STORAGE_KEY_ACTIVE_THEME) || themes[0].id;
+        if (!themes.some(t => t.id === activeThemeId)) activeThemeId = themes[0].id;
+
         let scoreUnit = localStorage.getItem(STORAGE_KEY_UNIT) || 'eur';
         let adminPassword = localStorage.getItem(STORAGE_KEY_PASS) || '1234';
         let isAdmin = false;
@@ -1479,12 +1511,15 @@
         let audioCtx = null;
 
         let state = {
-            phase: 'setup', // 'setup' | 'board' | 'question' | 'final'
+            phase: 'setup',
+            themeId: activeThemeId,
+            themeSnapshot: null,
+            scoreUnit: scoreUnit,
             teams: [
-                { name: 'Отбор 1', captains: 'Икономисти А', score: 0, connected: false },
-                { name: 'Отбор 2', captains: 'Икономисти Б', score: 0, connected: false }
+                { name: 'Отбор 1', score: 0, connected: false },
+                { name: 'Отбор 2', score: 0, connected: false }
             ],
-            activeTeam: 0,
+            activeTurn: 1, // 1 или 2 (автономен избор на категории)
             round: 1,
             playedCategories: [],
             usedQuestionIds: [],
@@ -1493,24 +1528,44 @@
             selectedOption: null,
             onlineAnswers: [null, null],
             answerChecked: false,
-            finalPhase: 'bets', // 'bets' | 'question'
+            finalPhase: 'bets',
             finalQuestion: null,
             finalBets: [0, 0],
-            finalBetsLocked: [false, false],
             finalPicks: [null, null],
             finalChecked: false
         };
 
+        function getActiveTheme() {
+            if (playMode === 'online' && myRole !== 'host' && state.themeSnapshot) {
+                return state.themeSnapshot;
+            }
+            return themes.find(t => t.id === activeThemeId) || themes[0];
+        }
+
+        function loadThemes() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY_THEMES);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+                }
+            } catch (e) {}
+            return JSON.parse(JSON.stringify(DEFAULT_THEMES));
+        }
+
+        function persistThemes() {
+            try { localStorage.setItem(STORAGE_KEY_THEMES, JSON.stringify(themes)); } catch (e) {}
+        }
+
         /* =========================================================
-           3. ЗВУКОВИ ЕФЕКТИ (WEB AUDIO API)
+           4. ЗВУКОВИ ЕФЕКТИ (WEB AUDIO API)
            ========================================================= */
         function getAudioCtx() {
             if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
             if (audioCtx.state === 'suspended') audioCtx.resume();
             return audioCtx;
         }
-
-        function playTone(freq, duration, type = 'sine', delay = 0, vol = 0.14) {
+        function playTone(freq, dur, type = 'sine', delay = 0, vol = 0.14) {
             if (!soundEnabled) return;
             try {
                 const ctx = getAudioCtx();
@@ -1519,14 +1574,13 @@
                 osc.type = type;
                 osc.frequency.setValueAtTime(freq, ctx.currentTime + delay);
                 gain.gain.setValueAtTime(vol, ctx.currentTime + delay);
-                gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + duration);
+                gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + dur);
                 osc.connect(gain);
                 gain.connect(ctx.destination);
                 osc.start(ctx.currentTime + delay);
-                osc.stop(ctx.currentTime + delay + duration);
+                osc.stop(ctx.currentTime + delay + dur);
             } catch (e) {}
         }
-
         const SFX = {
             click: () => playTone(520, 0.08, 'triangle', 0, 0.1),
             select: () => playTone(660, 0.12, 'sine', 0, 0.12),
@@ -1536,44 +1590,15 @@
                 playTone(783.99, 0.22, 'triangle', 0.24, 0.16);
                 playTone(1046.5, 0.4, 'sine', 0.34, 0.18);
             },
-            wrong: () => {
-                playTone(250, 0.26, 'sawtooth', 0, 0.12);
-                playTone(185, 0.4, 'sawtooth', 0.2, 0.14);
-            },
-            round: () => {
-                playTone(440, 0.14, 'sine', 0, 0.12);
-                playTone(554.37, 0.14, 'sine', 0.12, 0.12);
-                playTone(659.25, 0.26, 'triangle', 0.24, 0.14);
-            },
-            fanfare: () => {
-                [523.25, 659.25, 783.99, 1046.5, 783.99, 1046.5].forEach((n, i) => {
-                    playTone(n, 0.32, 'triangle', [0, 0.12, 0.24, 0.38, 0.54, 0.66][i], 0.16);
-                });
-            }
+            wrong: () => { playTone(250, 0.26, 'sawtooth', 0, 0.12); playTone(185, 0.4, 'sawtooth', 0.2, 0.14); },
+            round: () => { playTone(440, 0.14, 'sine', 0, 0.12); playTone(554.37, 0.14, 'sine', 0.12, 0.12); playTone(659.25, 0.26, 'triangle', 0.24, 0.14); },
+            fanfare: () => [523.25, 659.25, 783.99, 1046.5, 783.99, 1046.5].forEach((n, i) => playTone(n, 0.32, 'triangle', [0, 0.12, 0.24, 0.38, 0.54, 0.66][i], 0.16))
         };
 
         function toggleSound() {
             soundEnabled = !soundEnabled;
             document.getElementById('btn-sound-toggle').textContent = soundEnabled ? '🔊 Звук: ВКЛ' : '🔇 Звук: ИЗКЛ';
             if (soundEnabled) SFX.click();
-        }
-
-        /* =========================================================
-           4. ПОМОЩНИ ФУНКЦИИ И LOCALSTORAGE
-           ========================================================= */
-        function loadData(key, fallback) {
-            try {
-                const raw = localStorage.getItem(key);
-                if (raw) {
-                    const parsed = JSON.parse(raw);
-                    if (Array.isArray(parsed) && parsed.length > 0) return parsed;
-                }
-            } catch (e) {}
-            return JSON.parse(JSON.stringify(fallback));
-        }
-
-        function saveData(key, val) {
-            try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
         }
 
         function showToast(msg) {
@@ -1584,23 +1609,16 @@
         }
 
         function formatScore(val) {
-            return scoreUnit === 'pts' ? `${val} т.` : `${val} €`;
+            const u = (playMode === 'online' && state.scoreUnit) ? state.scoreUnit : scoreUnit;
+            return u === 'pts' ? `${val} т.` : `${val} €`;
         }
-
-        function getRoundValue() {
-            return state.round === 1 ? 100 : 200;
-        }
+        function getRoundValue() { return state.round === 1 ? 100 : 200; }
 
         function setScoreUnit(unit, silent = false) {
             scoreUnit = unit;
+            state.scoreUnit = unit;
             localStorage.setItem(STORAGE_KEY_UNIT, unit);
-            const btnEur = document.getElementById('btn-unit-eur');
-            const btnPts = document.getElementById('btn-unit-pts');
             const btnTop = document.getElementById('btn-mode-toggle');
-            if (btnEur && btnPts) {
-                btnEur.className = unit === 'eur' ? 'btn btn-blue' : 'btn btn-outline';
-                btnPts.className = unit === 'pts' ? 'btn btn-blue' : 'btn btn-outline';
-            }
             if (btnTop) btnTop.textContent = unit === 'pts' ? '🏅 Режим: Точки (т.)' : '💶 Режим: Евро (€)';
             const l1 = document.getElementById('label-bet-1');
             const l2 = document.getElementById('label-bet-2');
@@ -1611,6 +1629,7 @@
             if (document.getElementById('screen-question').classList.contains('active')) {
                 document.getElementById('q-value-badge').textContent = formatScore(getRoundValue());
             }
+            pushStateToFirebase();
             if (!silent) SFX.click();
         }
 
@@ -1633,31 +1652,18 @@
             document.querySelectorAll('.host-only').forEach(el => {
                 el.style.display = isHost ? '' : 'none';
             });
-            document.getElementById('player-board-wait').style.display = (!isHost && state.phase === 'board') ? 'block' : 'none';
-        }
-
-        function goToHome() {
-            SFX.click();
-            stopConfetti();
-            showScreen('screen-setup');
+            document.querySelectorAll('.host-score-controls').forEach(el => {
+                el.classList.toggle('visible', isHost && isAdmin);
+            });
         }
 
         /* =========================================================
-           5. ИЗБОР НА РЕЖИМ: ЛОКАЛНА VS ОНЛАЙН (FIREBASE)
+           6. ОНЛАЙН МУЛТИПЛЕЙЪР С АВТОНОМЕН ИЗБОР НА КАТЕГОРИИ
            ========================================================= */
-        function setPlayMode(mode) {
-            SFX.click();
-            playMode = mode;
-            document.getElementById('btn-play-local').className = mode === 'local' ? 'btn btn-blue' : 'btn btn-outline';
-            document.getElementById('btn-play-online').className = mode === 'online' ? 'btn btn-blue' : 'btn btn-outline';
-            document.getElementById('local-setup-panel').style.display = mode === 'local' ? 'grid' : 'none';
-            document.getElementById('local-start-actions').style.display = mode === 'local' ? 'flex' : 'none';
-            document.getElementById('online-setup-panel').classList.toggle('active', mode === 'online');
-            document.getElementById('fb-config-warning').style.display = (mode === 'online' && !fbDb) ? 'block' : 'none';
-        }
-
         function createOnlineRoom() {
+            if (!isAdmin) return openLoginModal();
             SFX.round();
+            playMode = 'online';
             myRole = 'host';
             currentRoomCode = String(Math.floor(1000 + Math.random() * 9000));
             document.getElementById('host-room-code').textContent = currentRoomCode;
@@ -1666,8 +1672,17 @@
             document.getElementById('room-status-badge').textContent = `📡 Стая: ${currentRoomCode} (Хост)`;
 
             state.phase = 'setup';
-            state.teams[0] = { name: 'Отбор 1', captains: 'Онлайн', score: 0, connected: false };
-            state.teams[1] = { name: 'Отбор 2', captains: 'Онлайн', score: 0, connected: false };
+            state.themeId = activeThemeId;
+            state.themeSnapshot = JSON.parse(JSON.stringify(getActiveTheme()));
+            state.scoreUnit = scoreUnit;
+            state.teams = [
+                { name: 'Отбор 1', score: 0, connected: false },
+                { name: 'Отбор 2', score: 0, connected: false }
+            ];
+            state.activeTurn = 1;
+            state.round = 1;
+            state.playedCategories = [];
+            state.usedQuestionIds = [];
 
             if (fbDb) {
                 roomRef = fbDb.ref(`rooms/${currentRoomCode}`);
@@ -1684,40 +1699,36 @@
                     t2.classList.toggle('ready', !!state.teams[1].connected);
                     syncUIFromState();
                 });
-            } else {
-                showToast(`Стая ${currentRoomCode} (симулация – без Firebase ключ).`);
             }
+            showToast(`Стая ${currentRoomCode} е създадена!`);
         }
 
         function startOnlineGame() {
             SFX.round();
             state.phase = 'board';
+            state.activeTurn = Math.random() < 0.5 ? 1 : 2;
             state.round = 1;
             state.playedCategories = [];
             state.usedQuestionIds = [];
-            state.activeTeam = 0;
             pushStateToFirebase();
             updateScoreboard();
             renderBoard();
             showScreen('screen-board');
+            showToast(`🎲 Случаен жребий: започва ${state.teams[state.activeTurn - 1].name}!`);
         }
 
-        function joinOnlineRoom(teamIdx) {
+        function joinOnlineRoom(turnNum) {
             SFX.click();
             const code = document.getElementById('join-room-code').value.trim();
-            const name = document.getElementById('join-team-name').value.trim() || `Отбор ${teamIdx + 1}`;
-            if (!/^\d{4}$/.test(code)) {
-                showToast('Въведете 4-цифрен код на стаята!');
-                return;
-            }
-            if (!fbDb) {
-                showToast('Добавете FIREBASE_CONFIG в кода за връзка между две устройства.');
-                return;
-            }
-            myRole = teamIdx === 0 ? 'team0' : 'team1';
+            const name = document.getElementById('join-team-name').value.trim() || `Отбор ${turnNum}`;
+            if (!/^\d{4}$/.test(code)) return showToast('Въведете 4-цифрен код на стаята!');
+            if (!fbDb) return showToast('Няма връзка с Firebase.');
+
+            playMode = 'online';
+            myRole = turnNum === 1 ? 'team0' : 'team1';
             currentRoomCode = code;
             roomRef = fbDb.ref(`rooms/${code}`);
-            roomRef.child(`teams/${teamIdx}`).update({ name, connected: true, captains: 'Онлайн' });
+            roomRef.child(`teams/${turnNum - 1}`).update({ name, connected: true });
             document.getElementById('room-status-badge').style.display = 'inline-flex';
             document.getElementById('room-status-badge').textContent = `📡 Стая: ${code} (${name})`;
             document.getElementById('player-wait-msg').style.display = 'block';
@@ -1727,6 +1738,7 @@
                 const data = snap.val();
                 if (!data) return;
                 state = Object.assign(state, data);
+                if (state.scoreUnit) scoreUnit = state.scoreUnit;
                 syncUIFromState();
             });
         }
@@ -1751,25 +1763,17 @@
             }
         }
 
-        /* =========================================================
-           6. ЛОКАЛЕН СТАРТ И SCOREBOARD
-           ========================================================= */
         function startLocalGame() {
+            if (!isAdmin) return openLoginModal();
             SFX.round();
             playMode = 'local';
             myRole = 'host';
             state.phase = 'board';
-            state.teams[0] = {
-                name: document.getElementById('input-team1-name').value.trim() || 'Отбор 1',
-                captains: document.getElementById('input-team1-captains').value.trim() || 'Икономисти А',
-                score: 0
-            };
-            state.teams[1] = {
-                name: document.getElementById('input-team2-name').value.trim() || 'Отбор 2',
-                captains: document.getElementById('input-team2-captains').value.trim() || 'Икономисти Б',
-                score: 0
-            };
-            state.activeTeam = 0;
+            state.teams = [
+                { name: 'Отбор 1', score: 0, connected: true },
+                { name: 'Отбор 2', score: 0, connected: true }
+            ];
+            state.activeTurn = 1;
             state.round = 1;
             state.playedCategories = [];
             state.usedQuestionIds = [];
@@ -1782,7 +1786,7 @@
             SFX.round();
             state.teams[0].score = 0;
             state.teams[1].score = 0;
-            state.activeTeam = 0;
+            state.activeTurn = (playMode === 'online') ? (Math.random() < 0.5 ? 1 : 2) : 1;
             state.round = 1;
             state.playedCategories = [];
             state.usedQuestionIds = [];
@@ -1790,39 +1794,24 @@
             pushStateToFirebase();
             updateScoreboard();
             renderBoard();
-            showToast('Нова игра! Успех!');
+            if (playMode === 'online') {
+                showToast(`🎲 Случаен жребий: започва ${state.teams[state.activeTurn - 1].name}!`);
+            }
         }
 
-        function updateScoreboard() {
-            document.getElementById('display-team1-name').textContent = state.teams[0].name;
-            document.getElementById('display-team1-captains').textContent = state.teams[0].captains || '';
-            document.getElementById('display-team1-score').textContent = formatScore(state.teams[0].score);
-
-            document.getElementById('display-team2-name').textContent = state.teams[1].name;
-            document.getElementById('display-team2-captains').textContent = state.teams[1].captains || '';
-            document.getElementById('display-team2-score').textContent = formatScore(state.teams[1].score);
-
-            document.getElementById('panel-team-1').classList.toggle('active-turn', state.activeTeam === 0);
-            document.getElementById('panel-team-2').classList.toggle('active-turn', state.activeTeam === 1);
-            document.getElementById('display-round-name').textContent = `Кръг ${state.round}`;
-            document.getElementById('display-round-value').textContent = formatScore(getRoundValue());
-            document.getElementById('btn-switch-round').textContent = state.round === 1
-                ? `🔄 Към Кръг 2 (${formatScore(200)})`
-                : `🔄 Към Кръг 1 (${formatScore(100)})`;
-        }
-
-        function hostSetActiveTeam(idx) {
-            if (playMode === 'online' && myRole !== 'host') return;
+        function hostSwapTurn() {
             SFX.click();
-            state.activeTeam = idx;
+            state.activeTurn = state.activeTurn === 1 ? 2 : 1;
             pushStateToFirebase();
             updateScoreboard();
+            renderBoard();
+            showToast(`Редът е прехвърлен на ${state.teams[state.activeTurn - 1].name}`);
         }
 
-        function adjustScore(teamIdx, delta) {
-            if (playMode === 'online' && myRole !== 'host') return;
+        function adjustScore(idx, delta) {
+            if (!isAdmin || (playMode === 'online' && myRole !== 'host')) return;
             SFX.click();
-            state.teams[teamIdx].score += delta;
+            state.teams[idx].score += delta;
             pushStateToFirebase();
             updateScoreboard();
         }
@@ -1834,50 +1823,90 @@
             pushStateToFirebase();
             updateScoreboard();
             renderBoard();
-            showToast(`Кръг ${state.round} – по ${formatScore(getRoundValue())}!`);
+        }
+
+        function updateScoreboard() {
+            document.getElementById('display-team1-name').textContent = state.teams[0].name;
+            document.getElementById('display-team1-score').textContent = formatScore(state.teams[0].score);
+            document.getElementById('display-team2-name').textContent = state.teams[1].name;
+            document.getElementById('display-team2-score').textContent = formatScore(state.teams[1].score);
+            document.getElementById('panel-team-1').classList.toggle('active-turn', state.activeTurn === 1);
+            document.getElementById('panel-team-2').classList.toggle('active-turn', state.activeTurn === 2);
+            document.getElementById('display-round-name').textContent = `Кръг ${state.round}`;
+            document.getElementById('display-round-value').textContent = formatScore(getRoundValue());
+            document.getElementById('btn-switch-round').textContent = state.round === 1
+                ? `🔄 Към Кръг 2 (${formatScore(200)})`
+                : `🔄 Към Кръг 1 (${formatScore(100)})`;
         }
 
         /* =========================================================
-           7. ТАБЛО И ВЪПРОСИ
+           7. ТАБЛО (АВТОНОМЕН ИЗБОР НА КАТЕГОРИИ)
            ========================================================= */
         function renderBoard() {
+            const theme = getActiveTheme();
             const grid = document.getElementById('categories-grid');
             grid.innerHTML = '';
-            const isHost = (playMode === 'local' || myRole === 'host');
-            categories.filter(c => c.id !== 'final').forEach(cat => {
+
+            const isMyTurn = (playMode === 'local') ||
+                (myRole === 'team0' && state.activeTurn === 1) ||
+                (myRole === 'team1' && state.activeTurn === 2);
+            const canHostClick = (playMode === 'local' || myRole === 'host');
+
+            const banner = document.getElementById('turn-banner');
+            const activeName = state.teams[state.activeTurn - 1].name;
+            if (playMode === 'local') {
+                banner.className = 'turn-banner your-turn';
+                banner.textContent = `🎯 На ход е ${activeName} – изберете категория`;
+            } else if (isMyTurn) {
+                banner.className = 'turn-banner your-turn';
+                banner.textContent = `🟢 ВАШ РЕД Е! Изберете категория от таблото.`;
+            } else {
+                banner.className = 'turn-banner';
+                banner.textContent = `⏳ Изчакване ${activeName} да избере категория...`;
+            }
+
+            theme.categories.filter(c => c.id !== 'final').forEach(cat => {
                 const isPlayed = (state.playedCategories || []).includes(cat.id);
+                const isLocked = !isPlayed && !isMyTurn && !canHostClick;
                 const card = document.createElement('div');
-                card.className = 'category-card' + (isPlayed ? ' played' : '');
+                card.className = 'category-card' + (isPlayed ? ' played' : '') + (isLocked ? ' locked' : '');
                 card.innerHTML = `
                     <div class="category-icon">${cat.icon}</div>
                     <div class="category-title">${cat.name}</div>
                     <div class="category-price">${isPlayed ? 'Изиграна' : formatScore(getRoundValue())}</div>
                 `;
-                if (!isPlayed && isHost) card.onclick = () => openCategoryQuestion(cat);
+                if (!isPlayed && (isMyTurn || canHostClick)) {
+                    card.onclick = () => selectCategory(cat);
+                }
                 grid.appendChild(card);
             });
         }
 
-        function openCategoryQuestion(cat) {
+        function selectCategory(cat) {
             SFX.click();
-            const catQuestions = questions.filter(q => q.categoryId === cat.id);
-            if (!catQuestions.length) {
-                showToast('Няма въпроси в тази категория.');
-                return;
-            }
-            let avail = catQuestions.filter(q => !(state.usedQuestionIds || []).includes(q.id));
-            if (!avail.length) avail = catQuestions;
+            const theme = getActiveTheme();
+            const catQs = theme.questions.filter(q => q.categoryId === cat.id);
+            if (!catQs.length) return showToast('Няма въпроси в тази категория.');
+            let avail = catQs.filter(q => !(state.usedQuestionIds || []).includes(q.id));
+            if (!avail.length) avail = catQs;
             const chosen = avail[Math.floor(Math.random() * avail.length)];
 
-            state.phase = 'question';
-            state.currentCategory = cat;
-            state.currentQuestion = chosen;
-            state.selectedOption = null;
-            state.onlineAnswers = [null, null];
-            state.answerChecked = false;
-            pushStateToFirebase();
-            renderCurrentQuestionView();
-            showScreen('screen-question');
+            const payload = {
+                phase: 'question',
+                currentCategory: cat,
+                currentQuestion: chosen,
+                selectedOption: null,
+                onlineAnswers: [null, null],
+                answerChecked: false
+            };
+
+            if (playMode === 'online' && fbDb && roomRef) {
+                roomRef.update(payload);
+            } else {
+                Object.assign(state, payload);
+                renderCurrentQuestionView();
+                showScreen('screen-question');
+            }
         }
 
         function renderCurrentQuestionView() {
@@ -1916,8 +1945,7 @@
                 document.getElementById('live-t2-ans').textContent = `${state.teams[1].name}: ${a1 !== null && a1 !== undefined ? '✔ ' + LETTERS[a1] : 'мисли...'}`;
             }
 
-            const exp = document.getElementById('q-explanation');
-            exp.classList.toggle('show', !!state.answerChecked);
+            document.getElementById('q-explanation').classList.toggle('show', !!state.answerChecked);
             document.getElementById('q-explanation-text').textContent = q.explanation || '';
 
             const isHost = (playMode === 'local' || myRole === 'host');
@@ -1928,7 +1956,7 @@
                 document.getElementById('player-q-status').style.display = 'none';
             } else {
                 document.getElementById('player-q-status').style.display = 'block';
-                document.getElementById('player-q-status').textContent = state.answerChecked ? 'Отговорът е разкрит!' : 'Изберете вашия отговор!';
+                document.getElementById('player-q-status').textContent = state.answerChecked ? 'Отговорът е разкрит!' : 'Изберете своя отговор!';
             }
         }
 
@@ -1955,21 +1983,15 @@
             if (playMode === 'local') {
                 if (state.selectedOption === q.correct) {
                     SFX.correct();
-                    state.teams[state.activeTeam].score += val;
-                    showToast(`Браво, ${state.teams[state.activeTeam].name}! +${formatScore(val)}`);
-                } else {
-                    SFX.wrong();
-                    showToast('Грешен отговор!');
-                }
+                    state.teams[state.activeTurn - 1].score += val;
+                    showToast(`Браво, ${state.teams[state.activeTurn - 1].name}! +${formatScore(val)}`);
+                } else { SFX.wrong(); }
             } else {
-                let anyCorrect = false;
+                let any = false;
                 [0, 1].forEach(t => {
-                    if (state.onlineAnswers && state.onlineAnswers[t] === q.correct) {
-                        state.teams[t].score += val;
-                        anyCorrect = true;
-                    }
+                    if (state.onlineAnswers && state.onlineAnswers[t] === q.correct) { state.teams[t].score += val; any = true; }
                 });
-                anyCorrect ? SFX.correct() : SFX.wrong();
+                any ? SFX.correct() : SFX.wrong();
             }
 
             if (!state.usedQuestionIds.includes(q.id)) state.usedQuestionIds.push(q.id);
@@ -1983,7 +2005,7 @@
 
         function backToBoard(switchTurn) {
             SFX.click();
-            if (switchTurn && state.answerChecked) state.activeTeam = state.activeTeam === 0 ? 1 : 0;
+            if (switchTurn && state.answerChecked) state.activeTurn = state.activeTurn === 1 ? 2 : 1;
             state.phase = 'board';
             pushStateToFirebase();
             updateScoreboard();
@@ -2002,7 +2024,6 @@
             state.finalChecked = false;
             state.finalPicks = [null, null];
             state.finalBets = [Math.max(0, state.teams[0].score), Math.max(0, state.teams[1].score)];
-            state.finalBetsLocked = [false, false];
             pushStateToFirebase();
             renderFinalView();
             showScreen('screen-final');
@@ -2013,15 +2034,14 @@
             const isBets = state.finalPhase === 'bets';
             document.getElementById('final-bets-phase').style.display = isBets ? 'block' : 'none';
             document.getElementById('final-question-phase').style.display = isBets ? 'none' : 'flex';
-
             document.getElementById('final-bet-team1-name').textContent = state.teams[0].name;
             document.getElementById('final-bet-team2-name').textContent = state.teams[1].name;
             document.getElementById('final-bet-team1-score').textContent = formatScore(state.teams[0].score);
             document.getElementById('final-bet-team2-score').textContent = formatScore(state.teams[1].score);
 
             if (isBets) {
-                document.getElementById('final-bet-card-1').style.opacity = (myRole === 'team1') ? '0.35' : '1';
-                document.getElementById('final-bet-card-2').style.opacity = (myRole === 'team0') ? '0.35' : '1';
+                document.getElementById('final-bet-card-1').style.opacity = myRole === 'team1' ? '0.35' : '1';
+                document.getElementById('final-bet-card-2').style.opacity = myRole === 'team0' ? '0.35' : '1';
                 document.getElementById('btn-lock-bet-1').style.display = (playMode === 'online' && myRole === 'team0') ? 'inline-flex' : 'none';
                 document.getElementById('btn-lock-bet-2').style.display = (playMode === 'online' && myRole === 'team1') ? 'inline-flex' : 'none';
                 if (isHost) {
@@ -2052,9 +2072,7 @@
                     const b = document.createElement('button');
                     b.className = 'pick-chip' + (state.finalPicks && state.finalPicks[t] === i ? ' active' : '');
                     b.textContent = LETTERS[i];
-                    if (!state.finalChecked && (isHost || myRole === `team${t}`)) {
-                        b.onclick = () => selectFinalPick(t, i);
-                    }
+                    if (!state.finalChecked && (isHost || myRole === `team${t}`)) b.onclick = () => selectFinalPick(t, i);
                     box.appendChild(b);
                 });
             });
@@ -2077,7 +2095,6 @@
             if (!fbDb || !roomRef) return;
             const val = Math.max(0, parseInt(document.getElementById(`input-bet-${tIdx + 1}`).value, 10) || 0);
             roomRef.child(`finalBets/${tIdx}`).set(val);
-            roomRef.child(`finalBetsLocked/${tIdx}`).set(true);
             showToast(`Залогът от ${formatScore(val)} е заключен!`);
         }
 
@@ -2089,8 +2106,9 @@
                     Math.max(0, parseInt(document.getElementById('input-bet-2').value, 10) || 0)
                 ];
             }
-            const pool = questions.filter(q => q.categoryId === 'final');
-            state.finalQuestion = (pool.length ? pool : questions)[Math.floor(Math.random() * (pool.length || questions.length))];
+            const theme = getActiveTheme();
+            const pool = theme.questions.filter(q => q.categoryId === 'final');
+            state.finalQuestion = (pool.length ? pool : theme.questions)[Math.floor(Math.random() * (pool.length || theme.questions.length))];
             state.finalPhase = 'question';
             state.finalPicks = [null, null];
             state.finalChecked = false;
@@ -2126,7 +2144,7 @@
         }
 
         /* =========================================================
-           9. АДМИНИСТРАТОРСКИ ПРОФИЛ, РЕДАКТОР И SMART PARSER
+           9. АДМИНИСТРАТОРСКИ ПАНЕЛ И SMART TEXT PARSER
            ========================================================= */
         function openLoginModal() {
             SFX.click();
@@ -2134,45 +2152,138 @@
             document.getElementById('modal-login').classList.add('open');
             setTimeout(() => document.getElementById('admin-pass-input').focus(), 80);
         }
-
-        function closeLoginModal() {
-            document.getElementById('modal-login').classList.remove('open');
-        }
-
+        function closeLoginModal() { document.getElementById('modal-login').classList.remove('open'); }
         function submitAdminLogin() {
-            const val = document.getElementById('admin-pass-input').value;
-            if (val === adminPassword) {
+            if (document.getElementById('admin-pass-input').value === adminPassword) {
                 isAdmin = true;
                 document.body.classList.add('is-admin');
+                document.getElementById('setup-main-grid').classList.remove('single-col');
                 closeLoginModal();
                 SFX.correct();
-                showToast('Успешен вход в администраторски режим!');
+                populateThemeSelects();
+                updateRoleVisibility();
+                showToast('Успешен вход като администратор!');
             } else {
                 SFX.wrong();
                 showToast('Грешна парола!');
             }
         }
-
         function logoutAdmin() {
             isAdmin = false;
             document.body.classList.remove('is-admin');
+            document.getElementById('setup-main-grid').classList.add('single-col');
             closeAdminModal();
-            showToast('Излязохте от администраторски режим.');
+            updateRoleVisibility();
+            showToast('Излязохте от админ режим.');
+        }
+
+        function openHelpModal() {
+            SFX.click();
+            document.getElementById('modal-help').classList.add('open');
+        }
+        function closeHelpModal() { document.getElementById('modal-help').classList.remove('open'); }
+        function switchHelpTab(tabId, btn) {
+            SFX.click();
+            document.querySelectorAll('.help-tab-pane').forEach(p => p.style.display = 'none');
+            document.querySelectorAll('#modal-help .tab-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(tabId).style.display = 'block';
+            btn.classList.add('active');
+        }
+
+        function goToHome() {
+            SFX.click();
+            stopConfetti();
+            state.phase = 'setup';
+            showScreen('screen-setup');
+        }
+
+        function populateThemeSelects() {
+            const active = getActiveTheme();
+            const sub = document.getElementById('setup-theme-subtitle');
+            if (sub && active) sub.textContent = `${active.icon} ${active.name}`;
+
+            ['setup-theme-select', 'admin-theme-select'].forEach(id => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                el.innerHTML = '';
+                themes.forEach(t => {
+                    const opt = document.createElement('option');
+                    opt.value = t.id;
+                    opt.textContent = `${t.icon} ${t.name} (${t.questions.length} въпр.)`;
+                    if (t.id === activeThemeId) opt.selected = true;
+                    el.appendChild(opt);
+                });
+            });
+
+            const list = document.getElementById('themes-list');
+            if (!list) return;
+            list.innerHTML = '';
+            themes.forEach(t => {
+                const isAct = t.id === activeThemeId;
+                const row = document.createElement('div');
+                row.className = 'q-list-item';
+                row.innerHTML = `
+                    <div>
+                        <div style="font-weight:800; color:${isAct ? 'var(--neon-gold)' : '#fff'};">${t.icon} ${t.name} ${isAct ? '⭐ (Активна)' : ''}</div>
+                        <div style="font-size:0.82rem; color:var(--text-muted);">${t.categories.length - 1} категории • ${t.questions.length} въпроса</div>
+                    </div>
+                    <div style="display:flex; gap:6px;">
+                        ${!isAct ? `<button class="mini-btn" style="width:auto; padding:0 10px;" onclick="selectActiveTheme('${t.id}')">Избери</button>` : ''}
+                        ${!t.builtIn ? `<button class="mini-btn" style="width:auto; padding:0 10px; border-color:var(--wrong-red);" onclick="deleteTheme('${t.id}')">🗑️</button>` : ''}
+                    </div>
+                `;
+                list.appendChild(row);
+            });
+        }
+
+        function selectActiveTheme(id) {
+            if (!themes.some(t => t.id === id)) return;
+            activeThemeId = id;
+            localStorage.setItem(STORAGE_KEY_ACTIVE_THEME, id);
+            state.themeId = id;
+            state.themeSnapshot = JSON.parse(JSON.stringify(getActiveTheme()));
+            populateThemeSelects();
+            populateAdminSelects();
+            renderQuestionsList();
+            renderCategoriesEditor();
+            if (document.getElementById('screen-board').classList.contains('active')) renderBoard();
+            showToast(`Активна тема: ${getActiveTheme().name}`);
+        }
+
+        function createNewTheme() {
+            const nameInput = document.getElementById('new-theme-name');
+            const name = nameInput.value.trim();
+            if (!name) return showToast('Въведете име на новата тема!');
+            const newId = 'custom_' + Date.now();
+            const defaultCats = Array.from({ length: 12 }, (_, i) => ({ id: `c${i + 1}`, name: `Категория ${i + 1}`, icon: '📌' }));
+            defaultCats.push({ id: 'final', name: 'Финални въпроси', icon: '⭐' });
+            themes.push({ id: newId, name, icon: '📚', builtIn: false, categories: defaultCats, questions: [] });
+            nameInput.value = '';
+            persistThemes();
+            selectActiveTheme(newId);
+            showToast(`Създадена е нова тема: „${name}“`);
+        }
+
+        function deleteTheme(id) {
+            const t = themes.find(x => x.id === id);
+            if (!t || t.builtIn) return;
+            themes = themes.filter(x => x.id !== id);
+            if (activeThemeId === id) activeThemeId = themes[0].id;
+            persistThemes();
+            populateThemeSelects();
+            showToast('Темата е изтрита.');
         }
 
         function openAdminModal() {
             if (!isAdmin) return openLoginModal();
             SFX.click();
+            populateThemeSelects();
             populateAdminSelects();
             renderQuestionsList();
             renderCategoriesEditor();
             document.getElementById('modal-admin').classList.add('open');
         }
-
-        function closeAdminModal() {
-            document.getElementById('modal-admin').classList.remove('open');
-        }
-
+        function closeAdminModal() { document.getElementById('modal-admin').classList.remove('open'); }
         function switchAdminTab(tabId, btn) {
             SFX.click();
             document.querySelectorAll('.admin-tab-pane').forEach(p => p.classList.remove('active'));
@@ -2182,21 +2293,22 @@
         }
 
         function populateAdminSelects() {
+            const theme = getActiveTheme();
             ['edit-category', 'parser-category', 'filter-category'].forEach(id => {
                 const el = document.getElementById(id);
                 if (!el) return;
                 el.innerHTML = id === 'filter-category' ? '<option value="all">Всички категории</option>' : '';
-                categories.forEach(c => { el.innerHTML += `<option value="${c.id}">${c.icon} ${c.name}</option>`; });
+                theme.categories.forEach(c => { el.innerHTML += `<option value="${c.id}">${c.icon} ${c.name}</option>`; });
             });
         }
 
         function renderQuestionsList() {
+            const theme = getActiveTheme();
             const flt = document.getElementById('filter-category').value;
             const list = document.getElementById('questions-list');
             list.innerHTML = '';
-            const items = flt === 'all' ? questions : questions.filter(q => q.categoryId === flt);
-            items.forEach(q => {
-                const cat = categories.find(c => c.id === q.categoryId) || { icon: '❓', name: '' };
+            (flt === 'all' ? theme.questions : theme.questions.filter(q => q.categoryId === flt)).forEach(q => {
+                const cat = theme.categories.find(c => c.id === q.categoryId) || { icon: '❓', name: '' };
                 const row = document.createElement('div');
                 row.className = 'q-list-item';
                 row.innerHTML = `
@@ -2223,6 +2335,7 @@
         }
 
         function saveQuestion() {
+            const theme = getActiveTheme();
             const idVal = document.getElementById('edit-q-id').value;
             const categoryId = document.getElementById('edit-category').value;
             const question = document.getElementById('edit-question').value.trim();
@@ -2232,20 +2345,20 @@
             if (!question || opts.length < 2) return showToast('Попълнете въпрос и поне 2 варианта!');
 
             if (idVal) {
-                const idx = questions.findIndex(q => q.id === parseInt(idVal, 10));
-                if (idx >= 0) questions[idx] = { id: parseInt(idVal, 10), categoryId, question, options: opts, correct, explanation };
+                const idx = theme.questions.findIndex(q => q.id === parseInt(idVal, 10));
+                if (idx >= 0) theme.questions[idx] = { id: parseInt(idVal, 10), categoryId, question, options: opts, correct, explanation };
             } else {
-                const newId = questions.length ? Math.max(...questions.map(q => q.id)) + 1 : 1;
-                questions.unshift({ id: newId, categoryId, question, options: opts, correct, explanation });
+                const newId = theme.questions.length ? Math.max(...theme.questions.map(q => q.id)) + 1 : 1;
+                theme.questions.unshift({ id: newId, categoryId, question, options: opts, correct, explanation });
             }
-            saveData(STORAGE_KEY_Q, questions);
+            persistThemes();
             clearEditorForm();
             renderQuestionsList();
             showToast('Въпросът е запазен!');
         }
 
         function editQuestion(id) {
-            const q = questions.find(i => i.id === id);
+            const q = getActiveTheme().questions.find(i => i.id === id);
             if (!q) return;
             document.getElementById('edit-q-id').value = q.id;
             document.getElementById('edit-category').value = q.categoryId;
@@ -2256,8 +2369,9 @@
         }
 
         function deleteQuestion(id) {
-            questions = questions.filter(q => q.id !== id);
-            saveData(STORAGE_KEY_Q, questions);
+            const theme = getActiveTheme();
+            theme.questions = theme.questions.filter(q => q.id !== id);
+            persistThemes();
             renderQuestionsList();
             showToast('Въпросът е изтрит.');
         }
@@ -2265,109 +2379,79 @@
         function renderCategoriesEditor() {
             const box = document.getElementById('categories-editor-list');
             box.innerHTML = '';
-            categories.forEach(c => {
-                box.innerHTML += `
-                    <div class="form-group">
-                        <label>${c.icon} ${c.id}</label>
-                        <input class="form-control cat-name-input" data-id="${c.id}" type="text" value="${c.name}">
-                    </div>
-                `;
+            getActiveTheme().categories.forEach(c => {
+                box.innerHTML += `<div class="form-group"><label>${c.icon} ${c.id}</label><input class="form-control cat-name-input" data-id="${c.id}" type="text" value="${c.name}"></div>`;
             });
         }
 
         function saveCategoryNames() {
+            const theme = getActiveTheme();
             document.querySelectorAll('.cat-name-input').forEach(inp => {
-                const c = categories.find(x => x.id === inp.dataset.id);
+                const c = theme.categories.find(x => x.id === inp.dataset.id);
                 if (c && inp.value.trim()) c.name = inp.value.trim();
             });
-            saveData(STORAGE_KEY_C, categories);
+            persistThemes();
             populateAdminSelects();
             if (document.getElementById('screen-board').classList.contains('active')) renderBoard();
             showToast('Категориите са обновени!');
         }
 
-        /* Smart Text Parser */
         const dz = document.getElementById('parser-dropzone');
         dz.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('dragover'); });
         dz.addEventListener('dragleave', () => dz.classList.remove('dragover'));
-        dz.addEventListener('drop', e => {
-            e.preventDefault();
-            dz.classList.remove('dragover');
-            const f = e.dataTransfer.files[0];
-            if (f) readTextFile(f);
-        });
-
-        function handleParserFile(e) {
-            const f = e.target.files[0];
-            if (f) readTextFile(f);
-        }
-
+        dz.addEventListener('drop', e => { e.preventDefault(); dz.classList.remove('dragover'); if (e.dataTransfer.files[0]) readTextFile(e.dataTransfer.files[0]); });
+        function handleParserFile(e) { if (e.target.files[0]) readTextFile(e.target.files[0]); }
         function readTextFile(file) {
-            const reader = new FileReader();
-            reader.onload = ev => { document.getElementById('parser-text').value = ev.target.result; showToast(`Зареден файл: ${file.name}`); };
-            reader.readAsText(file, 'UTF-8');
+            const r = new FileReader();
+            r.onload = ev => { document.getElementById('parser-text').value = ev.target.result; showToast(`Зареден файл: ${file.name}`); };
+            r.readAsText(file, 'UTF-8');
         }
 
         function runSmartParser() {
             const raw = document.getElementById('parser-text').value.trim();
             const mode = document.getElementById('parser-mode').value;
             const catId = document.getElementById('parser-category').value;
-            if (!raw) return showToast('Въведете или качете текст!');
+            if (!raw) return showToast('Въведете текст!');
             parsedCandidates = [];
-
             if (mode === 'structured') {
-                const blocks = raw.split(/\n\s*\n/);
-                blocks.forEach(b => {
+                raw.split(/\n\s*\n/).forEach(b => {
                     const lines = b.split('\n').map(l => l.trim()).filter(Boolean);
                     if (lines.length < 3) return;
                     const qText = lines[0].replace(/^(В|Q|Въпрос|\d+)[.):\-\s]+/i, '').trim();
                     const opts = [];
                     let correct = 0;
                     lines.slice(1).forEach(l => {
-                        const ansMatch = l.match(/^(Верен|Отговор|Correct)[:\s]+([А-Га-гA-Da-d1-4])/i);
-                        if (ansMatch) {
+                        const m = l.match(/^(Верен|Отговор|Correct)[:\s]+([А-Га-гA-Da-d1-4])/i);
+                        if (m) {
                             const map = { 'А': 0, 'A': 0, '1': 0, 'Б': 1, 'B': 1, '2': 1, 'В': 2, 'C': 2, '3': 2, 'Г': 3, 'D': 3, '4': 3 };
-                            correct = map[ansMatch[2].toUpperCase()] ?? 0;
+                            correct = map[m[2].toUpperCase()] ?? 0;
                         } else {
                             opts.push(l.replace(/^[А-Га-гA-Da-d1-4][).:\-\s]+/, '').trim());
                         }
                     });
-                    if (qText && opts.length >= 2) {
-                        parsedCandidates.push({ categoryId: catId, question: qText, options: opts.slice(0, 4), correct: Math.min(correct, opts.length - 1), explanation: 'Извлечен от текст.' });
-                    }
+                    if (qText && opts.length >= 2) parsedCandidates.push({ categoryId: catId, question: qText, options: opts.slice(0, 4), correct: Math.min(correct, opts.length - 1), explanation: 'Извлечен от текст.' });
                 });
             } else {
-                const sentences = raw.split(/(?<=[.!?])\s+/).filter(s => s.length > 25 && s.includes(' е '));
-                sentences.slice(0, 10).forEach(s => {
-                    const parts = s.split(' е ');
-                    const term = parts[0].replace(/^[^\p{L}]+/u, '').trim();
-                    const def = parts.slice(1).join(' е ').replace(/[.!?]+$/, '').trim();
-                    if (term && def) {
-                        parsedCandidates.push({
-                            categoryId: catId,
-                            question: `Какво представлява „${term}“?`,
-                            options: [def, 'Обратен пазарен процес', 'Данъчна ставка за износ'],
-                            correct: 0,
-                            explanation: s
-                        });
-                    }
+                raw.split(/(?<=[.!?])\s+/).filter(s => s.length > 25 && s.includes(' е ')).slice(0, 10).forEach(s => {
+                    const p = s.split(' е ');
+                    const term = p[0].replace(/^[^\p{L}]+/u, '').trim();
+                    const def = p.slice(1).join(' е ').replace(/[.!?]+$/, '').trim();
+                    if (term && def) parsedCandidates.push({ categoryId: catId, question: `Какво представлява „${term}“?`, options: [def, 'Обратен процес', 'Данъчна ставка'], correct: 0, explanation: s });
                 });
             }
-
             const prev = document.getElementById('parser-preview');
             prev.innerHTML = '';
             document.getElementById('btn-commit-parsed').style.display = parsedCandidates.length ? 'inline-flex' : 'none';
-            if (!parsedCandidates.length) return showToast('Не бяха разпознати въпроси. Проверете формата.');
-            parsedCandidates.forEach((p, idx) => {
-                prev.innerHTML += `<div class="q-list-item"><div><b>${idx + 1}. ${p.question}</b><div style="font-size:0.82rem; color:var(--correct-green);">Верен: ${LETTERS[p.correct]} – ${p.options[p.correct]}</div></div></div>`;
+            parsedCandidates.forEach((p, i) => {
+                prev.innerHTML += `<div class="q-list-item"><div><b>${i + 1}. ${p.question}</b><div style="font-size:0.82rem; color:var(--correct-green);">Верен: ${LETTERS[p.correct]} – ${p.options[p.correct]}</div></div></div>`;
             });
         }
 
         function commitParsedQuestions() {
-            if (!parsedCandidates.length) return;
-            let nextId = questions.length ? Math.max(...questions.map(q => q.id)) + 1 : 1;
-            parsedCandidates.forEach(p => { questions.unshift({ id: nextId++, ...p }); });
-            saveData(STORAGE_KEY_Q, questions);
+            const theme = getActiveTheme();
+            let nextId = theme.questions.length ? Math.max(...theme.questions.map(q => q.id)) + 1 : 1;
+            parsedCandidates.forEach(p => theme.questions.unshift({ id: nextId++, ...p }));
+            persistThemes();
             showToast(`Добавени ${parsedCandidates.length} нови въпроса!`);
             parsedCandidates = [];
             document.getElementById('parser-preview').innerHTML = '';
@@ -2375,115 +2459,94 @@
             renderQuestionsList();
         }
 
-        function exportDatabase() {
-            const blob = new Blob([JSON.stringify({ categories, questions }, null, 2)], { type: 'application/json' });
+        function exportDatabase(all) {
+            const payload = all ? { themes } : { theme: getActiveTheme() };
+            const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
             const a = document.createElement('a');
             a.href = URL.createObjectURL(blob);
-            a.download = 'koi_da_znae_econom_backup.json';
+            a.download = all ? 'koi_da_znae_all_themes.json' : `koi_da_znae_${activeThemeId}.json`;
             a.click();
-            showToast('Базата е изтеглена!');
+            showToast('Файлът е изтеглен!');
         }
 
         function importDatabase(e) {
-            const file = e.target.files[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = ev => {
+            const f = e.target.files[0];
+            if (!f) return;
+            const r = new FileReader();
+            r.onload = ev => {
                 try {
                     const data = JSON.parse(ev.target.result);
-                    if (Array.isArray(data.categories)) categories = data.categories;
-                    if (Array.isArray(data.questions)) questions = data.questions;
-                    saveData(STORAGE_KEY_C, categories);
-                    saveData(STORAGE_KEY_Q, questions);
+                    if (Array.isArray(data.themes)) themes = data.themes;
+                    else if (data.theme && data.theme.id) {
+                        const idx = themes.findIndex(t => t.id === data.theme.id);
+                        if (idx >= 0) themes[idx] = data.theme;
+                        else themes.push(data.theme);
+                        activeThemeId = data.theme.id;
+                    }
+                    persistThemes();
+                    populateThemeSelects();
                     populateAdminSelects();
                     renderQuestionsList();
                     renderCategoriesEditor();
-                    showToast('Базата е успешно заредена!');
-                } catch (err) {
-                    showToast('Невалиден JSON файл!');
-                }
+                    showToast('Импортът е успешен!');
+                } catch (err) { showToast('Невалиден JSON файл!'); }
             };
-            reader.readAsText(file, 'UTF-8');
+            r.readAsText(f, 'UTF-8');
         }
 
         function changeAdminPassword() {
             const p = document.getElementById('new-admin-pass').value.trim();
-            if (p.length < 3) return showToast('Паролата трябва да е поне 3 символа!');
+            if (p.length < 3) return showToast('Поне 3 символа!');
             adminPassword = p;
             localStorage.setItem(STORAGE_KEY_PASS, p);
             document.getElementById('new-admin-pass').value = '';
-            showToast('Паролата е сменена успешно!');
+            showToast('Паролата е обновена!');
         }
 
-        function resetQuestionsToDefault() {
-            categories = JSON.parse(JSON.stringify(DEFAULT_CATEGORIES));
-            questions = JSON.parse(JSON.stringify(DEFAULT_QUESTIONS));
-            saveData(STORAGE_KEY_C, categories);
-            saveData(STORAGE_KEY_Q, questions);
+        function resetAllThemesToDefault() {
+            themes = JSON.parse(JSON.stringify(DEFAULT_THEMES));
+            activeThemeId = themes[0].id;
+            persistThemes();
+            populateThemeSelects();
             populateAdminSelects();
             renderQuestionsList();
             renderCategoriesEditor();
-            showToast('Началните икономически въпроси са възстановени!');
+            showToast('Всички 5 вградени теми са възстановени!');
         }
 
         /* =========================================================
            10. КОНФЕТИ
            ========================================================= */
-        let confettiAnim = null;
-        let confettiParticles = [];
+        let confettiAnim = null, confettiParticles = [];
         const canvas = document.getElementById('confetti-canvas');
         const ctx = canvas.getContext('2d');
-
-        function resizeCanvas() {
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
-        }
+        function resizeCanvas() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
         window.addEventListener('resize', resizeCanvas);
         resizeCanvas();
-
         function startConfetti() {
-            confettiParticles = [];
-            const colors = ['#ffd700', '#00e5ff', '#ff2a85', '#00e676', '#ffffff'];
-            for (let i = 0; i < 130; i++) {
-                confettiParticles.push({
-                    x: Math.random() * canvas.width,
-                    y: Math.random() * -canvas.height,
-                    w: Math.random() * 10 + 5,
-                    h: Math.random() * 6 + 3,
-                    color: colors[Math.floor(Math.random() * colors.length)],
-                    speedY: Math.random() * 3.5 + 2,
-                    speedX: Math.random() * 2 - 1,
-                    angle: Math.random() * 360
-                });
-            }
+            confettiParticles = Array.from({ length: 130 }, () => ({
+                x: Math.random() * canvas.width, y: Math.random() * -canvas.height,
+                w: Math.random() * 10 + 5, h: Math.random() * 6 + 3,
+                color: ['#ffd700', '#00e5ff', '#ff2a85', '#00e676', '#fff'][Math.floor(Math.random() * 5)],
+                speedY: Math.random() * 3.5 + 2, speedX: Math.random() * 2 - 1, angle: Math.random() * 360
+            }));
             if (confettiAnim) cancelAnimationFrame(confettiAnim);
             drawConfetti();
         }
-
         function drawConfetti() {
             ctx.clearRect(0, 0, canvas.width, canvas.height);
             confettiParticles.forEach(p => {
-                p.y += p.speedY;
-                p.x += p.speedX;
-                p.angle += 4;
+                p.y += p.speedY; p.x += p.speedX; p.angle += 4;
                 if (p.y > canvas.height) p.y = -15;
-                ctx.save();
-                ctx.translate(p.x, p.y);
-                ctx.rotate((p.angle * Math.PI) / 180);
-                ctx.fillStyle = p.color;
-                ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
-                ctx.restore();
+                ctx.save(); ctx.translate(p.x, p.y); ctx.rotate((p.angle * Math.PI) / 180);
+                ctx.fillStyle = p.color; ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); ctx.restore();
             });
             confettiAnim = requestAnimationFrame(drawConfetti);
         }
+        function stopConfetti() { if (confettiAnim) cancelAnimationFrame(confettiAnim); confettiAnim = null; ctx.clearRect(0, 0, canvas.width, canvas.height); }
 
-        function stopConfetti() {
-            if (confettiAnim) cancelAnimationFrame(confettiAnim);
-            confettiAnim = null;
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-        }
-
-        // Начална инициализация
+        // Инициализация
+        populateThemeSelects();
         setScoreUnit(scoreUnit, true);
     </script>
 </body>
