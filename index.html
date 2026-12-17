@@ -452,6 +452,27 @@
             color: var(--correct-green);
         }
 
+        .timer-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-weight: 900;
+            font-size: 0.92rem;
+            background: rgba(0, 229, 255, 0.16);
+            border: 1px solid var(--neon-blue);
+            color: var(--neon-blue);
+            margin-left: 10px;
+            transition: all 0.2s ease;
+        }
+        .timer-pill.warning {
+            background: rgba(255, 23, 68, 0.22);
+            border-color: var(--wrong-red);
+            color: #ff6b81;
+            animation: pulseGlow 0.6s infinite alternate;
+        }
+
         .board-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
@@ -919,7 +940,10 @@
 
         <!-- 2. ТАБЛО С 12 КАТЕГОРИИ -->
         <section id="screen-board" class="screen">
-            <div id="turn-banner" class="turn-banner">Зареждане...</div>
+            <div style="display:flex; justify-content:center; align-items:center; gap:8px; margin-bottom:8px; flex-shrink:0; flex-wrap:wrap;">
+                <div id="turn-banner" class="turn-banner" style="margin-bottom:0;">Зареждане...</div>
+                <span id="board-timer" class="timer-pill">⏱ 30с</span>
+            </div>
             <div id="categories-grid" class="board-grid"></div>
             <div class="board-footer host-only">
                 <button class="btn btn-outline" onclick="hostSwapTurn()">🔁 Смени ход</button>
@@ -934,24 +958,33 @@
             <div class="question-card">
                 <div class="question-meta">
                     <div id="q-category-badge" class="meta-badge">Категория</div>
-                    <div id="q-value-badge" class="meta-value">100 €</div>
+                    <div style="display:flex; align-items:center; gap:8px;">
+                        <span id="question-timer" class="timer-pill">⏱ 60с</span>
+                        <div id="q-value-badge" class="meta-value">100 €</div>
+                    </div>
                 </div>
-                <div id="q-text" class="question-text">Въпрос...</div>
+
+                <div id="q-text" class="question-text">Текст на въпроса...</div>
+
                 <div id="q-options" class="options-grid"></div>
+
                 <div id="live-answers-bar" class="live-answers-bar">
-                    <span id="live-t1-ans" class="live-pill t1">Отбор 1: мисли...</span>
-                    <span id="live-t2-ans" class="live-pill t2">Отбор 2: мисли...</span>
+                    <span id="live-t1-ans" class="live-pill t1">Отбор 1: изчаква</span>
+                    <span id="live-t2-ans" class="live-pill t2">Отбор 2: изчаква</span>
                 </div>
+
+                <div id="player-q-status" style="display:none; text-align:center; font-weight:800; color:var(--neon-gold); font-size:0.95rem;"></div>
+
                 <div id="q-explanation" class="explanation-box">
                     <div class="explanation-title">💡 Любопитен факт:</div>
                     <div id="q-explanation-text"></div>
                 </div>
+
                 <div class="question-actions host-only">
                     <button id="btn-check-answer" class="btn btn-gold" onclick="checkAnswer()" disabled>✔ ПОКАЖИ ОТГОВОРА</button>
                     <button id="btn-back-board" class="btn btn-blue" onclick="backToBoard(true)" style="display:none;">↩ КЪМ ТАБЛОТО</button>
                     <button class="btn btn-outline" onclick="backToBoard(false)">Отказ</button>
                 </div>
-                <div id="player-q-status" style="display:none; text-align:center; color:var(--neon-gold); font-weight:700;"></div>
             </div>
         </section>
 
@@ -959,37 +992,43 @@
         <section id="screen-final" class="screen">
             <div class="question-card" style="border-color: var(--neon-pink);">
                 <div class="question-meta">
-                    <div class="meta-badge" style="border-color: var(--neon-pink); color: var(--neon-pink); background: rgba(255,42,133,0.15);">🏆 ФИНАЛЕН РУНД • ТАЙНИ ЗАЛОЗИ</div>
-                    <button class="btn btn-outline host-only" style="padding: 6px 14px; font-size: 0.85rem; min-height: 36px;" onclick="backToBoard(false)">↩ Табло</button>
+                    <div class="meta-badge" style="border-color: var(--neon-pink); color: var(--neon-pink); background: rgba(255,42,133,0.15);">🏆 ФИНАЛЕН РУНД • ДВОЙНО ИЛИ НИЩО</div>
+                    <button class="btn btn-outline host-only" style="padding: 6px 14px; font-size: 0.82rem; min-height: 36px;" onclick="backToBoard(false)">↩ Табло</button>
                 </div>
 
+                <!-- Фаза 1: Тайни залози -->
                 <div id="final-bets-phase">
-                    <div class="question-text" style="margin-bottom: 10px;">Направете своите тайни залози!</div>
+                    <div class="question-text" style="margin-bottom: 10px;">Направете своите залози!</div>
+                    <p style="text-align:center; color: var(--text-muted); font-size:0.92rem; margin-bottom: 14px;">
+                        Всеки отбор може да заложи част или цялата си спечелена сума преди да види финалния въпрос.
+                    </p>
                     <div class="final-bets-grid">
                         <div id="final-bet-card-1" class="bet-card team-1">
-                            <h3 id="final-bet-team1-name" style="color: var(--neon-blue);">Отбор 1</h3>
+                            <h3 id="final-bet-team1-name" style="color: var(--neon-blue); font-size: 1.25rem;">Отбор 1</h3>
                             <div id="final-bet-team1-score" class="bet-current-score">0 €</div>
                             <div class="form-group">
                                 <label id="label-bet-1" for="input-bet-1">Залог (€)</label>
-                                <input id="input-bet-1" class="form-control" type="number" min="0" value="0" style="text-align:center; font-size:1.25rem; font-weight:800;">
+                                <input id="input-bet-1" class="form-control" type="number" min="0" value="0" style="text-align:center; font-size: 1.2rem; font-weight: 800;">
                             </div>
-                            <button id="btn-lock-bet-1" class="btn btn-blue" style="width:100%; display:none;" onclick="lockOnlineBet(0)">🔒 Заключи залога</button>
+                            <button id="btn-lock-bet-1" class="btn btn-blue" style="display:none; width:100%; margin-top:8px;" onclick="lockOnlineBet(0)">🔒 Заключи залога</button>
                         </div>
+
                         <div id="final-bet-card-2" class="bet-card team-2">
-                            <h3 id="final-bet-team2-name" style="color: var(--neon-pink);">Отбор 2</h3>
+                            <h3 id="final-bet-team2-name" style="color: var(--neon-pink); font-size: 1.25rem;">Отбор 2</h3>
                             <div id="final-bet-team2-score" class="bet-current-score">0 €</div>
                             <div class="form-group">
                                 <label id="label-bet-2" for="input-bet-2">Залог (€)</label>
-                                <input id="input-bet-2" class="form-control" type="number" min="0" value="0" style="text-align:center; font-size:1.25rem; font-weight:800;">
+                                <input id="input-bet-2" class="form-control" type="number" min="0" value="0" style="text-align:center; font-size: 1.2rem; font-weight: 800;">
                             </div>
-                            <button id="btn-lock-bet-2" class="btn btn-pink" style="width:100%; display:none;" onclick="lockOnlineBet(1)">🔒 Заключи залога</button>
+                            <button id="btn-lock-bet-2" class="btn btn-pink" style="display:none; width:100%; margin-top:8px;" onclick="lockOnlineBet(1)">🔒 Заключи залога</button>
                         </div>
                     </div>
-                    <div class="question-actions host-only" style="margin-top: 10px;">
+                    <div class="question-actions host-only" style="margin-top:14px;">
                         <button class="btn btn-gold" onclick="showFinalQuestion()">🔥 ПОКАЖИ ФИНАЛНИЯ ВЪПРОС</button>
                     </div>
                 </div>
 
+                <!-- Фаза 2: Финален въпрос -->
                 <div id="final-question-phase" style="display:none; flex-direction:column; gap:10px;">
                     <div id="final-q-text" class="question-text">Финален въпрос...</div>
                     <div id="final-q-options" class="options-grid"></div>
@@ -1030,7 +1069,7 @@
             </div>
             <div class="modal-body">
                 <div class="form-group">
-                    <label for="admin-pass-input">Парола (по подразбиране: 1234)</label>
+                    <label for="admin-pass-input">Администраторска парола</label>
                     <input id="admin-pass-input" class="form-control" type="password" placeholder="Въведете парола" onkeydown="if(event.key==='Enter') submitAdminLogin()">
                 </div>
                 <button class="btn btn-gold" style="width:100%; margin-top:8px;" onclick="submitAdminLogin()">Влез</button>
@@ -1075,7 +1114,7 @@
                 <div id="help-tab-admin" class="help-tab-pane" style="display:none;">
                     <h3 style="color:var(--neon-gold); margin-bottom:8px;">1. Вход и настройки</h3>
                     <ul style="padding-left:20px; margin-bottom:14px; color:var(--text-muted);">
-                        <li>Натиснете <b>„🔒 Администратор“</b> горе вдясно и въведете паролата (по подразбиране: <b>1234</b>).</li>
+                        <li>Натиснете <b>„🔒 Администратор“</b> горе вдясно и въведете вашата администраторска парола.</li>
                         <li>Изберете активна тема от 5-те вградени теми и режим на точкуване: <b>Евро (€)</b> или <b>Точки (т.)</b>.</li>
                     </ul>
                     <h3 style="color:var(--neon-gold); margin-bottom:8px;">2. Стартиране на игра</h3>
@@ -1348,7 +1387,7 @@
                     { id: 'c6', name: 'Гейминг', icon: '🎮' },
                     { id: 'c7', name: 'Социални мрежи', icon: '📱' },
                     { id: 'c8', name: 'Софтуер', icon: '🧩' },
-                    { id: 9, id: 'c9', name: 'Алгоритми', icon: '🔢' },
+                    { id: 'c9', name: 'Алгоритми', icon: '🔢' },
                     { id: 'c10', name: 'Бази данни', icon: '🗄️' },
                     { id: 'c11', name: 'Мобилни устройства', icon: '📲' },
                     { id: 'c12', name: 'Техн. история', icon: '📼' },
@@ -1509,6 +1548,9 @@
         let currentRoomCode = null;
         let soundEnabled = true;
         let audioCtx = null;
+        let timerInterval = null;
+        const BOARD_TIME_SEC = 30;
+        const QUESTION_TIME_SEC = 60;
 
         let state = {
             phase: 'setup',
@@ -1528,6 +1570,8 @@
             selectedOption: null,
             onlineAnswers: [null, null],
             answerChecked: false,
+            timerDeadline: null,
+            timerType: null, // 'board' | 'question'
             finalPhase: 'bets',
             finalQuestion: null,
             finalBets: [0, 0],
@@ -1710,10 +1754,13 @@
             state.round = 1;
             state.playedCategories = [];
             state.usedQuestionIds = [];
+            state.timerType = 'board';
+            state.timerDeadline = Date.now() + BOARD_TIME_SEC * 1000;
             pushStateToFirebase();
             updateScoreboard();
             renderBoard();
             showScreen('screen-board');
+            startClientTimer();
             showToast(`🎲 Случаен жребий: започва ${state.teams[state.activeTurn - 1].name}!`);
         }
 
@@ -1754,10 +1801,14 @@
             if (state.phase === 'board') {
                 renderBoard();
                 showScreen('screen-board');
+                startClientTimer();
             } else if (state.phase === 'question' && state.currentQuestion) {
                 renderCurrentQuestionView();
                 showScreen('screen-question');
+                if (!state.answerChecked) startClientTimer();
+                else stopClientTimer();
             } else if (state.phase === 'final') {
+                stopClientTimer();
                 renderFinalView();
                 showScreen('screen-final');
             }
@@ -1777,9 +1828,12 @@
             state.round = 1;
             state.playedCategories = [];
             state.usedQuestionIds = [];
+            state.timerType = 'board';
+            state.timerDeadline = Date.now() + BOARD_TIME_SEC * 1000;
             updateScoreboard();
             renderBoard();
             showScreen('screen-board');
+            startClientTimer();
         }
 
         function resetCurrentGame() {
@@ -1791,9 +1845,12 @@
             state.playedCategories = [];
             state.usedQuestionIds = [];
             state.phase = 'board';
+            state.timerType = 'board';
+            state.timerDeadline = Date.now() + BOARD_TIME_SEC * 1000;
             pushStateToFirebase();
             updateScoreboard();
             renderBoard();
+            startClientTimer();
             if (playMode === 'online') {
                 showToast(`🎲 Случаен жребий: започва ${state.teams[state.activeTurn - 1].name}!`);
             }
@@ -1802,9 +1859,12 @@
         function hostSwapTurn() {
             SFX.click();
             state.activeTurn = state.activeTurn === 1 ? 2 : 1;
+            state.timerType = 'board';
+            state.timerDeadline = Date.now() + BOARD_TIME_SEC * 1000;
             pushStateToFirebase();
             updateScoreboard();
             renderBoard();
+            startClientTimer();
             showToast(`Редът е прехвърлен на ${state.teams[state.activeTurn - 1].name}`);
         }
 
@@ -1839,47 +1899,51 @@
                 : `🔄 Към Кръг 1 (${formatScore(100)})`;
         }
 
-        /* =========================================================
-           7. ТАБЛО (АВТОНОМЕН ИЗБОР НА КАТЕГОРИИ)
-           ========================================================= */
-        function renderBoard() {
-            const theme = getActiveTheme();
-            const grid = document.getElementById('categories-grid');
-            grid.innerHTML = '';
+        function startClientTimer() {
+            stopClientTimer();
+            if (!state.timerDeadline) return;
 
-            const isMyTurn = (playMode === 'local') ||
-                (myRole === 'team0' && state.activeTurn === 1) ||
-                (myRole === 'team1' && state.activeTurn === 2);
-            const canHostClick = (playMode === 'local' || myRole === 'host');
-
-            const banner = document.getElementById('turn-banner');
-            const activeName = state.teams[state.activeTurn - 1].name;
-            if (playMode === 'local') {
-                banner.className = 'turn-banner your-turn';
-                banner.textContent = `🎯 На ход е ${activeName} – изберете категория`;
-            } else if (isMyTurn) {
-                banner.className = 'turn-banner your-turn';
-                banner.textContent = `🟢 ВАШ РЕД Е! Изберете категория от таблото.`;
-            } else {
-                banner.className = 'turn-banner';
-                banner.textContent = `⏳ Изчакване ${activeName} да избере категория...`;
-            }
-
-            theme.categories.filter(c => c.id !== 'final').forEach(cat => {
-                const isPlayed = (state.playedCategories || []).includes(cat.id);
-                const isLocked = !isPlayed && !isMyTurn && !canHostClick;
-                const card = document.createElement('div');
-                card.className = 'category-card' + (isPlayed ? ' played' : '') + (isLocked ? ' locked' : '');
-                card.innerHTML = `
-                    <div class="category-icon">${cat.icon}</div>
-                    <div class="category-title">${cat.name}</div>
-                    <div class="category-price">${isPlayed ? 'Изиграна' : formatScore(getRoundValue())}</div>
-                `;
-                if (!isPlayed && (isMyTurn || canHostClick)) {
-                    card.onclick = () => selectCategory(cat);
+            const update = () => {
+                const remain = Math.max(0, Math.ceil((state.timerDeadline - Date.now()) / 1000));
+                const elId = state.phase === 'question' ? 'question-timer' : 'board-timer';
+                const el = document.getElementById(elId);
+                if (el) {
+                    const mins = Math.floor(remain / 60);
+                    const secs = remain % 60;
+                    el.textContent = mins > 0
+                        ? `⏱ ${mins}:${String(secs).padStart(2, '0')}`
+                        : `⏱ ${secs}с`;
+                    el.classList.toggle('warning', remain <= 10);
                 }
-                grid.appendChild(card);
-            });
+                if (remain <= 0) {
+                    stopClientTimer();
+                    SFX.wrong();
+                    if (playMode === 'local' || myRole === 'host') {
+                        if (state.phase === 'board') {
+                            const theme = getActiveTheme();
+                            const unplayed = theme.categories.filter(c => c.id !== 'final' && !(state.playedCategories || []).includes(c.id));
+                            if (unplayed.length > 0) {
+                                const randomCat = unplayed[Math.floor(Math.random() * unplayed.length)];
+                                showToast(`⏰ Времето (30с) изтече! Случаен избор: ${randomCat.name}`);
+                                selectCategory(randomCat);
+                            } else {
+                                showToast('⏰ Времето (30с) изтече! Няма останали категории.');
+                            }
+                        } else if (state.phase === 'question' && !state.answerChecked) {
+                            showToast('⏰ Времето за отговор (1 мин) изтече!');
+                        }
+                    }
+                }
+            };
+            update();
+            timerInterval = setInterval(update, 500);
+        }
+
+        function stopClientTimer() {
+            if (timerInterval) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+            }
         }
 
         function selectCategory(cat) {
@@ -1897,7 +1961,9 @@
                 currentQuestion: chosen,
                 selectedOption: null,
                 onlineAnswers: [null, null],
-                answerChecked: false
+                answerChecked: false,
+                timerType: 'question',
+                timerDeadline: Date.now() + QUESTION_TIME_SEC * 1000
             };
 
             if (playMode === 'online' && fbDb && roomRef) {
@@ -1906,301 +1972,61 @@
                 Object.assign(state, payload);
                 renderCurrentQuestionView();
                 showScreen('screen-question');
+                startClientTimer();
             }
         }
 
-        function renderCurrentQuestionView() {
-            const q = state.currentQuestion;
-            const cat = state.currentCategory || { icon: '❓', name: 'Категория' };
-            document.getElementById('q-category-badge').textContent = `${cat.icon} ${cat.name}`;
-            document.getElementById('q-value-badge').textContent = formatScore(getRoundValue());
-            document.getElementById('q-text').textContent = q.question;
+        function renderBoard() {
+            const grid = document.getElementById('categories-grid');
+            if (!grid) return;
+            grid.innerHTML = '';
 
-            const opts = document.getElementById('q-options');
-            opts.innerHTML = '';
-            q.options.forEach((txt, i) => {
-                if (!txt) return;
-                const btn = document.createElement('button');
-                btn.className = 'option-btn';
-                if (state.answerChecked) {
-                    btn.disabled = true;
-                    if (i === q.correct) btn.classList.add('correct');
-                    else if (state.selectedOption === i) btn.classList.add('wrong');
-                } else {
-                    const myIdx = myRole === 'team0' ? 0 : (myRole === 'team1' ? 1 : -1);
-                    const sel = (playMode === 'online' && myIdx >= 0) ? (state.onlineAnswers && state.onlineAnswers[myIdx]) : state.selectedOption;
-                    if (sel === i) btn.classList.add('selected');
-                    btn.onclick = () => selectOption(i);
-                }
-                btn.innerHTML = `<span class="option-letter">${LETTERS[i]}</span><span>${txt}</span>`;
-                opts.appendChild(btn);
-            });
-
-            const liveBar = document.getElementById('live-answers-bar');
-            liveBar.classList.toggle('show', playMode === 'online');
-            if (playMode === 'online') {
-                const a0 = state.onlineAnswers && state.onlineAnswers[0];
-                const a1 = state.onlineAnswers && state.onlineAnswers[1];
-                document.getElementById('live-t1-ans').textContent = `${state.teams[0].name}: ${a0 !== null && a0 !== undefined ? '✔ ' + LETTERS[a0] : 'мисли...'}`;
-                document.getElementById('live-t2-ans').textContent = `${state.teams[1].name}: ${a1 !== null && a1 !== undefined ? '✔ ' + LETTERS[a1] : 'мисли...'}`;
-            }
-
-            document.getElementById('q-explanation').classList.toggle('show', !!state.answerChecked);
-            document.getElementById('q-explanation-text').textContent = q.explanation || '';
-
-            const isHost = (playMode === 'local' || myRole === 'host');
-            if (isHost) {
-                document.getElementById('btn-check-answer').style.display = state.answerChecked ? 'none' : 'inline-flex';
-                document.getElementById('btn-check-answer').disabled = (playMode === 'local' && state.selectedOption === null);
-                document.getElementById('btn-back-board').style.display = state.answerChecked ? 'inline-flex' : 'none';
-                document.getElementById('player-q-status').style.display = 'none';
-            } else {
-                document.getElementById('player-q-status').style.display = 'block';
-                document.getElementById('player-q-status').textContent = state.answerChecked ? 'Отговорът е разкрит!' : 'Изберете своя отговор!';
-            }
-        }
-
-        function selectOption(idx) {
-            if (state.answerChecked) return;
-            SFX.select();
-            if (playMode === 'online' && myRole !== 'host' && fbDb && roomRef) {
-                const tIdx = myRole === 'team0' ? 0 : 1;
-                roomRef.child(`onlineAnswers/${tIdx}`).set(idx);
-                showToast(`Заключихте отговор ${LETTERS[idx]}!`);
-                return;
-            }
-            state.selectedOption = idx;
-            document.querySelectorAll('#q-options .option-btn').forEach((b, i) => b.classList.toggle('selected', i === idx));
-            document.getElementById('btn-check-answer').disabled = false;
-        }
-
-        function checkAnswer() {
-            if (state.answerChecked) return;
-            state.answerChecked = true;
-            const q = state.currentQuestion;
-            const val = getRoundValue();
-
-            if (playMode === 'local') {
-                if (state.selectedOption === q.correct) {
-                    SFX.correct();
-                    state.teams[state.activeTurn - 1].score += val;
-                    showToast(`Браво, ${state.teams[state.activeTurn - 1].name}! +${formatScore(val)}`);
-                } else { SFX.wrong(); }
-            } else {
-                let any = false;
-                [0, 1].forEach(t => {
-                    if (state.onlineAnswers && state.onlineAnswers[t] === q.correct) { state.teams[t].score += val; any = true; }
-                });
-                any ? SFX.correct() : SFX.wrong();
-            }
-
-            if (!state.usedQuestionIds.includes(q.id)) state.usedQuestionIds.push(q.id);
-            if (state.currentCategory && !state.playedCategories.includes(state.currentCategory.id)) {
-                state.playedCategories.push(state.currentCategory.id);
-            }
-            pushStateToFirebase();
-            updateScoreboard();
-            renderCurrentQuestionView();
-        }
-
-        function backToBoard(switchTurn) {
-            SFX.click();
-            if (switchTurn && state.answerChecked) state.activeTurn = state.activeTurn === 1 ? 2 : 1;
-            state.phase = 'board';
-            pushStateToFirebase();
-            updateScoreboard();
-            renderBoard();
-            showScreen('screen-board');
-        }
-
-        /* =========================================================
-           8. ФИНАЛЕН РУНД
-           ========================================================= */
-        function openFinalRound() {
-            SFX.round();
-            stopConfetti();
-            state.phase = 'final';
-            state.finalPhase = 'bets';
-            state.finalChecked = false;
-            state.finalPicks = [null, null];
-            state.finalBets = [Math.max(0, state.teams[0].score), Math.max(0, state.teams[1].score)];
-            pushStateToFirebase();
-            renderFinalView();
-            showScreen('screen-final');
-        }
-
-        function renderFinalView() {
-            const isHost = (playMode === 'local' || myRole === 'host');
-            const isBets = state.finalPhase === 'bets';
-            document.getElementById('final-bets-phase').style.display = isBets ? 'block' : 'none';
-            document.getElementById('final-question-phase').style.display = isBets ? 'none' : 'flex';
-            document.getElementById('final-bet-team1-name').textContent = state.teams[0].name;
-            document.getElementById('final-bet-team2-name').textContent = state.teams[1].name;
-            document.getElementById('final-bet-team1-score').textContent = formatScore(state.teams[0].score);
-            document.getElementById('final-bet-team2-score').textContent = formatScore(state.teams[1].score);
-
-            if (isBets) {
-                document.getElementById('final-bet-card-1').style.opacity = myRole === 'team1' ? '0.35' : '1';
-                document.getElementById('final-bet-card-2').style.opacity = myRole === 'team0' ? '0.35' : '1';
-                document.getElementById('btn-lock-bet-1').style.display = (playMode === 'online' && myRole === 'team0') ? 'inline-flex' : 'none';
-                document.getElementById('btn-lock-bet-2').style.display = (playMode === 'online' && myRole === 'team1') ? 'inline-flex' : 'none';
-                if (isHost) {
-                    document.getElementById('input-bet-1').value = state.finalBets[0];
-                    document.getElementById('input-bet-2').value = state.finalBets[1];
-                }
-                return;
-            }
-
-            const q = state.finalQuestion;
-            if (!q) return;
-            document.getElementById('final-q-text').textContent = q.question;
-            const opts = document.getElementById('final-q-options');
-            opts.innerHTML = '';
-            q.options.forEach((txt, i) => {
-                const div = document.createElement('div');
-                div.className = 'option-btn' + (state.finalChecked && i === q.correct ? ' correct' : '');
-                div.style.cursor = 'default';
-                div.innerHTML = `<span class="option-letter">${LETTERS[i]}</span><span>${txt}</span>`;
-                opts.appendChild(div);
-            });
-
-            [0, 1].forEach(t => {
-                document.getElementById(`picker-team${t + 1}-label`).textContent = `${state.teams[t].name} (залог: ${formatScore(state.finalBets[t])})`;
-                const box = document.getElementById(`picker-team${t + 1}-btns`);
-                box.innerHTML = '';
-                q.options.forEach((_, i) => {
-                    const b = document.createElement('button');
-                    b.className = 'pick-chip' + (state.finalPicks && state.finalPicks[t] === i ? ' active' : '');
-                    b.textContent = LETTERS[i];
-                    if (!state.finalChecked && (isHost || myRole === `team${t}`)) b.onclick = () => selectFinalPick(t, i);
-                    box.appendChild(b);
-                });
-            });
-
-            document.getElementById('btn-check-final').disabled = !(state.finalPicks && state.finalPicks[0] !== null && state.finalPicks[1] !== null);
-            document.getElementById('btn-check-final').style.display = state.finalChecked ? 'none' : 'inline-flex';
-            document.getElementById('final-explanation').classList.toggle('show', !!state.finalChecked);
-            document.getElementById('final-explanation-text').textContent = q.explanation || '';
-
-            const banner = document.getElementById('winner-banner');
-            banner.classList.toggle('show', !!state.finalChecked);
-            if (state.finalChecked) {
-                const s1 = state.teams[0].score, s2 = state.teams[1].score;
-                document.getElementById('winner-title').textContent = s1 > s2 ? `🎉 ПОБЕДИТЕЛ: ${state.teams[0].name}!` : (s2 > s1 ? `🎉 ПОБЕДИТЕЛ: ${state.teams[1].name}!` : '🤝 РАВЕНСТВО!');
-                document.getElementById('winner-subtitle').textContent = `Краен резултат: ${formatScore(s1)} срещу ${formatScore(s2)}`;
-            }
-        }
-
-        function lockOnlineBet(tIdx) {
-            if (!fbDb || !roomRef) return;
-            const val = Math.max(0, parseInt(document.getElementById(`input-bet-${tIdx + 1}`).value, 10) || 0);
-            roomRef.child(`finalBets/${tIdx}`).set(val);
-            showToast(`Залогът от ${formatScore(val)} е заключен!`);
-        }
-
-        function showFinalQuestion() {
-            SFX.click();
-            if (playMode === 'local') {
-                state.finalBets = [
-                    Math.max(0, parseInt(document.getElementById('input-bet-1').value, 10) || 0),
-                    Math.max(0, parseInt(document.getElementById('input-bet-2').value, 10) || 0)
-                ];
-            }
             const theme = getActiveTheme();
-            const pool = theme.questions.filter(q => q.categoryId === 'final');
-            state.finalQuestion = (pool.length ? pool : theme.questions)[Math.floor(Math.random() * (pool.length || theme.questions.length))];
-            state.finalPhase = 'question';
-            state.finalPicks = [null, null];
-            state.finalChecked = false;
-            pushStateToFirebase();
-            renderFinalView();
-        }
+            const isHost = (playMode === 'local' || myRole === 'host');
+            const isMyTurn = (playMode === 'local') ||
+                (myRole === 'team0' && state.activeTurn === 1) ||
+                (myRole === 'team1' && state.activeTurn === 2);
 
-        function selectFinalPick(tIdx, optIdx) {
-            if (state.finalChecked) return;
-            SFX.select();
-            state.finalPicks[tIdx] = optIdx;
-            if (playMode === 'online' && myRole !== 'host' && fbDb && roomRef) {
-                roomRef.child(`finalPicks/${tIdx}`).set(optIdx);
-                showToast(`Избрахте ${LETTERS[optIdx]}!`);
-                return;
+            const banner = document.getElementById('turn-banner');
+            if (banner) {
+                const activeName = state.teams[state.activeTurn - 1].name;
+                if (playMode === 'local') {
+                    banner.textContent = `🎯 На ход: ${activeName} – изберете категория`;
+                    banner.classList.add('your-turn');
+                } else if (isMyTurn) {
+                    banner.textContent = `🟢 ВАШ РЕД Е (${activeName})! Изберете категория.`;
+                    banner.classList.add('your-turn');
+                } else if (isHost) {
+                    banner.textContent = `👑 На ход е: ${activeName} (можете да изберете вместо тях)`;
+                    banner.classList.remove('your-turn');
+                } else {
+                    banner.textContent = `⏳ Изчакване ${activeName} да избере категория...`;
+                    banner.classList.remove('your-turn');
+                }
             }
-            renderFinalView();
-        }
 
-        function checkFinalAnswer() {
-            if (state.finalChecked) return;
-            state.finalChecked = true;
-            const q = state.finalQuestion;
-            [0, 1].forEach(t => {
-                if (state.finalPicks[t] === q.correct) state.teams[t].score += state.finalBets[t];
-                else state.teams[t].score -= state.finalBets[t];
+            const boardCats = theme.categories.filter(c => c.id !== 'final');
+            boardCats.forEach(cat => {
+                const isPlayed = (state.playedCategories || []).includes(cat.id);
+                const canClick = !isPlayed && (isHost || isMyTurn);
+                const card = document.createElement('div');
+                card.className = 'category-card' + (isPlayed ? ' played' : (!canClick ? ' locked' : ''));
+                card.innerHTML = `
+                    <div class="category-icon">${cat.icon}</div>
+                    <div class="category-title">${cat.name}</div>
+                    <div class="category-price">${isPlayed ? 'Изиграна' : formatScore(getRoundValue())}</div>
+                `;
+                if (canClick) {
+                    card.onclick = () => selectCategory(cat);
+                }
+                grid.appendChild(card);
             });
-            pushStateToFirebase();
-            updateScoreboard();
-            renderFinalView();
-            SFX.fanfare();
-            startConfetti();
-        }
-
-        /* =========================================================
-           9. АДМИНИСТРАТОРСКИ ПАНЕЛ И SMART TEXT PARSER
-           ========================================================= */
-        function openLoginModal() {
-            SFX.click();
-            document.getElementById('admin-pass-input').value = '';
-            document.getElementById('modal-login').classList.add('open');
-            setTimeout(() => document.getElementById('admin-pass-input').focus(), 80);
-        }
-        function closeLoginModal() { document.getElementById('modal-login').classList.remove('open'); }
-        function submitAdminLogin() {
-            if (document.getElementById('admin-pass-input').value === adminPassword) {
-                isAdmin = true;
-                document.body.classList.add('is-admin');
-                document.getElementById('setup-main-grid').classList.remove('single-col');
-                closeLoginModal();
-                SFX.correct();
-                populateThemeSelects();
-                updateRoleVisibility();
-                showToast('Успешен вход като администратор!');
-            } else {
-                SFX.wrong();
-                showToast('Грешна парола!');
-            }
-        }
-        function logoutAdmin() {
-            isAdmin = false;
-            document.body.classList.remove('is-admin');
-            document.getElementById('setup-main-grid').classList.add('single-col');
-            closeAdminModal();
-            updateRoleVisibility();
-            showToast('Излязохте от админ режим.');
-        }
-
-        function openHelpModal() {
-            SFX.click();
-            document.getElementById('modal-help').classList.add('open');
-        }
-        function closeHelpModal() { document.getElementById('modal-help').classList.remove('open'); }
-        function switchHelpTab(tabId, btn) {
-            SFX.click();
-            document.querySelectorAll('.help-tab-pane').forEach(p => p.style.display = 'none');
-            document.querySelectorAll('#modal-help .tab-btn').forEach(b => b.classList.remove('active'));
-            document.getElementById(tabId).style.display = 'block';
-            btn.classList.add('active');
-        }
-
-        function goToHome() {
-            SFX.click();
-            stopConfetti();
-            state.phase = 'setup';
-            showScreen('screen-setup');
         }
 
         function populateThemeSelects() {
             const active = getActiveTheme();
             const sub = document.getElementById('setup-theme-subtitle');
-            if (sub && active) sub.textContent = `${active.icon} ${active.name}`;
+            if (sub && active) sub.textContent = `${active.icon || '📚'} ${active.name}`;
 
             ['setup-theme-select', 'admin-theme-select'].forEach(id => {
                 const el = document.getElementById(id);
@@ -2209,31 +2035,36 @@
                 themes.forEach(t => {
                     const opt = document.createElement('option');
                     opt.value = t.id;
-                    opt.textContent = `${t.icon} ${t.name} (${t.questions.length} въпр.)`;
+                    opt.textContent = `${t.icon || '📚'} ${t.name}`;
                     if (t.id === activeThemeId) opt.selected = true;
                     el.appendChild(opt);
                 });
             });
 
             const list = document.getElementById('themes-list');
-            if (!list) return;
-            list.innerHTML = '';
-            themes.forEach(t => {
-                const isAct = t.id === activeThemeId;
-                const row = document.createElement('div');
-                row.className = 'q-list-item';
-                row.innerHTML = `
-                    <div>
-                        <div style="font-weight:800; color:${isAct ? 'var(--neon-gold)' : '#fff'};">${t.icon} ${t.name} ${isAct ? '⭐ (Активна)' : ''}</div>
-                        <div style="font-size:0.82rem; color:var(--text-muted);">${t.categories.length - 1} категории • ${t.questions.length} въпроса</div>
-                    </div>
-                    <div style="display:flex; gap:6px;">
-                        ${!isAct ? `<button class="mini-btn" style="width:auto; padding:0 10px;" onclick="selectActiveTheme('${t.id}')">Избери</button>` : ''}
-                        ${!t.builtIn ? `<button class="mini-btn" style="width:auto; padding:0 10px; border-color:var(--wrong-red);" onclick="deleteTheme('${t.id}')">🗑️</button>` : ''}
-                    </div>
-                `;
-                list.appendChild(row);
-            });
+            if (list) {
+                list.innerHTML = '';
+                themes.forEach(t => {
+                    const isCurrent = t.id === activeThemeId;
+                    const row = document.createElement('div');
+                    row.className = 'q-list-item';
+                    row.innerHTML = `
+                        <div>
+                            <div style="font-weight:800; color:${isCurrent ? 'var(--neon-gold)' : '#fff'};">
+                                ${t.icon || '📚'} ${t.name} ${isCurrent ? '(Активна)' : ''}
+                            </div>
+                            <div style="font-size:0.82rem; color:var(--text-muted);">
+                                ${t.questions.length} въпроса • ${t.builtIn ? 'Вградена тема' : 'Потребителска тема'}
+                            </div>
+                        </div>
+                        <div style="display:flex; gap:6px;">
+                            ${!isCurrent ? `<button class="mini-btn" style="width:auto; padding:0 10px;" onclick="selectActiveTheme('${t.id}')">Избери</button>` : ''}
+                            ${!t.builtIn ? `<button class="mini-btn" style="width:auto; padding:0 10px; border-color:var(--wrong-red);" onclick="deleteTheme('${t.id}')">🗑️</button>` : ''}
+                        </div>
+                    `;
+                    list.appendChild(row);
+                });
+            }
         }
 
         function selectActiveTheme(id) {
@@ -2340,30 +2171,41 @@
             const categoryId = document.getElementById('edit-category').value;
             const question = document.getElementById('edit-question').value.trim();
             const opts = [0, 1, 2, 3].map(i => document.getElementById(`edit-opt-${i}`).value.trim()).filter(Boolean);
-            const correct = Math.min(opts.length - 1, parseInt(document.getElementById('edit-correct').value, 10) || 0);
+            const correct = Math.min(parseInt(document.getElementById('edit-correct').value, 10) || 0, Math.max(0, opts.length - 1));
             const explanation = document.getElementById('edit-explanation').value.trim();
-            if (!question || opts.length < 2) return showToast('Попълнете въпрос и поне 2 варианта!');
+
+            if (!question || opts.length < 2) {
+                return showToast('Въведете текст на въпроса и поне 2 варианта!');
+            }
 
             if (idVal) {
                 const idx = theme.questions.findIndex(q => q.id === parseInt(idVal, 10));
-                if (idx >= 0) theme.questions[idx] = { id: parseInt(idVal, 10), categoryId, question, options: opts, correct, explanation };
+                if (idx !== -1) {
+                    theme.questions[idx] = { id: parseInt(idVal, 10), categoryId, question, options: opts, correct, explanation };
+                }
+                showToast('Въпросът е обновен!');
             } else {
                 const newId = theme.questions.length ? Math.max(...theme.questions.map(q => q.id)) + 1 : 1;
                 theme.questions.unshift({ id: newId, categoryId, question, options: opts, correct, explanation });
+                showToast('Новият въпрос е добавен!');
             }
+
+            SFX.correct();
             persistThemes();
             clearEditorForm();
             renderQuestionsList();
-            showToast('Въпросът е запазен!');
         }
 
         function editQuestion(id) {
-            const q = getActiveTheme().questions.find(i => i.id === id);
+            const theme = getActiveTheme();
+            const q = theme.questions.find(item => item.id === id);
             if (!q) return;
             document.getElementById('edit-q-id').value = q.id;
             document.getElementById('edit-category').value = q.categoryId;
             document.getElementById('edit-question').value = q.question;
-            [0, 1, 2, 3].forEach(i => document.getElementById(`edit-opt-${i}`).value = q.options[i] || '');
+            [0, 1, 2, 3].forEach(i => {
+                document.getElementById(`edit-opt-${i}`).value = q.options[i] || '';
+            });
             document.getElementById('edit-correct').value = String(q.correct);
             document.getElementById('edit-explanation').value = q.explanation || '';
         }
