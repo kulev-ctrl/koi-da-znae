@@ -150,6 +150,7 @@
         }
 
         body.is-admin .admin-only { display: inline-flex !important; }
+        body.is-admin .panel-card.admin-only { display: flex !important; }
         body.is-admin .admin-login-btn { display: none !important; }
         .admin-only { display: none !important; }
 
@@ -166,6 +167,11 @@
         @keyframes fadeIn {
             from { opacity: 0; transform: translateY(6px); }
             to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pulseGlow {
+            from { opacity: 1; }
+            to { opacity: 0.6; }
         }
 
         /* ================= БУТОНИ ================= */
@@ -553,6 +559,7 @@
             flex: 1;
             min-height: 0;
             gap: 12px;
+            overflow-y: auto;
         }
 
         .question-meta { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
@@ -596,6 +603,7 @@
             transition: all 0.18s ease;
         }
         .option-btn:hover:not(:disabled) { background: rgba(255, 255, 255, 0.14); border-color: var(--neon-blue); }
+        .option-btn:disabled { cursor: not-allowed; opacity: 0.82; }
 
         .option-letter {
             width: 36px;
@@ -858,7 +866,7 @@
                 </div>
 
                 <div id="setup-main-grid" class="setup-main-grid single-col">
-                    <!-- КАРТА ЗА УЧЕНИЦИ (СВОБОДЕН ДОСТЪП) -->
+                    <!-- КАРТА ЗА УЧЕНИЦИ -->
                     <div class="panel-card blue">
                         <h3>🎮 Присъедини се към игра</h3>
                         <div class="form-group">
@@ -876,8 +884,8 @@
                         <div id="player-wait-msg" style="display:none; text-align:center; color:var(--correct-green); font-weight:700; font-size:0.9rem; margin-top:6px;"></div>
                     </div>
 
-                    <!-- КАРТА ЗА ВОДЕЩ / АДМИНИСТРАТОР (САМО ЗА АДМИН) -->
-                    <div class="panel-card gold admin-only" style="display:none; flex-direction:column;">
+                    <!-- КАРТА ЗА ВОДЕЩ / АДМИНИСТРАТОР -->
+                    <div class="panel-card gold admin-only" style="flex-direction:column;">
                         <h3>👑 Водещ (Администратор)</h3>
                         <div class="form-group">
                             <label for="setup-theme-select">Активна тема</label>
@@ -1099,8 +1107,8 @@
                     <h3 style="color:var(--neon-blue); margin-bottom:8px;">2. Как се играе (Кръг 1 и Кръг 2)</h3>
                     <ul style="padding-left:20px; margin-bottom:14px; color:var(--text-muted);">
                         <li>В началото играта избира на <b>случаен принцип (рандъм)</b> кой отбор започва пръв.</li>
-                        <li>Когато над таблото видите <b>„🟢 ВАШ РЕД Е!“</b>, кликнете върху желаната категория.</li>
-                        <li>След като въпросът се отвори на всички екрани, изберете вашия отговор (<b>А, Б, В или Г</b>).</li>
+                        <li>Когато над таблото видите <b>„🟢 ВАШ РЕД Е!“</b>, кликнете върху желаната категория (имате <b>30 сек.</b>).</li>
+                        <li>След като въпросът се отвори на всички екрани, отборът на ход има <b>1 минута</b> да избере отговор (<b>А, Б, В или Г</b>).</li>
                         <li>Водещият разкрива верния отговор и точките се начисляват автоматично.</li>
                     </ul>
                     <h3 style="color:var(--neon-blue); margin-bottom:8px;">3. Финален рунд (Тайни залози)</h3>
@@ -1108,7 +1116,6 @@
                         <li>Въведете своя залог (от 0 до текущия си резултат) и натиснете <b>„🔒 Заключи залога“</b>.</li>
                         <li>Когато се появи финалният въпрос, изберете своя отговор. При верен отговор залогът се добавя, при грешен – се изважда.</li>
                     </ul>
-                    <p style="color:var(--neon-gold); font-size:0.88rem;"><b>Съвет:</b> Ако презаредите страницата или ви прекъсне връзката, влезте отново със същия 4-цифрен код и изберете своя отбор.</p>
                 </div>
 
                 <div id="help-tab-admin" class="help-tab-pane" style="display:none;">
@@ -1119,7 +1126,7 @@
                     </ul>
                     <h3 style="color:var(--neon-gold); margin-bottom:8px;">2. Стартиране на игра</h3>
                     <ul style="padding-left:20px; margin-bottom:14px; color:var(--text-muted);">
-                        <li><b>Онлайн стая:</b> Натиснете <b>„🌐 Създай онлайн стая“</b>, дайте 4-цифрения код на отборите и след като двата светнат в зелено, натиснете <b>„▶ Стартирай онлайн играта“</b>. Системата ще хвърли случаен жребий кой започва пръв.</li>
+                        <li><b>Онлайн стая:</b> Натиснете <b>„🌐 Създай онлайн стая“</b>, дайте 4-цифрения код на отборите и след като двата светнат в зелено, натиснете <b>„▶ Стартирай онлайн играта“</b>.</li>
                         <li><b>Локална игра:</b> Натиснете <b>„🖥️ Локална игра“</b> за игра на един компютър/проектор.</li>
                     </ul>
                     <h3 style="color:var(--neon-gold); margin-bottom:8px;">3. Контрол по време на игра</h3>
@@ -1130,8 +1137,6 @@
                         <li><b>„🔄 Към Кръг 2“</b> – удвоява стойността на въпросите на 200.</li>
                         <li><b>„🏆 КЪМ ФИНАЛА“</b> – стартира финалния рунд с тайни залози.</li>
                     </ul>
-                    <h3 style="color:var(--neon-gold); margin-bottom:8px;">4. Теми, въпроси и Smart Text Parser</h3>
-                    <p style="color:var(--text-muted);">От бутона <b>„⚙️ Редактор и теми“</b> можете да създавате нови теми (<b>+ Нова</b>), да редактирате въпроси и категории, да извличате въпроси от текст/файлове и да правите <b>JSON Експорт / Импорт</b>.</p>
                 </div>
             </div>
         </div>
@@ -1248,7 +1253,7 @@
 
     <script>
         /* =========================================================
-           1. FIREBASE REALTIME DATABASE (ВГРАДЕН КОНФИГ)
+           1. FIREBASE REALTIME DATABASE
            ========================================================= */
         const FIREBASE_CONFIG = {
             apiKey: "AIzaSyC_Pzq8wEMxjpXXUj88BK4M2RbjIbKkCpA",
@@ -1270,7 +1275,7 @@
         } catch (e) { console.warn('Firebase init error:', e); }
 
         /* =========================================================
-           2. 5 ВГРАДЕНИ ТЕМИ (ПО 12 КАТЕГОРИИ, 24 + 3 ВЪПРОСА)
+           2. 5 ВГРАДЕНИ ТЕМИ
            ========================================================= */
         const DEFAULT_THEMES = [
             {
@@ -1418,7 +1423,7 @@
                     { id: 22, categoryId: 'c11', question: 'Коя компания разработва Android?', options: ['Google', 'Apple', 'Microsoft'], correct: 0, explanation: 'Най-използваната мобилна ОС в света.' },
                     { id: 23, categoryId: 'c12', question: 'Кой е смятан за първия програмист в историята?', options: ['Ада Лъвлейс', 'Бил Гейтс', 'Стив Джобс'], correct: 0, explanation: 'Пише алгоритъм още през XIX век.' },
                     { id: 24, categoryId: 'c12', question: 'От какво е направена първата компютърна мишка през 1964 г.?', options: ['От дърво', 'От метал', 'От стъкло'], correct: 0, explanation: 'Създадена е от Дъглас Енгълбарт.' },
-                    { id: 25, categoryId: 'final', question: 'Защо грешките в софтуера се наричат „bugs“ (буболечки)?', options: ['Истинска молец попаднала в реле на компютър', 'Заради шрифта', 'Случайна дума'], correct: 0, explanation: 'Случаят е от 1947 г. с Грейс Хопър.' },
+                    { id: 25, categoryId: 'final', question: 'Защо грешките в софтуера се наричат „bugs“ (буболечки)?', options: ['Истински молец попаднал в реле на компютър', 'Заради шрифта', 'Случайна дума'], correct: 0, explanation: 'Случаят е от 1947 г. с Грейс Хопър.' },
                     { id: 26, categoryId: 'final', question: 'Кой е създателят на World Wide Web (WWW)?', options: ['Тим Бърнърс-Лий', 'Илон Мъск', 'Джеф Безос'], correct: 0, explanation: 'Създаден е в CERN през 1989 г.' },
                     { id: 27, categoryId: 'final', question: 'Колко мегабайта приблизително е 1 гигабайт (двоично)?', options: ['1024 MB', '512 MB', '2000 MB'], correct: 0, explanation: '2 на десета степен = 1024.' }
                 ]
@@ -1561,7 +1566,7 @@
                 { name: 'Отбор 1', score: 0, connected: false },
                 { name: 'Отбор 2', score: 0, connected: false }
             ],
-            activeTurn: 1, // 1 или 2 (автономен избор на категории)
+            activeTurn: 1,
             round: 1,
             playedCategories: [],
             usedQuestionIds: [],
@@ -1571,10 +1576,11 @@
             onlineAnswers: [null, null],
             answerChecked: false,
             timerDeadline: null,
-            timerType: null, // 'board' | 'question'
+            timerType: null,
             finalPhase: 'bets',
             finalQuestion: null,
             finalBets: [0, 0],
+            finalBetsLocked: [false, false],
             finalPicks: [null, null],
             finalChecked: false
         };
@@ -1702,11 +1708,81 @@
         }
 
         /* =========================================================
-           6. ОНЛАЙН МУЛТИПЛЕЙЪР С АВТОНОМЕН ИЗБОР НА КАТЕГОРИИ
+           5. ВХОД, ИЗХОД, ПОМОЩ И НАЧАЛО
+           ========================================================= */
+        function openLoginModal() {
+            SFX.click();
+            document.getElementById('admin-pass-input').value = '';
+            document.getElementById('modal-login').classList.add('open');
+            setTimeout(() => document.getElementById('admin-pass-input').focus(), 100);
+        }
+        function closeLoginModal() {
+            document.getElementById('modal-login').classList.remove('open');
+        }
+        function submitAdminLogin() {
+            const pass = document.getElementById('admin-pass-input').value;
+            if (pass === adminPassword) {
+                isAdmin = true;
+                document.body.classList.add('is-admin');
+                document.getElementById('setup-main-grid').classList.remove('single-col');
+                closeLoginModal();
+                updateRoleVisibility();
+                SFX.correct();
+                showToast('Успешен вход като администратор!');
+            } else {
+                SFX.wrong();
+                showToast('Грешна парола!');
+            }
+        }
+        function logoutAdmin() {
+            isAdmin = false;
+            document.body.classList.remove('is-admin');
+            document.getElementById('setup-main-grid').classList.add('single-col');
+            closeAdminModal();
+            updateRoleVisibility();
+            showToast('Излязохте от админ режим.');
+        }
+
+        function openHelpModal() {
+            SFX.click();
+            document.getElementById('modal-help').classList.add('open');
+        }
+        function closeHelpModal() {
+            document.getElementById('modal-help').classList.remove('open');
+        }
+        function switchHelpTab(tabId, btn) {
+            SFX.click();
+            document.querySelectorAll('.help-tab-pane').forEach(p => p.style.display = 'none');
+            document.querySelectorAll('#modal-help .tab-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(tabId).style.display = 'block';
+            btn.classList.add('active');
+        }
+
+        function goToHome() {
+            SFX.click();
+            stopClientTimer();
+            stopConfetti();
+            if (roomRef) {
+                try { roomRef.off(); } catch (e) {}
+                roomRef = null;
+            }
+            playMode = 'local';
+            myRole = 'host';
+            currentRoomCode = null;
+            state.phase = 'setup';
+            document.getElementById('room-status-badge').style.display = 'none';
+            document.getElementById('host-lobby-info').style.display = 'none';
+            document.getElementById('player-wait-msg').style.display = 'none';
+            showScreen('screen-setup');
+        }
+
+        /* =========================================================
+           6. ОНЛАЙН МУЛТИПЛЕЙЪР И ЛОКАЛНА ИГРА
            ========================================================= */
         function createOnlineRoom() {
             if (!isAdmin) return openLoginModal();
             SFX.round();
+            if (roomRef) { try { roomRef.off(); } catch (e) {} }
             playMode = 'online';
             myRole = 'host';
             currentRoomCode = String(Math.floor(1000 + Math.random() * 9000));
@@ -1727,6 +1803,11 @@
             state.round = 1;
             state.playedCategories = [];
             state.usedQuestionIds = [];
+            state.onlineAnswers = [null, null];
+            state.finalBets = [0, 0];
+            state.finalBetsLocked = [false, false];
+            state.finalPicks = [null, null];
+            state.finalChecked = false;
 
             if (fbDb) {
                 roomRef = fbDb.ref(`rooms/${currentRoomCode}`);
@@ -1771,6 +1852,7 @@
             if (!/^\d{4}$/.test(code)) return showToast('Въведете 4-цифрен код на стаята!');
             if (!fbDb) return showToast('Няма връзка с Firebase.');
 
+            if (roomRef) { try { roomRef.off(); } catch (e) {} }
             playMode = 'online';
             myRole = turnNum === 1 ? 'team0' : 'team1';
             currentRoomCode = code;
@@ -1801,7 +1883,11 @@
             if (state.phase === 'board') {
                 renderBoard();
                 showScreen('screen-board');
-                startClientTimer();
+                const theme = getActiveTheme();
+                const boardCats = theme.categories.filter(c => c.id !== 'final');
+                const allPlayed = boardCats.length > 0 && boardCats.every(c => (state.playedCategories || []).includes(c.id));
+                if (!allPlayed) startClientTimer();
+                else stopClientTimer();
             } else if (state.phase === 'question' && state.currentQuestion) {
                 renderCurrentQuestionView();
                 showScreen('screen-question');
@@ -1880,9 +1966,12 @@
             SFX.round();
             state.round = state.round === 1 ? 2 : 1;
             state.playedCategories = [];
+            state.timerType = 'board';
+            state.timerDeadline = Date.now() + BOARD_TIME_SEC * 1000;
             pushStateToFirebase();
             updateScoreboard();
             renderBoard();
+            startClientTimer();
         }
 
         function updateScoreboard() {
@@ -1899,6 +1988,9 @@
                 : `🔄 Към Кръг 1 (${formatScore(100)})`;
         }
 
+        /* =========================================================
+           7. ТАЙМЕРИ (30с ТАБЛО / 60с ВЪПРОС)
+           ========================================================= */
         function startClientTimer() {
             stopClientTimer();
             if (!state.timerDeadline) return;
@@ -1927,7 +2019,7 @@
                                 showToast(`⏰ Времето (30с) изтече! Случаен избор: ${randomCat.name}`);
                                 selectCategory(randomCat);
                             } else {
-                                showToast('⏰ Времето (30с) изтече! Няма останали категории.');
+                                showToast('⏰ Всички категории са изиграни!');
                             }
                         } else if (state.phase === 'question' && !state.answerChecked) {
                             showToast('⏰ Времето за отговор (1 мин) изтече!');
@@ -1946,6 +2038,9 @@
             }
         }
 
+        /* =========================================================
+           8. ТАБЛО, ВЪПРОС И ОЦЕНЯВАНЕ
+           ========================================================= */
         function selectCategory(cat) {
             SFX.click();
             const theme = getActiveTheme();
@@ -1987,10 +2082,16 @@
                 (myRole === 'team0' && state.activeTurn === 1) ||
                 (myRole === 'team1' && state.activeTurn === 2);
 
+            const boardCats = theme.categories.filter(c => c.id !== 'final');
+            const allPlayed = boardCats.length > 0 && boardCats.every(c => (state.playedCategories || []).includes(c.id));
+
             const banner = document.getElementById('turn-banner');
             if (banner) {
                 const activeName = state.teams[state.activeTurn - 1].name;
-                if (playMode === 'local') {
+                if (allPlayed) {
+                    banner.textContent = '🏁 Всички категории са изиграни! Преминете към Кръг 2 или Финала.';
+                    banner.classList.add('your-turn');
+                } else if (playMode === 'local') {
                     banner.textContent = `🎯 На ход: ${activeName} – изберете категория`;
                     banner.classList.add('your-turn');
                 } else if (isMyTurn) {
@@ -2005,7 +2106,6 @@
                 }
             }
 
-            const boardCats = theme.categories.filter(c => c.id !== 'final');
             boardCats.forEach(cat => {
                 const isPlayed = (state.playedCategories || []).includes(cat.id);
                 const canClick = !isPlayed && (isHost || isMyTurn);
@@ -2023,6 +2123,350 @@
             });
         }
 
+        function renderCurrentQuestionView() {
+            const q = state.currentQuestion;
+            const cat = state.currentCategory || { icon: '❓', name: 'Въпрос' };
+            if (!q) return;
+
+            document.getElementById('q-category-badge').textContent = `${cat.icon} ${cat.name}`;
+            document.getElementById('q-value-badge').textContent = formatScore(getRoundValue());
+            document.getElementById('q-text').textContent = q.question;
+
+            const isHost = (playMode === 'local' || myRole === 'host');
+            const activeTeamIdx = state.activeTurn - 1;
+            const isMyTurn = (playMode === 'local') ||
+                (myRole === 'team0' && state.activeTurn === 1) ||
+                (myRole === 'team1' && state.activeTurn === 2);
+
+            const answers = state.onlineAnswers || [null, null];
+            const activeAns = answers[activeTeamIdx];
+
+            const opts = document.getElementById('q-options');
+            opts.innerHTML = '';
+            q.options.forEach((txt, i) => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn';
+                btn.innerHTML = `<span class="option-letter">${LETTERS[i]}</span><span>${txt}</span>`;
+
+                if (state.answerChecked) {
+                    btn.disabled = true;
+                    if (i === q.correct) btn.classList.add('correct');
+                    else if ((playMode === 'local' ? state.selectedOption : activeAns) === i) btn.classList.add('wrong');
+                } else {
+                    if (playMode === 'online' && !isMyTurn) {
+                        btn.disabled = true;
+                    } else if (playMode === 'local' && state.selectedOption === i) {
+                        btn.classList.add('selected');
+                    } else if (playMode === 'online' && activeAns === i) {
+                        btn.classList.add('selected');
+                    }
+                    btn.onclick = () => selectOption(i);
+                }
+                opts.appendChild(btn);
+            });
+
+            // Live лента за онлайн режим
+            const liveBar = document.getElementById('live-answers-bar');
+            const statusEl = document.getElementById('player-q-status');
+            if (playMode === 'online') {
+                liveBar.classList.add('show');
+                const t1Name = state.teams[0].name;
+                const t2Name = state.teams[1].name;
+                document.getElementById('live-t1-ans').textContent = state.activeTurn === 1
+                    ? (answers[0] !== null ? `✔ ${t1Name}: избра отговор` : `⏳ ${t1Name}: избира...`)
+                    : `${t1Name}: изчаква ред`;
+                document.getElementById('live-t2-ans').textContent = state.activeTurn === 2
+                    ? (answers[1] !== null ? `✔ ${t2Name}: избра отговор` : `⏳ ${t2Name}: избира...`)
+                    : `${t2Name}: изчаква ред`;
+
+                if (!state.answerChecked && !isHost) {
+                    statusEl.style.display = 'block';
+                    if (isMyTurn) {
+                        statusEl.textContent = activeAns !== null ? '✔ Вашият отговор е заключен! Изчакайте водещия.' : '🟢 ВАШ РЕД Е! Изберете отговор.';
+                        statusEl.style.color = 'var(--correct-green)';
+                    } else {
+                        statusEl.textContent = `⏳ Изчакване ${state.teams[activeTeamIdx].name} да отговори...`;
+                        statusEl.style.color = 'var(--neon-gold)';
+                    }
+                } else {
+                    statusEl.style.display = 'none';
+                }
+            } else {
+                liveBar.classList.remove('show');
+                statusEl.style.display = 'none';
+            }
+
+            const expBox = document.getElementById('q-explanation');
+            if (state.answerChecked) {
+                document.getElementById('q-explanation-text').textContent = q.explanation || '';
+                expBox.classList.add('show');
+                document.getElementById('btn-check-answer').style.display = 'none';
+                document.getElementById('btn-back-board').style.display = 'inline-flex';
+            } else {
+                expBox.classList.remove('show');
+                document.getElementById('btn-check-answer').style.display = 'inline-flex';
+                document.getElementById('btn-back-board').style.display = 'none';
+                const canCheck = (playMode === 'local') ? (state.selectedOption !== null) : (activeAns !== null);
+                document.getElementById('btn-check-answer').disabled = !canCheck;
+            }
+        }
+
+        function selectOption(idx) {
+            if (state.answerChecked) return;
+            const activeTeamIdx = state.activeTurn - 1;
+            const isMyTurn = (playMode === 'local') ||
+                (myRole === 'team0' && state.activeTurn === 1) ||
+                (myRole === 'team1' && state.activeTurn === 2);
+
+            if (playMode === 'online' && !isMyTurn) {
+                return showToast(`Изчакайте! На ход е ${state.teams[activeTeamIdx].name}.`);
+            }
+
+            SFX.select();
+            if (playMode === 'online' && fbDb && roomRef) {
+                roomRef.child(`onlineAnswers/${activeTeamIdx}`).set(idx);
+            } else {
+                state.selectedOption = idx;
+                renderCurrentQuestionView();
+            }
+        }
+
+        function checkAnswer() {
+            if (state.answerChecked) return;
+            const q = state.currentQuestion;
+            const activeTeamIdx = state.activeTurn - 1;
+            const chosen = (playMode === 'online')
+                ? (state.onlineAnswers || [null, null])[activeTeamIdx]
+                : state.selectedOption;
+
+            if (chosen === null || chosen === undefined) {
+                return showToast('Изчакайте активният отбор да избере отговор!');
+            }
+
+            state.answerChecked = true;
+            stopClientTimer();
+
+            if (chosen === q.correct) {
+                SFX.correct();
+                state.teams[activeTeamIdx].score += getRoundValue();
+                showToast(`Браво, ${state.teams[activeTeamIdx].name}! +${formatScore(getRoundValue())}`);
+            } else {
+                SFX.wrong();
+                showToast('Грешен отговор!');
+            }
+
+            if (!(state.usedQuestionIds || []).includes(q.id)) {
+                state.usedQuestionIds = [...(state.usedQuestionIds || []), q.id];
+            }
+            if (state.currentCategory && !(state.playedCategories || []).includes(state.currentCategory.id)) {
+                state.playedCategories = [...(state.playedCategories || []), state.currentCategory.id];
+            }
+
+            pushStateToFirebase();
+            updateScoreboard();
+            renderCurrentQuestionView();
+        }
+
+        function backToBoard(switchTurn = true) {
+            SFX.click();
+            stopClientTimer();
+            if (switchTurn && state.answerChecked) {
+                state.activeTurn = state.activeTurn === 1 ? 2 : 1;
+            }
+            state.phase = 'board';
+            state.timerType = 'board';
+            state.timerDeadline = Date.now() + BOARD_TIME_SEC * 1000;
+            pushStateToFirebase();
+            updateScoreboard();
+            renderBoard();
+            showScreen('screen-board');
+            startClientTimer();
+        }
+
+        /* =========================================================
+           9. ФИНАЛЕН РУНД
+           ========================================================= */
+        function openFinalRound() {
+            SFX.round();
+            stopConfetti();
+            stopClientTimer();
+            const theme = getActiveTheme();
+            const finalPool = theme.questions.filter(q => q.categoryId === 'final');
+            const pool = finalPool.length ? finalPool : theme.questions;
+            const chosen = pool[Math.floor(Math.random() * pool.length)];
+
+            state.phase = 'final';
+            state.finalPhase = 'bets';
+            state.finalQuestion = chosen;
+            state.finalBets = [0, 0];
+            state.finalBetsLocked = [false, false];
+            state.finalPicks = [null, null];
+            state.finalChecked = false;
+
+            pushStateToFirebase();
+            renderFinalView();
+            showScreen('screen-final');
+        }
+
+        function renderFinalView() {
+            const isHost = (playMode === 'local' || myRole === 'host');
+            const t1Max = Math.max(0, state.teams[0].score);
+            const t2Max = Math.max(0, state.teams[1].score);
+
+            document.getElementById('final-bet-team1-name').textContent = state.teams[0].name;
+            document.getElementById('final-bet-team1-score').textContent = formatScore(state.teams[0].score);
+            document.getElementById('final-bet-team2-name').textContent = state.teams[1].name;
+            document.getElementById('final-bet-team2-score').textContent = formatScore(state.teams[1].score);
+
+            const b1Inp = document.getElementById('input-bet-1');
+            const b2Inp = document.getElementById('input-bet-2');
+            b1Inp.max = t1Max;
+            b2Inp.max = t2Max;
+
+            const lockBtn1 = document.getElementById('btn-lock-bet-1');
+            const lockBtn2 = document.getElementById('btn-lock-bet-2');
+            if (playMode === 'online') {
+                lockBtn1.style.display = (myRole === 'team0' && !state.finalBetsLocked?.[0]) ? 'inline-flex' : 'none';
+                lockBtn2.style.display = (myRole === 'team1' && !state.finalBetsLocked?.[1]) ? 'inline-flex' : 'none';
+                b1Inp.disabled = (myRole !== 'team0' && !isHost) || !!state.finalBetsLocked?.[0];
+                b2Inp.disabled = (myRole !== 'team1' && !isHost) || !!state.finalBetsLocked?.[1];
+            } else {
+                lockBtn1.style.display = 'none';
+                lockBtn2.style.display = 'none';
+                b1Inp.disabled = false;
+                b2Inp.disabled = false;
+            }
+
+            if (state.finalPhase === 'bets') {
+                document.getElementById('final-bets-phase').style.display = 'block';
+                document.getElementById('final-question-phase').style.display = 'none';
+                return;
+            }
+
+            document.getElementById('final-bets-phase').style.display = 'none';
+            document.getElementById('final-question-phase').style.display = 'flex';
+
+            const q = state.finalQuestion;
+            if (!q) return;
+            document.getElementById('final-q-text').textContent = q.question;
+            const opts = document.getElementById('final-q-options');
+            opts.innerHTML = '';
+            q.options.forEach((txt, i) => {
+                const div = document.createElement('div');
+                div.className = 'option-btn' + (state.finalChecked && i === q.correct ? ' correct' : '');
+                div.style.cursor = 'default';
+                div.innerHTML = `<span class="option-letter">${LETTERS[i]}</span><span>${txt}</span>`;
+                opts.appendChild(div);
+            });
+
+            document.getElementById('picker-team1-label').textContent = `${state.teams[0].name} (залог: ${formatScore(state.finalBets[0] || 0)})`;
+            document.getElementById('picker-team2-label').textContent = `${state.teams[1].name} (залог: ${formatScore(state.finalBets[1] || 0)})`;
+
+            [0, 1].forEach(t => {
+                const container = document.getElementById(t === 0 ? 'picker-team1-btns' : 'picker-team2-btns');
+                container.innerHTML = '';
+                q.options.forEach((_, i) => {
+                    const b = document.createElement('button');
+                    b.className = 'pick-chip' + (state.finalPicks?.[t] === i ? ' active' : '');
+                    b.textContent = LETTERS[i];
+                    b.disabled = state.finalChecked || (playMode === 'online' && !isHost && myRole !== `team${t}`);
+                    b.onclick = () => selectFinalPick(t, i);
+                    container.appendChild(b);
+                });
+            });
+
+            document.getElementById('btn-check-final').disabled = (state.finalPicks?.[0] === null || state.finalPicks?.[1] === null);
+            document.getElementById('btn-check-final').style.display = state.finalChecked ? 'none' : 'inline-flex';
+
+            const exp = document.getElementById('final-explanation');
+            const banner = document.getElementById('winner-banner');
+            if (state.finalChecked) {
+                document.getElementById('final-explanation-text').textContent = q.explanation || '';
+                exp.classList.add('show');
+                const s1 = state.teams[0].score;
+                const s2 = state.teams[1].score;
+                const title = document.getElementById('winner-title');
+                const sub = document.getElementById('winner-subtitle');
+                if (s1 > s2) {
+                    title.textContent = `🎉 ПОБЕДИТЕЛ: ${state.teams[0].name}!`;
+                    sub.textContent = `Краен резултат: ${formatScore(s1)} срещу ${formatScore(s2)}`;
+                } else if (s2 > s1) {
+                    title.textContent = `🎉 ПОБЕДИТЕЛ: ${state.teams[1].name}!`;
+                    sub.textContent = `Краен резултат: ${formatScore(s2)} срещу ${formatScore(s1)}`;
+                } else {
+                    title.textContent = '🤝 РАВЕНСТВО!';
+                    sub.textContent = `И двата отбора завършват с ${formatScore(s1)}!`;
+                }
+                banner.classList.add('show');
+            } else {
+                exp.classList.remove('show');
+                banner.classList.remove('show');
+            }
+        }
+
+        function lockOnlineBet(teamIdx) {
+            const inp = document.getElementById(teamIdx === 0 ? 'input-bet-1' : 'input-bet-2');
+            const maxBet = Math.max(0, state.teams[teamIdx].score);
+            const raw = parseInt(inp.value, 10) || 0;
+            const bet = Math.max(0, Math.min(raw, maxBet));
+            inp.value = bet;
+            SFX.select();
+            if (playMode === 'online' && fbDb && roomRef) {
+                roomRef.child(`finalBets/${teamIdx}`).set(bet);
+                roomRef.child(`finalBetsLocked/${teamIdx}`).set(true);
+            }
+            showToast(`Залогът (${formatScore(bet)}) е заключен!`);
+        }
+
+        function showFinalQuestion() {
+            SFX.click();
+            const max1 = Math.max(0, state.teams[0].score);
+            const max2 = Math.max(0, state.teams[1].score);
+            if (playMode === 'local') {
+                const b1 = Math.max(0, Math.min(parseInt(document.getElementById('input-bet-1').value, 10) || 0, max1));
+                const b2 = Math.max(0, Math.min(parseInt(document.getElementById('input-bet-2').value, 10) || 0, max2));
+                state.finalBets = [b1, b2];
+            }
+            state.finalPhase = 'question';
+            state.finalPicks = [null, null];
+            state.finalChecked = false;
+            pushStateToFirebase();
+            renderFinalView();
+        }
+
+        function selectFinalPick(teamIdx, optIdx) {
+            if (state.finalChecked) return;
+            SFX.select();
+            if (playMode === 'online' && fbDb && roomRef) {
+                roomRef.child(`finalPicks/${teamIdx}`).set(optIdx);
+            } else {
+                state.finalPicks[teamIdx] = optIdx;
+                renderFinalView();
+            }
+        }
+
+        function checkFinalAnswer() {
+            if (state.finalChecked) return;
+            state.finalChecked = true;
+            const q = state.finalQuestion;
+            for (let t = 0; t < 2; t++) {
+                const bet = state.finalBets?.[t] || 0;
+                if (state.finalPicks?.[t] === q.correct) {
+                    state.teams[t].score += bet;
+                } else {
+                    state.teams[t].score -= bet;
+                }
+            }
+            pushStateToFirebase();
+            updateScoreboard();
+            renderFinalView();
+            SFX.fanfare();
+            startConfetti();
+        }
+
+        /* =========================================================
+           10. ТЕМИ, РЕДАКТОР И SMART TEXT PARSER
+           ========================================================= */
         function populateThemeSelects() {
             const active = getActiveTheme();
             const sub = document.getElementById('setup-theme-subtitle');
@@ -2118,7 +2562,7 @@
         function switchAdminTab(tabId, btn) {
             SFX.click();
             document.querySelectorAll('.admin-tab-pane').forEach(p => p.classList.remove('active'));
-            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('#modal-admin .tab-btn').forEach(b => b.classList.remove('active'));
             document.getElementById(tabId).classList.add('active');
             btn.classList.add('active');
         }
@@ -2357,7 +2801,7 @@
         }
 
         /* =========================================================
-           10. КОНФЕТИ
+           11. КОНФЕТИ
            ========================================================= */
         let confettiAnim = null, confettiParticles = [];
         const canvas = document.getElementById('confetti-canvas');
