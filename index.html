@@ -1,1642 +1,1396 @@
 <!DOCTYPE html>
 <html lang="bg">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Кой да знае? – Автор: НАУМ КУЛЕВ</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-    <!-- Firebase SDK (compat v10) -->
-    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
-    <style>
-        /* =========================================================
-           1. ДИЗАЙН СИСТЕМА И ОСНОВНИ СТИЛОВЕ
-           ========================================================= */
-        :root {
-            --gold: #ffd700;
-            --cyan: #00e5ff;
-            --pink: #ff2a85;
-            --green: #00e676;
-            --red: #ff1744;
-        }
-
-        body {
-            font-family: 'Inter', system-ui, -apple-system, sans-serif;
-            background: radial-gradient(circle at 50% 20%, #241059 0%, #0d0526 55%, #050210 100%);
-            color: #ffffff;
-            height: 100vh;
-            height: 100dvh;
-            overflow: hidden;
-        }
-
-        @media (max-width: 768px) {
-            body {
-                height: auto;
-                min-height: 100dvh;
-                overflow-y: auto;
-            }
-        }
-
-        .glass-card {
-            background: linear-gradient(160deg, rgba(29, 16, 74, 0.94), rgba(14, 7, 42, 0.97));
-            border: 2px solid rgba(255, 255, 255, 0.16);
-            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
-        }
-
-        .neon-gold-text {
-            background: linear-gradient(to bottom, #fff7c2 0%, #ffd700 50%, #ff9900 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .screen { display: none; }
-        .screen.active {
-            display: flex;
-            flex-direction: column;
-            animation: fadeIn 0.22s ease;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(6px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .category-card {
-            background: linear-gradient(155deg, #271366 0%, #15093d 100%);
-            border: 2px solid rgba(0, 229, 255, 0.45);
-            transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
-        }
-        .category-card:hover:not(.played) {
-            transform: translateY(-2px) scale(1.02);
-            border-color: var(--gold);
-            box-shadow: 0 8px 22px rgba(255, 215, 0, 0.35);
-        }
-        .category-card.played {
-            opacity: 0.24;
-            filter: grayscale(0.85);
-            border-color: rgba(255, 255, 255, 0.12);
-            cursor: default;
-        }
-
-        .option-btn.selected {
-            border-color: var(--gold) !important;
-            background: rgba(255, 215, 0, 0.2) !important;
-            box-shadow: 0 0 18px rgba(255, 215, 0, 0.45);
-        }
-        .option-btn.correct {
-            border-color: var(--green) !important;
-            background: rgba(0, 230, 118, 0.22) !important;
-        }
-        .option-btn.wrong {
-            border-color: var(--red) !important;
-            background: rgba(255, 23, 68, 0.22) !important;
-        }
-
-        .pick-chip.active {
-            background: var(--gold) !important;
-            border-color: var(--gold) !important;
-            color: #160a38 !important;
-        }
-
-        body.is-admin .admin-only { display: inline-flex !important; }
-        body.is-admin .admin-only-block { display: flex !important; }
-        body.is-admin .admin-login-btn { display: none !important; }
-        .admin-only, .admin-only-block { display: none !important; }
-
-        #confetti-canvas {
-            position: fixed;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 999;
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Кой да знае? — Оригинално ТВ шоу</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top, #172554 0%, #090d1f 55%, #050712 100%);
+      color: #f8fafc;
+      min-height: 100vh;
+    }
+    .tv-card {
+      background: linear-gradient(145deg, rgba(30, 58, 138, 0.45), rgba(15, 23, 42, 0.85));
+      border: 1px solid rgba(96, 165, 250, 0.25);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .tv-card:hover:not(:disabled) {
+      transform: translateY(-3px) scale(1.01);
+      border-color: rgba(250, 204, 21, 0.75);
+      box-shadow: 0 12px 32px rgba(250, 204, 21, 0.18);
+    }
+    .tv-card:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+      filter: grayscale(0.5);
+    }
+    .team-active {
+      box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.9), 0 0 28px rgba(250, 204, 21, 0.35);
+      border-color: #facc15 !important;
+    }
+    .answer-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 2px solid rgba(148, 163, 184, 0.25);
+      transition: all 0.16s ease;
+    }
+    .answer-btn:hover:not(:disabled) {
+      background: rgba(59, 130, 246, 0.28);
+      border-color: rgba(96, 165, 250, 0.85);
+      transform: translateX(4px);
+    }
+    .answer-btn.selected {
+      background: rgba(250, 204, 21, 0.22);
+      border-color: #facc15;
+    }
+    .answer-btn.correct {
+      background: rgba(22, 163, 74, 0.35) !important;
+      border-color: #22c55e !important;
+      color: #dcfce7;
+    }
+    .answer-btn.wrong {
+      background: rgba(220, 38, 38, 0.35) !important;
+      border-color: #ef4444 !important;
+      color: #fee2e2;
+    }
+    .timer-bar {
+      transition: width 1s linear, background-color 0.4s ease;
+    }
+    .hidden-screen {
+      display: none !important;
+    }
+    /* Един екран без скролване по време на игра */
+    .playing-mode {
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .playing-mode main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding-top: 0.5rem !important;
+      padding-bottom: 0.5rem !important;
+      overflow: hidden;
+    }
+    .playing-mode #screen-board,
+    .playing-mode #screen-question,
+    .playing-mode #screen-final {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .playing-mode #categories-grid {
+      flex: 1;
+      max-height: calc(100vh - 165px);
+      align-content: stretch;
+    }
+    .playing-mode #categories-grid .tv-card {
+      min-height: 0 !important;
+      padding: 0.65rem 0.5rem !important;
+    }
+  </style>
 </head>
-<body class="flex flex-col">
-    <canvas id="confetti-canvas"></canvas>
+<body class="overflow-x-hidden">
+  <!-- ГОРНА НАВИГАЦИЯ -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-slate-950/75 border-b border-blue-500/20">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-3 cursor-pointer" onclick="App.goHome()">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 to-orange-600 flex items-center justify-center text-slate-950 font-black text-xl shadow-lg">?</div>
+        <div>
+          <div class="font-black text-lg sm:text-xl tracking-wide text-amber-300 leading-none">КОЙ ДА ЗНАЕ?</div>
+          <div class="text-[11px] text-slate-400 tracking-wider uppercase">Автор: НАУМ КУЛЕВ</div>
+        </div>
+      </div>
 
-    <div class="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 py-2 sm:py-3 h-full flex flex-col overflow-hidden">
-        <!-- ГОРНА НАВИГАЦИЯ -->
-        <header class="flex flex-wrap items-center justify-between gap-2 mb-2 shrink-0">
-            <div class="flex items-center gap-2">
-                <button id="btn-home" onclick="App.goToHome()" class="hidden px-3 py-1.5 rounded-full bg-white/10 border border-white/20 text-xs sm:text-sm font-bold hover:border-cyan-400 transition">🏠 Начало</button>
-                <button onclick="App.openHistoryModal()" class="px-3 py-1.5 rounded-full bg-white/10 border border-white/20 text-xs sm:text-sm font-bold hover:border-yellow-400 transition">🏆 История</button>
-                <button id="btn-unit" onclick="App.toggleScoreUnit()" class="admin-only px-3 py-1.5 rounded-full bg-white/10 border border-white/20 text-xs sm:text-sm font-bold hover:border-yellow-400 transition">💶 Евро (€)</button>
-                <span id="room-badge" class="hidden px-3 py-1.5 rounded-full bg-yellow-400/20 border border-yellow-400/70 text-yellow-300 text-xs sm:text-sm font-black">📡 Стая: ----</span>
+      <div class="flex flex-wrap items-center gap-2">
+        <span id="role-badge" class="hidden px-2.5 py-1 rounded-full text-xs font-bold bg-blue-500/20 text-blue-200 border border-blue-400/30"></span>
+        <span id="room-badge" class="hidden px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-200 border border-emerald-400/30"></span>
+        <button id="btn-camera-toggle" onclick="App.toggleCamera()" class="hidden px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-600/80 hover:bg-emerald-500 text-white border border-emerald-400/40 transition">
+          📷 Включи камера
+        </button>
+        <button onclick="App.openHelp()" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-800/90 hover:bg-slate-700 border border-slate-600/50 transition">
+          📖 Ръководство
+        </button>
+        <button id="btn-admin-open" onclick="App.openAdminLogin()" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 border border-amber-400/40 transition">
+          🔒 Администратор
+        </button>
+        <button id="btn-editor-open" onclick="App.openEditor()" class="hidden px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 hover:bg-indigo-500 text-white shadow transition">
+          ⚙️ Теми и стаи
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ГЛАВЕН КОНТЕЙНЕР -->
+  <main class="max-w-7xl mx-auto px-3 sm:px-6 py-5 sm:py-8">
+
+    <!-- ЕКРАН 1: НАЧАЛО -->
+    <section id="screen-home" class="space-y-6">
+      <div class="text-center max-w-3xl mx-auto space-y-3 py-4">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-400/15 border border-amber-400/30 text-amber-200 text-xs font-bold uppercase tracking-widest">
+          📺 Оригинално ТВ шоу · 12 Категории + Финал
+        </div>
+        <h1 class="text-3xl sm:text-5xl font-black tracking-tight text-white">
+          Готови ли сте за битката на знания?
+        </h1>
+        <p class="text-slate-300 text-sm sm:text-base">
+          Отборите се редуват на живо, избират категория, отговарят и виждат обяснението. Неиграещият отбор и зрителите наблюдават. Точките са заключени до финалния кръг и тайния залог!
+        </p>
+      </div>
+
+      <!-- ИЗБОР НА ТЕМА И РЕЖИМ -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <div class="tv-card rounded-3xl p-5 sm:p-6 space-y-4 lg:col-span-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="text-lg sm:text-xl font-extrabold text-amber-300">🎯 Нова игра</h2>
+            <select id="unit-select" onchange="App.setUnit(this.value)" class="bg-slate-900/90 border border-slate-600 rounded-xl px-3 py-1.5 text-xs font-bold text-slate-200">
+              <option value="€">Режим: Евро (€)</option>
+              <option value="т.">Режим: Точки (т.)</option>
+            </select>
+          </div>
+
+          <div class="space-y-2">
+            <label class="text-xs font-bold uppercase tracking-wider text-slate-400">Активна тема</label>
+            <select id="theme-select" onchange="App.selectTheme(this.value)" class="w-full bg-slate-900/90 border border-blue-400/30 rounded-2xl px-4 py-3 text-sm sm:text-base font-bold text-white focus:outline-none focus:border-amber-400"></select>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="text-xs font-bold text-sky-300 uppercase">Име на Отбор 1</label>
+              <input id="home-t1-name" type="text" value="Отбор 1" class="mt-1 w-full bg-slate-900/90 border border-slate-700 rounded-xl px-3 py-2.5 text-sm font-bold text-white" />
             </div>
-            <div class="flex items-center gap-2">
-                <button id="btn-sound" onclick="App.toggleSound()" class="px-3 py-1.5 rounded-full bg-white/10 border border-white/20 text-xs sm:text-sm font-bold hover:border-cyan-400 transition">🔊 Звук: ВКЛ</button>
-                <span class="admin-only px-3 py-1.5 rounded-full bg-emerald-500/20 border border-emerald-400 text-emerald-300 text-xs sm:text-sm font-bold">🛡️ Админ</span>
-                <button onclick="App.openEditor()" class="admin-only px-3 py-1.5 rounded-full bg-amber-400/20 border border-amber-400/60 text-amber-300 text-xs sm:text-sm font-bold hover:bg-amber-400/30 transition">⚙️ Теми и JSON</button>
-                <button onclick="App.logoutAdmin()" class="admin-only px-3 py-1.5 rounded-full bg-white/10 border border-white/20 text-xs sm:text-sm font-bold hover:border-red-400 transition">🚪 Изход</button>
-                <button onclick="App.openLoginModal()" class="admin-login-btn px-3 py-1.5 rounded-full bg-white/10 border border-white/25 text-xs sm:text-sm font-bold hover:border-yellow-400 transition">🔒 Администратор</button>
+            <div>
+              <label class="text-xs font-bold text-rose-300 uppercase">Име на Отбор 2</label>
+              <input id="home-t2-name" type="text" value="Отбор 2" class="mt-1 w-full bg-slate-900/90 border border-slate-700 rounded-xl px-3 py-2.5 text-sm font-bold text-white" />
             </div>
-        </header>
+          </div>
 
-        <!-- 1. НАЧАЛЕН ЕКРАН -->
-        <section id="screen-setup" class="screen active flex-1 justify-center items-center gap-4 min-h-0 overflow-y-auto py-2">
-            <div class="text-center mb-1">
-                <div class="inline-block px-7 sm:px-10 py-3 rounded-full border-2 border-yellow-400/80 bg-gradient-to-r from-pink-600/25 via-purple-900/40 to-cyan-500/25 shadow-[0_0_30px_rgba(255,215,0,0.25)]">
-                    <h1 class="text-3xl sm:text-5xl font-black tracking-wider uppercase neon-gold-text">КОЙ ДА ЗНАЕ?</h1>
-                    <p class="text-xs sm:text-sm font-bold tracking-[0.2em] uppercase text-cyan-300 mt-1">Автор: НАУМ КУЛЕВ</p>
-                </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+            <button onclick="App.startGame('local')" class="p-3.5 rounded-2xl bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-slate-950 font-black text-sm shadow-lg transition">
+              🖥️ Локална игра
+            </button>
+            <button onclick="App.startGame('bot')" class="p-3.5 rounded-2xl bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white font-black text-sm shadow-lg transition">
+              🤖 Срещу БОТ
+            </button>
+            <div class="flex items-center gap-2 bg-slate-900/80 border border-slate-700 rounded-2xl px-3">
+              <span class="text-xs text-slate-400 font-bold whitespace-nowrap">БОТ:</span>
+              <select id="bot-difficulty" class="w-full bg-transparent text-xs font-bold text-white py-2 focus:outline-none">
+                <option value="0.45">Лесен</option>
+                <option value="0.7" selected>Среден</option>
+                <option value="0.9">Труден</option>
+              </select>
             </div>
-
-            <div class="w-full max-w-xl glass-card rounded-2xl p-4 border-yellow-400/50">
-                <label for="theme-select" class="block text-xs uppercase tracking-wider font-extrabold text-yellow-300 mb-2">📚 Избери тема за игра</label>
-                <select id="theme-select" class="w-full px-4 py-2.5 rounded-xl bg-black/50 border border-white/25 text-white font-bold text-sm sm:text-base focus:border-yellow-400 outline-none"></select>
-                <div class="mt-3 flex items-center justify-between gap-2 text-xs sm:text-sm">
-                    <span class="font-bold text-cyan-300">🤖 Трудност на БОТ-а:</span>
-                    <select id="bot-difficulty" class="px-3 py-1.5 rounded-xl bg-black/50 border border-cyan-400/50 text-white font-bold outline-none focus:border-cyan-400">
-                        <option value="0.45">Лесен (45%)</option>
-                        <option value="0.7" selected>Среден (70%)</option>
-                        <option value="0.9">Труден (90%)</option>
-                    </select>
-                </div>
-            </div>
-
-            <div class="flex flex-wrap justify-center gap-3 w-full max-w-xl">
-                <button onclick="App.startBotGame()" class="flex-1 min-w-[240px] py-3.5 px-6 rounded-full bg-gradient-to-r from-yellow-300 to-amber-500 text-indigo-950 font-black uppercase text-sm sm:text-base shadow-[0_0_24px_rgba(255,215,0,0.4)] hover:scale-105 transition">🤖 ТРЕНИРОВКА СРЕЩУ БОТ</button>
-                <button onclick="App.toggleTeamSetup()" class="py-3.5 px-6 rounded-full bg-white/10 border-2 border-cyan-400/60 text-cyan-300 font-black uppercase text-xs sm:text-sm hover:bg-cyan-400/20 transition">👥 Отборна игра / Стаи</button>
-            </div>
-
-            <!-- СКРИТ ПАНЕЛ ЗА ОТБОРНА ИГРА И СТАИ -->
-            <div id="team-setup-panel" class="hidden flex-col gap-3 w-full max-w-4xl mt-1">
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <div class="glass-card rounded-2xl p-4 border-cyan-400/50">
-                        <h3 class="font-black text-cyan-300 text-sm uppercase mb-2">⚡ Отбор 1</h3>
-                        <input id="input-team1-name" type="text" value="Отбор 1" placeholder="Име на Отбор 1" class="w-full mb-2 px-3 py-2 rounded-xl bg-black/40 border border-white/20 text-sm font-bold outline-none focus:border-cyan-400">
-                        <input id="input-team1-captains" type="text" value="Капитан 1" placeholder="Участници" class="w-full px-3 py-2 rounded-xl bg-black/40 border border-white/20 text-xs outline-none focus:border-cyan-400">
-                    </div>
-                    <div class="glass-card rounded-2xl p-4 border-pink-500/50">
-                        <h3 class="font-black text-pink-400 text-sm uppercase mb-2">🔥 Отбор 2</h3>
-                        <input id="input-team2-name" type="text" value="Отбор 2" placeholder="Име на Отбор 2" class="w-full mb-2 px-3 py-2 rounded-xl bg-black/40 border border-white/20 text-sm font-bold outline-none focus:border-pink-400">
-                        <input id="input-team2-captains" type="text" value="Капитан 2" placeholder="Участници" class="w-full px-3 py-2 rounded-xl bg-black/40 border border-white/20 text-xs outline-none focus:border-pink-400">
-                    </div>
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <div class="glass-card rounded-2xl p-4 border-white/15">
-                        <h3 class="font-black text-yellow-300 text-xs uppercase mb-2">🔗 Влез в онлайн стая</h3>
-                        <div class="flex gap-2 mb-2">
-                            <input id="join-room-code" type="text" maxlength="4" placeholder="Код (4 цифри)" class="w-28 px-3 py-2 rounded-xl bg-black/40 border border-white/20 text-center font-black text-sm outline-none focus:border-yellow-400">
-                            <input id="join-team-name" type="text" placeholder="Име на вашия отбор" class="flex-1 px-3 py-2 rounded-xl bg-black/40 border border-white/20 text-xs font-bold outline-none focus:border-yellow-400">
-                        </div>
-                        <div class="flex gap-2">
-                            <button onclick="App.joinRoom(0)" class="flex-1 py-2 rounded-xl bg-cyan-500/25 border border-cyan-400 text-cyan-200 font-bold text-xs">⚡ Отбор 1</button>
-                            <button onclick="App.joinRoom(1)" class="flex-1 py-2 rounded-xl bg-pink-500/25 border border-pink-400 text-pink-200 font-bold text-xs">🔥 Отбор 2</button>
-                        </div>
-                    </div>
-
-                    <div class="glass-card rounded-2xl p-4 border-amber-400/40 flex flex-col justify-between">
-                        <div class="flex items-center justify-between gap-2 mb-2">
-                            <span class="font-black text-amber-300 text-xs uppercase">👑 Водещ / Лоби</span>
-                            <span id="host-room-code" class="px-3 py-1 rounded-lg bg-black/50 border border-dashed border-yellow-400 text-yellow-300 font-black tracking-widest text-sm">----</span>
-                        </div>
-                        <div class="flex gap-2">
-                            <button onclick="App.createRoom()" class="admin-only flex-1 py-2 rounded-xl bg-amber-400/20 border border-amber-400 text-amber-200 font-bold text-xs justify-center">📡 Създай стая</button>
-                            <button onclick="App.startGame()" class="flex-1 py-2 rounded-xl bg-gradient-to-r from-cyan-400 to-blue-600 text-white font-black text-xs uppercase">▶ Старт 2 отбора</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ОБЩО ТАБЛО С РЕЗУЛТАТИ -->
-        <div id="shared-scoreboard" class="hidden grid-cols-[1fr_auto_1fr] gap-2 sm:gap-4 items-center mb-2 shrink-0">
-            <div id="panel-team-1" class="glass-card rounded-2xl px-4 py-2 flex items-center justify-between border-2 border-cyan-400/70 transition">
-                <div class="cursor-pointer" onclick="App.setActiveTeam(0)">
-                    <div class="text-[10px] uppercase tracking-wider font-extrabold text-cyan-400">Отбор 1 <span id="turn-badge-1" class="ml-1 px-2 py-0.5 rounded-full bg-cyan-400 text-indigo-950">НА ХОД</span></div>
-                    <div id="display-team1-name" class="text-base sm:text-lg font-extrabold text-white">Отбор 1</div>
-                    <div id="display-team1-captains" class="text-xs text-gray-400">Капитан 1</div>
-                </div>
-                <div class="flex items-center gap-2">
-                    <div id="display-team1-score" class="text-xl sm:text-2xl font-black text-yellow-400">0 €</div>
-                    <div class="admin-only-block flex-col gap-0.5">
-                        <button onclick="App.adjustScore(0, 50)" class="w-6 h-5 rounded bg-white/10 hover:bg-yellow-400/40 text-xs font-bold">+</button>
-                        <button onclick="App.adjustScore(0, -50)" class="w-6 h-5 rounded bg-white/10 hover:bg-red-400/40 text-xs font-bold">−</button>
-                    </div>
-                </div>
-            </div>
-
-            <div class="glass-card rounded-2xl px-5 py-2 text-center border-yellow-400/70">
-                <div id="display-round-name" class="text-[11px] uppercase tracking-widest font-extrabold text-yellow-300">Кръг 1</div>
-                <div id="display-round-value" class="text-lg sm:text-xl font-black text-white">100 €</div>
-            </div>
-
-            <div id="panel-team-2" class="glass-card rounded-2xl px-4 py-2 flex items-center justify-between border-2 border-white/15 transition">
-                <div class="cursor-pointer" onclick="App.setActiveTeam(1)">
-                    <div class="text-[10px] uppercase tracking-wider font-extrabold text-pink-400">Отбор 2 <span id="turn-badge-2" class="hidden ml-1 px-2 py-0.5 rounded-full bg-pink-500 text-white">НА ХОД</span></div>
-                    <div id="display-team2-name" class="text-base sm:text-lg font-extrabold text-white">Отбор 2</div>
-                    <div id="display-team2-captains" class="text-xs text-gray-400">Капитан 2</div>
-                </div>
-                <div class="flex items-center gap-2">
-                    <div id="display-team2-score" class="text-xl sm:text-2xl font-black text-yellow-400">0 €</div>
-                    <div class="admin-only-block flex-col gap-0.5">
-                        <button onclick="App.adjustScore(1, 50)" class="w-6 h-5 rounded bg-white/10 hover:bg-yellow-400/40 text-xs font-bold">+</button>
-                        <button onclick="App.adjustScore(1, -50)" class="w-6 h-5 rounded bg-white/10 hover:bg-red-400/40 text-xs font-bold">−</button>
-                    </div>
-                </div>
-            </div>
+          </div>
         </div>
 
-        <!-- 2. ТАБЛО С 12 КАТЕГОРИИ -->
-        <section id="screen-board" class="screen flex-1 justify-between min-h-0">
-            <div class="text-center mb-2 shrink-0">
-                <span id="board-timer" class="inline-block px-4 py-1 rounded-full bg-black/40 border border-cyan-400 text-cyan-300 font-black text-xs sm:text-sm">⏱ 30с за избор</span>
+        <!-- ОНЛАЙН СТАЯ: САМО ПРИСЪЕДИНЯВАНЕ -->
+        <div class="tv-card rounded-3xl p-5 sm:p-6 space-y-4">
+          <h2 class="text-lg sm:text-xl font-extrabold text-emerald-300">🌐 Присъединяване към стая</h2>
+          <p class="text-xs text-slate-300">Въведете 4-цифрения код или сканирайте QR кода, даден от администратора.</p>
+
+          <div class="space-y-2.5 pt-1">
+            <input id="join-room-code" type="text" maxlength="4" placeholder="4-цифрен код (напр. 4821)" class="w-full bg-slate-900/90 border border-slate-600 rounded-xl px-3 py-2.5 text-center font-black tracking-widest text-amber-300 placeholder:text-slate-500" />
+            <div class="grid grid-cols-2 gap-2">
+              <button onclick="App.joinOnlineRoom('team1')" class="py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-xs font-black transition">⚡ Отбор 1</button>
+              <button onclick="App.joinOnlineRoom('team2')" class="py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-xs font-black transition">🔥 Отбор 2</button>
             </div>
-
-            <div id="categories-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5 sm:gap-3 flex-1 min-h-0 mb-2 overflow-y-auto"></div>
-
-            <div class="flex flex-wrap justify-center gap-2 sm:gap-3 shrink-0 pt-1">
-                <button id="btn-switch-round" onclick="App.toggleRound()" class="px-5 py-2 rounded-full bg-gradient-to-r from-cyan-400 to-blue-600 text-white font-black text-xs sm:text-sm uppercase hover:scale-105 transition">🔄 Към Кръг 2 (200 €)</button>
-                <button onclick="App.openFinalRound()" class="px-6 py-2 rounded-full bg-gradient-to-r from-pink-500 to-rose-700 text-white font-black text-xs sm:text-sm uppercase hover:scale-105 transition">🏆 КЪМ ФИНАЛА</button>
-            </div>
-        </section>
-
-        <!-- 3. ЕКРАН НА ВЪПРОСА -->
-        <section id="screen-question" class="screen flex-1 justify-center min-h-0">
-            <div class="glass-card rounded-3xl p-4 sm:p-7 border-yellow-400/80 max-w-4xl mx-auto w-full flex flex-col justify-between max-h-full overflow-y-auto">
-                <div class="w-full h-2 bg-white/10 rounded-full overflow-hidden mb-3 shrink-0">
-                    <div id="q-timer-bar" class="h-full bg-cyan-400 transition-all duration-1000" style="width: 100%;"></div>
-                </div>
-
-                <div class="flex flex-wrap items-center justify-between gap-2 mb-3 shrink-0">
-                    <span id="q-category-badge" class="px-4 py-1 rounded-full bg-cyan-500/20 border border-cyan-400 text-cyan-300 font-extrabold text-xs sm:text-sm uppercase">Категория</span>
-                    <div class="flex items-center gap-2">
-                        <button id="btn-joker-5050" onclick="App.useJoker5050()" class="px-3 py-1 rounded-full bg-purple-500/25 border border-purple-400 text-purple-200 font-black text-xs hover:bg-purple-500/40 disabled:opacity-35 transition" title="Премахва грешен отговор">🌓 50/50</button>
-                        <button id="btn-joker-swap" onclick="App.useJokerSwap()" class="px-3 py-1 rounded-full bg-amber-500/25 border border-amber-400 text-amber-200 font-black text-xs hover:bg-amber-500/40 disabled:opacity-35 transition" title="Сменя въпроса">🔄 Смяна</button>
-                        <span id="q-timer" onclick="App.toggleTimerPause()" class="cursor-pointer px-4 py-1 rounded-full bg-black/40 border border-yellow-400 text-yellow-300 font-black text-xs sm:text-sm" title="Кликни или натисни Space за пауза">⏱ 60с</span>
-                        <span id="q-value-badge" class="px-4 py-1 rounded-full bg-yellow-400 text-indigo-950 font-black text-xs sm:text-sm">100 €</span>
-                    </div>
-                </div>
-
-                <h2 id="q-text" class="text-xl sm:text-3xl font-extrabold text-center leading-snug mb-5">Текст на въпроса...</h2>
-                <div id="q-options" class="grid grid-cols-1 gap-2.5 mb-4"></div>
-
-                <div id="q-explanation" class="hidden rounded-2xl bg-emerald-500/15 border-2 border-emerald-400 p-3.5 mb-4 text-emerald-100 text-sm">
-                    <div class="font-black text-emerald-300 text-xs uppercase mb-1">💡 Обяснение:</div>
-                    <div id="q-explanation-text"></div>
-                </div>
-
-                <div class="flex flex-wrap justify-center gap-3 shrink-0">
-                    <button id="btn-check-answer" onclick="App.checkAnswer()" disabled class="px-7 py-2.5 rounded-full bg-gradient-to-r from-yellow-300 to-amber-500 text-indigo-950 font-black text-sm uppercase disabled:opacity-40 transition">✔ ПРОВЕРИ ОТГОВОРА</button>
-                    <button id="btn-back-board" onclick="App.backToBoard(true)" class="hidden px-7 py-2.5 rounded-full bg-gradient-to-r from-cyan-400 to-blue-600 text-white font-black text-sm uppercase transition">↩ КЪМ ТАБЛОТО</button>
-                    <button onclick="App.backToBoard(false)" class="px-6 py-2.5 rounded-full bg-white/10 border border-white/25 text-white font-bold text-sm uppercase hover:border-cyan-400 transition">Отказ</button>
-                </div>
-            </div>
-        </section>
-
-        <!-- 4. ФИНАЛЕН РУНД -->
-        <section id="screen-final" class="screen flex-1 justify-center min-h-0">
-            <div class="glass-card rounded-3xl p-4 sm:p-6 border-pink-500/80 max-w-4xl mx-auto w-full flex flex-col justify-between max-h-full overflow-y-auto">
-                <div class="w-full h-2 bg-white/10 rounded-full overflow-hidden mb-3 shrink-0">
-                    <div id="final-timer-bar" class="h-full bg-yellow-400 transition-all duration-1000" style="width: 100%;"></div>
-                </div>
-
-                <div class="flex flex-wrap items-center justify-between gap-2 mb-3 shrink-0">
-                    <span class="px-4 py-1 rounded-full bg-pink-500/20 border border-pink-400 text-pink-300 font-extrabold text-xs sm:text-sm uppercase tracking-wider">🏆 Финален рунд • Двойно или нищо</span>
-                    <div class="flex items-center gap-2">
-                        <span id="final-timer" onclick="App.toggleTimerPause()" class="hidden cursor-pointer px-4 py-1 rounded-full bg-black/50 border-2 border-yellow-400 text-yellow-300 font-black text-xs sm:text-sm" title="Space за пауза">⏱ 20с</span>
-                        <button onclick="App.backToBoard(false)" class="px-4 py-1 rounded-full bg-white/10 border border-white/25 text-xs font-bold uppercase hover:border-cyan-400 transition">↩ Табло</button>
-                    </div>
-                </div>
-
-                <!-- ФАЗА 1: ЗАЛОЗИ -->
-                <div id="final-bets-phase">
-                    <h2 class="text-xl sm:text-2xl font-black text-center mb-1">Направете своите тайни залози!</h2>
-                    <p class="text-center text-gray-300 text-xs sm:text-sm mb-4">Залогът е скрит – натиснете 👁️ за преглед. Максимум до текущия резултат.</p>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
-                        <div class="rounded-2xl bg-black/30 border-2 border-cyan-400/60 p-4 text-center">
-                            <div id="final-bet-team1-name" class="font-extrabold text-cyan-400 text-lg">Отбор 1</div>
-                            <div id="final-bet-team1-score" class="text-2xl font-black text-yellow-400 my-1">0 €</div>
-                            <div class="flex gap-2">
-                                <input id="input-bet-1" type="password" inputmode="numeric" value="0" class="w-full px-4 py-2 rounded-xl bg-black/50 border border-white/25 text-center text-xl font-black outline-none focus:border-cyan-400">
-                                <button type="button" onclick="App.toggleBetVisibility(1)" class="px-3 rounded-xl bg-white/10 border border-white/20 text-sm hover:border-cyan-400">👁️</button>
-                            </div>
-                        </div>
-                        <div class="rounded-2xl bg-black/30 border-2 border-pink-500/60 p-4 text-center">
-                            <div id="final-bet-team2-name" class="font-extrabold text-pink-400 text-lg">Отбор 2</div>
-                            <div id="final-bet-team2-score" class="text-2xl font-black text-yellow-400 my-1">0 €</div>
-                            <div class="flex gap-2">
-                                <input id="input-bet-2" type="password" inputmode="numeric" value="0" class="w-full px-4 py-2 rounded-xl bg-black/50 border border-white/25 text-center text-xl font-black outline-none focus:border-pink-400">
-                                <button type="button" onclick="App.toggleBetVisibility(2)" class="px-3 rounded-xl bg-white/10 border border-white/20 text-sm hover:border-pink-400">👁️</button>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="text-center">
-                        <button onclick="App.showFinalQuestion()" class="px-8 py-3 rounded-full bg-gradient-to-r from-yellow-300 to-amber-500 text-indigo-950 font-black uppercase text-sm sm:text-base hover:scale-105 transition">🔥 ПОКАЖИ ФИНАЛНИЯ ВЪПРОС</button>
-                    </div>
-                </div>
-
-                <!-- ФАЗА 2: ФИНАЛЕН ВЪПРОС -->
-                <div id="final-question-phase" class="hidden">
-                    <h2 id="final-q-text" class="text-lg sm:text-2xl font-extrabold text-center mb-3">Финален въпрос...</h2>
-                    <div id="final-q-options" class="grid grid-cols-1 gap-2 mb-3"></div>
-
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
-                        <div class="rounded-2xl bg-black/30 border border-cyan-400/50 p-3">
-                            <div id="picker-team1-label" class="text-xs font-extrabold text-cyan-400 mb-1.5">Отбор 1</div>
-                            <div id="picker-team1-btns" class="flex gap-2"></div>
-                        </div>
-                        <div class="rounded-2xl bg-black/30 border border-pink-500/50 p-3">
-                            <div id="picker-team2-label" class="text-xs font-extrabold text-pink-400 mb-1.5">Отбор 2</div>
-                            <div id="picker-team2-btns" class="flex gap-2"></div>
-                        </div>
-                    </div>
-
-                    <div id="final-explanation" class="hidden rounded-2xl bg-emerald-500/15 border-2 border-emerald-400 p-3 mb-3 text-emerald-100 text-xs sm:text-sm">
-                        <div class="font-black text-emerald-300 text-[11px] uppercase mb-0.5">💡 Обяснение:</div>
-                        <div id="final-explanation-text"></div>
-                    </div>
-
-                    <div class="flex flex-wrap justify-center gap-2 mb-3">
-                        <button id="btn-check-final" onclick="App.checkFinalAnswer()" disabled class="px-7 py-2.5 rounded-full bg-gradient-to-r from-yellow-300 to-amber-500 text-indigo-950 font-black uppercase text-xs sm:text-sm disabled:opacity-40 transition">🏆 РАЗКРИЙ ПОБЕДИТЕЛЯ</button>
-                        <button onclick="App.openFinalRound()" class="px-5 py-2.5 rounded-full bg-white/10 border border-white/25 text-xs font-bold uppercase">🔁 Друг финал</button>
-                        <button onclick="App.goToHome()" class="px-5 py-2.5 rounded-full bg-cyan-600 text-white text-xs font-bold uppercase">🏠 Начало</button>
-                    </div>
-
-                    <div id="winner-banner" class="hidden rounded-2xl bg-gradient-to-r from-yellow-400/20 to-pink-500/20 border-2 border-yellow-400 p-4 text-center">
-                        <div id="winner-title" class="text-xl sm:text-2xl font-black text-yellow-300">ПОБЕДИТЕЛ!</div>
-                        <div id="winner-subtitle" class="text-sm sm:text-base text-white mt-0.5"></div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 5. ИМПОРТ / ЕКСПОРТ НА ТЕМИ -->
-        <section id="screen-editor" class="screen flex-1 justify-center min-h-0">
-            <div class="glass-card rounded-3xl p-5 sm:p-7 max-w-3xl mx-auto w-full border-amber-400/60 max-h-full overflow-y-auto">
-                <div class="flex items-center justify-between gap-3 mb-5">
-                    <h2 class="text-xl sm:text-2xl font-black text-yellow-300">⚙️ Импорт / Експорт на теми (JSON)</h2>
-                    <button onclick="App.goToHome()" class="px-4 py-1.5 rounded-full bg-white/10 border border-white/25 text-sm font-bold">↩ Назад</button>
-                </div>
-
-                <div class="rounded-2xl bg-black/30 border border-white/15 p-5 mb-5">
-                    <p class="text-sm text-gray-300 mb-3">Зареди външна тема в JSON формат (UTF-8), например <b>finansi_tema.json</b> или <b>koi_da_znae_economics.json</b>:</p>
-                    <input id="json-file-input" type="file" accept=".json,application/json" onchange="App.importThemeJSON(event)" class="block w-full text-sm text-gray-300 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-bold file:bg-yellow-400 file:text-indigo-950 hover:file:bg-yellow-300">
-                </div>
-
-                <div class="text-center">
-                    <button onclick="App.exportCurrentThemeJSON()" class="px-7 py-2.5 rounded-full bg-gradient-to-r from-cyan-400 to-blue-600 text-white font-black uppercase text-sm hover:scale-105 transition">💾 Експортирай текущата тема като JSON</button>
-                </div>
-            </div>
-        </section>
-    </div>
-
-    <!-- МОДАЛЕН ПРОЗОРЕЦ ЗА ВХОД НА АДМИНИСТРАТОР -->
-    <div id="login-modal" class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm z-[1500] items-center justify-center p-4">
-        <div class="glass-card rounded-3xl p-6 max-w-sm w-full border-yellow-400/80 text-center">
-            <h3 class="text-xl font-black text-yellow-300 mb-2">🔒 Вход за администратор</h3>
-            <p class="text-xs text-gray-300 mb-4">Парола по подразбиране: <span class="text-cyan-300 font-bold">admin123</span></p>
-            <input id="admin-password-input" type="password" placeholder="Въведете парола..." class="w-full px-4 py-2.5 rounded-xl bg-black/50 border border-white/25 text-center text-white font-bold mb-4 focus:border-yellow-400 outline-none" onkeydown="if(event.key==='Enter') App.submitLogin()">
-            <div class="flex gap-2">
-                <button onclick="App.submitLogin()" class="flex-1 py-2.5 rounded-full bg-gradient-to-r from-yellow-300 to-amber-500 text-indigo-950 font-black text-sm uppercase">Влез</button>
-                <button onclick="App.closeLoginModal()" class="flex-1 py-2.5 rounded-full bg-white/10 border border-white/25 text-white font-bold text-sm uppercase">Отказ</button>
-            </div>
+            <button onclick="App.joinOnlineRoom('spectator')" class="w-full py-2.5 rounded-xl bg-slate-700 hover:bg-slate-600 text-xs font-black text-slate-100 border border-slate-500/50 transition">
+              👁️ Наблюдател / Зрител
+            </button>
+          </div>
+          <p id="firebase-status" class="text-[11px] text-slate-400 text-center">Само администратор може да създава онлайн стаи.</p>
         </div>
-    </div>
+      </div>
 
-    <!-- МОДАЛЕН ПРОЗОРЕЦ ЗА ИСТОРИЯ НА ИГРИТЕ -->
-    <div id="history-modal" class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm z-[1500] items-center justify-center p-4">
-        <div class="glass-card rounded-3xl p-6 max-w-2xl w-full border-yellow-400/80 max-h-[85vh] flex flex-col">
-            <div class="flex items-center justify-between mb-4">
-                <h3 class="text-xl font-black text-yellow-300">🏆 История на последните 10 игри</h3>
-                <button onclick="App.closeHistoryModal()" class="px-3 py-1 rounded-full bg-white/10 border border-white/25 text-xs font-bold">✕ Затвори</button>
-            </div>
-            <div id="history-list" class="overflow-y-auto space-y-2 pr-1 text-sm"></div>
+      <!-- ИСТОРИЯ НА ИГРИТЕ -->
+      <div class="tv-card rounded-3xl p-5 space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm font-extrabold uppercase tracking-wider text-slate-300">📜 История на последните игри</h3>
+          <button onclick="App.clearHistory()" class="text-xs text-slate-400 hover:text-rose-300 font-semibold">Изчисти</button>
         </div>
+        <div id="history-list" class="text-xs text-slate-400">Все още няма записани игри.</div>
+      </div>
+    </section>
+
+    <!-- ЕКРАН 2: ТАБЛО С 12 КАТЕГОРИИ -->
+    <section id="screen-board" class="hidden-screen space-y-3">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5 items-stretch">
+        <!-- ОТБОР 1 + КАМЕРА -->
+        <div id="score-card-0" class="tv-card rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-2 border-sky-500/40">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="relative shrink-0 text-center">
+              <div id="cam-wrap-0" class="hidden w-16 h-12 sm:w-20 sm:h-14 rounded-xl overflow-hidden border border-sky-400/60 bg-slate-900">
+                <video id="cam-team1" autoplay playsinline muted class="w-full h-full object-cover"></video>
+              </div>
+              <button onclick="App.toggleCamVisibility(0)" id="cam-vis-btn-0" class="mt-0.5 px-1.5 py-0.5 rounded-lg bg-slate-800/90 hover:bg-slate-700 border border-sky-400/40 text-[10px] font-bold text-sky-200 transition">
+                📷 Покажи
+              </button>
+            </div>
+            <div class="min-w-0">
+              <div class="text-xs font-bold uppercase tracking-wider text-sky-300 truncate" id="t1-label">Отбор 1</div>
+              <div class="text-[11px] text-slate-400 truncate" id="t1-jokers">Жокери: 50/50 · Смяна</div>
+            </div>
+          </div>
+          <div class="text-2xl sm:text-3xl font-black text-white shrink-0" id="t1-score">0 €</div>
+        </div>
+
+        <!-- ЦЕНТРАЛЕН ПАНЕЛ -->
+        <div class="tv-card rounded-2xl px-3 py-2 flex flex-col items-center justify-center text-center">
+          <div id="turn-banner" class="text-sm sm:text-base font-black text-amber-300">На ход е Отбор 1</div>
+          <div id="round-info" class="text-[11px] text-slate-400">Кръг 1 · Остават 12 категории</div>
+          <div class="flex flex-wrap justify-center gap-2 mt-1.5">
+            <button id="btn-to-final" onclick="App.startFinalRound()" class="px-2.5 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40 text-amber-200 text-xs font-bold transition">
+              🏆 Към финала
+            </button>
+            <button onclick="App.goHome()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold transition">
+              ⌂ Начало
+            </button>
+          </div>
+        </div>
+
+        <!-- ОТБОР 2 + КАМЕРА -->
+        <div id="score-card-1" class="tv-card rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-2 border-rose-500/40">
+          <div class="text-2xl sm:text-3xl font-black text-white shrink-0" id="t2-score">0 €</div>
+          <div class="flex items-center gap-2.5 min-w-0 justify-end text-right">
+            <div class="min-w-0">
+              <div class="text-xs font-bold uppercase tracking-wider text-rose-300 truncate" id="t2-label">Отбор 2</div>
+              <div class="text-[11px] text-slate-400 truncate" id="t2-jokers">Жокери: 50/50 · Смяна</div>
+            </div>
+            <div class="relative shrink-0 text-center">
+              <div id="cam-wrap-1" class="hidden w-16 h-12 sm:w-20 sm:h-14 rounded-xl overflow-hidden border border-rose-400/60 bg-slate-900">
+                <video id="cam-team2" autoplay playsinline muted class="w-full h-full object-cover"></video>
+              </div>
+              <button onclick="App.toggleCamVisibility(1)" id="cam-vis-btn-1" class="mt-0.5 px-1.5 py-0.5 rounded-lg bg-slate-800/90 hover:bg-slate-700 border border-rose-400/40 text-[10px] font-bold text-rose-200 transition">
+                📷 Покажи
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="categories-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2.5 sm:gap-3"></div>
+    </section>
+
+    <!-- ЕКРАН 3: ВЪПРОС -->
+    <section id="screen-question" class="hidden-screen max-w-4xl w-full mx-auto">
+      <div class="tv-card rounded-3xl p-4 sm:p-6 space-y-3 sm:space-y-4 relative overflow-hidden">
+        <div class="absolute top-0 left-0 right-0 h-1.5 bg-slate-800">
+          <div id="q-timer-bar" class="timer-bar h-full bg-amber-400" style="width:100%"></div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+          <div class="flex items-center gap-2">
+            <span id="q-cat-badge" class="px-3 py-1 rounded-full bg-blue-500/20 border border-blue-400/30 text-blue-200 text-xs sm:text-sm font-bold"></span>
+            <span id="q-diff-badge" class="px-2.5 py-1 rounded-full text-xs font-bold"></span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="q-turn-badge" class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold"></span>
+            <span id="q-timer-text" class="px-3 py-1 rounded-full bg-slate-900 text-white font-black text-sm">⏱ 20с</span>
+          </div>
+        </div>
+
+        <h2 id="q-text" class="text-lg sm:text-2xl lg:text-3xl font-black text-center leading-snug py-1"></h2>
+
+        <div id="q-jokers-bar" class="flex flex-wrap items-center justify-center gap-2">
+          <button id="btn-joker-5050" onclick="App.useJoker5050()" class="px-3.5 py-1.5 rounded-xl bg-indigo-600/80 hover:bg-indigo-500 text-xs font-bold disabled:opacity-35 transition">
+            ✂️ 50/50
+          </button>
+          <button id="btn-joker-swap" onclick="App.useJokerSwap()" class="px-3.5 py-1.5 rounded-xl bg-teal-600/80 hover:bg-teal-500 text-xs font-bold disabled:opacity-35 transition">
+            🔁 Смяна на въпрос
+          </button>
+        </div>
+
+        <div id="q-options" class="grid grid-cols-1 gap-2"></div>
+
+        <div id="q-explanation-box" class="hidden rounded-2xl p-3 border text-xs sm:text-sm leading-relaxed">
+          <div id="q-explanation-title" class="font-black mb-0.5"></div>
+          <div id="q-explanation-text" class="text-slate-100"></div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
+          <button id="btn-check-answer" onclick="App.checkAnswer()" class="px-6 py-2.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-green-600 hover:from-emerald-400 hover:to-green-500 text-white font-black text-sm sm:text-base shadow-lg disabled:opacity-40 transition">
+            ✔ ПРОВЕРИ ОТГОВОРА
+          </button>
+          <button id="btn-next-turn" onclick="App.backToBoard(true)" class="hidden px-6 py-2.5 rounded-2xl bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-slate-950 font-black text-sm sm:text-base shadow-lg transition">
+            ➡ СЛЕДВАЩ ХОД
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ЕКРАН 4: ФИНАЛЕН РУНД -->
+    <section id="screen-final" class="hidden-screen space-y-5 max-w-4xl w-full mx-auto">
+      <div class="tv-card rounded-3xl p-5 sm:p-8 space-y-5">
+        <div class="text-center space-y-1">
+          <div class="text-xs font-black uppercase tracking-widest text-amber-300">🏆 ФИНАЛЕН РУНД</div>
+          <h2 class="text-2xl sm:text-4xl font-black text-white">Скрити залози и финален въпрос</h2>
+        </div>
+
+        <div id="final-bets-phase" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="bg-slate-900/80 border border-sky-500/40 rounded-2xl p-4 space-y-3">
+            <div class="font-black text-sky-300" id="f-t1-name">Отбор 1</div>
+            <div class="text-xs text-slate-400">Налично: <span id="f-t1-max" class="font-bold text-white">0</span></div>
+            <input id="f-t1-bet" type="password" inputmode="numeric" placeholder="Скрит залог" class="w-full bg-slate-950 border border-slate-600 rounded-xl px-3 py-2 text-white font-bold" />
+            <button onclick="App.lockFinalBet(0)" class="w-full py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-xs font-black transition">🔒 Заключи залог</button>
+            <div id="f-t1-bet-status" class="text-xs text-amber-300 font-semibold"></div>
+          </div>
+
+          <div class="bg-slate-900/80 border border-rose-500/40 rounded-2xl p-4 space-y-3">
+            <div class="font-black text-rose-300" id="f-t2-name">Отбор 2</div>
+            <div class="text-xs text-slate-400">Налично: <span id="f-t2-max" class="font-bold text-white">0</span></div>
+            <input id="f-t2-bet" type="password" inputmode="numeric" placeholder="Скрит залог" class="w-full bg-slate-950 border border-slate-600 rounded-xl px-3 py-2 text-white font-bold" />
+            <button onclick="App.lockFinalBet(1)" class="w-full py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-xs font-black transition">🔒 Заключи залог</button>
+            <div id="f-t2-bet-status" class="text-xs text-amber-300 font-semibold"></div>
+          </div>
+        </div>
+
+        <div id="final-start-btn-wrap" class="text-center">
+          <button onclick="App.revealFinalQuestion()" class="px-6 py-3 rounded-2xl bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 font-black shadow-lg">
+            🔥 ПОКАЖИ ФИНАЛНИЯ ВЪПРОС
+          </button>
+        </div>
+
+        <div id="final-question-phase" class="hidden space-y-4">
+          <div class="flex items-center justify-between text-xs font-bold">
+            <span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300">⭐ Финален въпрос</span>
+          </div>
+          <h3 id="final-q-text" class="text-xl sm:text-3xl font-black text-center"></h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="space-y-2">
+              <div class="text-xs font-black text-sky-300 uppercase" id="fq-t1-label">Отбор 1</div>
+              <div id="fq-t1-options" class="space-y-2"></div>
+            </div>
+            <div class="space-y-2">
+              <div class="text-xs font-black text-rose-300 uppercase" id="fq-t2-label">Отбор 2</div>
+              <div id="fq-t2-options" class="space-y-2"></div>
+            </div>
+          </div>
+          <div class="text-center pt-2">
+            <button onclick="App.revealWinner()" class="px-6 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-500 font-black text-white shadow-lg">
+              🏆 РАЗКРИЙ ПОБЕДИТЕЛЯ
+            </button>
+          </div>
+        </div>
+
+        <div id="final-result-phase" class="hidden text-center space-y-4 py-4">
+          <div id="winner-banner" class="text-3xl sm:text-5xl font-black text-amber-300"></div>
+          <div id="final-scores-summary" class="text-lg font-bold text-slate-200"></div>
+          <div id="final-explanation" class="rounded-2xl bg-emerald-500/15 border border-emerald-400/40 p-4 text-sm text-emerald-100"></div>
+          <!-- ТУРНИР: ПРЕДИЗВИКАЙ ДРУГ ПОБЕДИТЕЛ / АБСОЛЮТЕН ШАМПИОН -->
+          <div id="winner-challenge-box" class="hidden rounded-2xl bg-indigo-950/60 border border-indigo-400/40 p-4 space-y-3">
+            <div class="text-sm font-black text-indigo-300 uppercase tracking-wider">⚔️ Турнир между стаи</div>
+            <div id="winner-challenge-list" class="flex flex-wrap justify-center gap-2"></div>
+          </div>
+          <div class="flex flex-wrap justify-center gap-3 pt-2">
+            <button onclick="App.goHome()" class="px-6 py-3 rounded-2xl bg-amber-400 text-slate-950 font-black">🔄 Нова игра</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- МОДАЛ: АДМИН ВХОД -->
+  <div id="modal-admin-login" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="tv-card rounded-3xl p-6 w-full max-w-sm space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-black text-amber-300">🔒 Вход за администратор</h3>
+        <button onclick="App.closeModal('modal-admin-login')" class="text-slate-400 hover:text-white font-bold">✕</button>
+      </div>
+      <input id="admin-password-input" type="password" placeholder="Въведете парола" class="w-full bg-slate-900 border border-slate-600 rounded-xl px-4 py-3 text-white font-bold focus:outline-none focus:border-amber-400" />
+      <button onclick="App.loginAdmin()" class="w-full py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black transition">
+        Влез
+      </button>
     </div>
-
-    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 translate-y-24 opacity-0 px-6 py-2.5 rounded-full bg-indigo-950 border-2 border-yellow-400 text-white font-bold text-sm shadow-2xl z-[2000] transition-all duration-250 pointer-events-none"></div>
-
-    <script>
-        /* =========================================================
-           2. ВГРАДЕНИ ТЕМИ (ИКОНОМИКА И УЧЕБНИ ПРЕДМЕТИ)
-           ========================================================= */
-        const BUILTIN_THEMES = [
-            {
-                id: 'economics',
-                name: 'Икономика и бизнес',
-                icon: '📈',
-                categories: [
-                    { id: 'c1', name: 'Макроикономика', icon: '📈' },
-                    { id: 'c2', name: 'Микроикономика', icon: '⚖️' },
-                    { id: 'c3', name: 'Финанси', icon: '💰' },
-                    { id: 'c4', name: 'Маркетинг', icon: '📣' },
-                    { id: 'c5', name: 'Счетоводство', icon: '📒' },
-                    { id: 'c6', name: 'Мениджмънт', icon: '👔' },
-                    { id: 'c7', name: 'Данъци и бюджет', icon: '🏛️' },
-                    { id: 'c8', name: 'Световна икономика', icon: '🌍' },
-                    { id: 'c9', name: 'Предприемачество', icon: '🚀' },
-                    { id: 'c10', name: 'Банки и кредит', icon: '🏦' },
-                    { id: 'c11', name: 'Пазари и цени', icon: '🏷️' },
-                    { id: 'c12', name: 'Икономическа история', icon: '📜' },
-                    { id: 'final', name: 'Финални въпроси', icon: '⭐' }
-                ],
-                questions: [
-                    { id: 1, categoryId: 'c1', question: 'Какво измерва Брутният вътрешен продукт (БВП)?', options: ['Стойността на крайните стоки и услуги в страната за година', 'Само приходите от данъци', 'Общия брой на работещите'], correct: 0, explanation: 'БВП е основният измерител за размера и растежа на икономиката.' },
-                    { id: 2, categoryId: 'c2', question: 'Пазар с един-единствен продавач на уникална стока се нарича:', options: ['Монопол', 'Олигопол', 'Дуопол'], correct: 0, explanation: 'От гръцки „монопол“ означава един продавач.' },
-                    { id: 3, categoryId: 'c3', question: 'Как се нарича разпределянето на инвестициите в различни активи?', options: ['Диверсификация', 'Спекулация', 'Амортизация'], correct: 0, explanation: 'Диверсификацията намалява риска от голяма загуба.' },
-                    { id: 4, categoryId: 'c4', question: 'Кои са класическите 4P в маркетинг микса?', options: ['Product, Price, Place, Promotion', 'People, Profit, Plan, Power', 'Print, Post, Phone, Pay'], correct: 0, explanation: 'Продукт, Цена, Дистрибуция и Комуникация.' },
-                    { id: 5, categoryId: 'c5', question: 'Кое е основното счетоводно уравнение?', options: ['Активи = Собствен капитал + Пасиви', 'Приходи = Данъци + Разходи', 'Печалба = Активи − Кредити'], correct: 0, explanation: 'Балансът винаги е равен от двете страни.' },
-                    { id: 6, categoryId: 'c6', question: 'Кой анализ оценява силните, слабите страни, възможностите и заплахите?', options: ['SWOT анализ', 'PEST анализ', 'ABC анализ'], correct: 0, explanation: 'Използва се в почти всяка бизнес стратегия.' },
-                    { id: 7, categoryId: 'c7', question: 'Какъв е стандартният процент на ДДС в България?', options: ['20%', '10%', '25%'], correct: 0, explanation: 'ДДС е косвен данък върху крайното потребление.' },
-                    { id: 8, categoryId: 'c8', question: 'Продажбата на български стоки в чужбина се нарича:', options: ['Износ (Експорт)', 'Внос (Импорт)', 'Квота'], correct: 0, explanation: 'Превишението на износа над вноса дава положително търговско салдо.' },
-                    { id: 9, categoryId: 'c9', question: 'Какво означава MVP при стартъп?', options: ['Минимално жизнеспособен продукт', 'Най-скъп продукт', 'Месечен валутен план'], correct: 0, explanation: 'MVP служи за бърз тест с реални клиенти.' },
-                    { id: 10, categoryId: 'c10', question: 'Коя институция определя основния лихвен процент?', options: ['Централната банка', 'Търговската банка', 'Общината'], correct: 0, explanation: 'Тя отговаря за паричната стабилност.' },
-                    { id: 11, categoryId: 'c11', question: 'Точката, в която търсенето и предлагането са равни, е:', options: ['Пазарно равновесие', 'Ценови таван', 'Криза'], correct: 0, explanation: 'Там няма нито излишък, нито дефицит.' },
-                    { id: 12, categoryId: 'c12', question: 'Кой е авторът на „Богатството на народите“?', options: ['Адам Смит', 'Кейнс', 'Маркс'], correct: 0, explanation: 'Издадена през 1776 г., книгата полага основите на модерната икономика.' },
-                    { id: 13, categoryId: 'final', question: 'Какво показва финансовото „правило 72“?', options: ['За колко години парите се удвояват', 'Данък общ доход', 'Минимална заплата'], correct: 0, explanation: '72 делено на годишната лихва дава приблизителните години за удвояване.' }
-                ]
-            },
-            {
-                id: 'accounting',
-                name: 'Счетоводство и одит',
-                icon: '📒',
-                categories: [
-                    { id: 'c1', name: 'Баланс', icon: '⚖️' },
-                    { id: 'c2', name: 'Активи', icon: '🏢' },
-                    { id: 'c3', name: 'Пасиви', icon: '🧾' },
-                    { id: 'c4', name: 'Приходи', icon: '💵' },
-                    { id: 'c5', name: 'Разходи', icon: '📉' },
-                    { id: 'c6', name: 'Амортизация', icon: '⏳' },
-                    { id: 'c7', name: 'Документи', icon: '📄' },
-                    { id: 'c8', name: 'ДДС', icon: '🏛️' },
-                    { id: 'c9', name: 'Труд и ТРЗ', icon: '👷' },
-                    { id: 'c10', name: 'Инвентаризация', icon: '📦' },
-                    { id: 'c11', name: 'Одит', icon: '🔍' },
-                    { id: 'c12', name: 'Стандарти', icon: '📘' },
-                    { id: 'final', name: 'Финални въпроси', icon: '⭐' }
-                ],
-                questions: [
-                    { id: 1, categoryId: 'c1', question: 'Кои са двете страни на счетоводния баланс?', options: ['Актив и Пасив', 'Дебит и Печалба', 'Приход и Данък'], correct: 0, explanation: 'Активът винаги е равен на Пасива.' },
-                    { id: 2, categoryId: 'c2', question: 'Парите в касата и по банкова сметка са:', options: ['Краткотрайни активи', 'Дълготрайни активи', 'Задължения'], correct: 0, explanation: 'Те са най-ликвидните краткотрайни активи.' },
-                    { id: 3, categoryId: 'c3', question: 'Задълженията към доставчици се отчитат като:', options: ['Пасив', 'Актив', 'Приход'], correct: 0, explanation: 'Това е привлечен капитал на предприятието.' },
-                    { id: 4, categoryId: 'c4', question: 'Приходът от продажба на стоки се отчита по:', options: ['Кредита на сметка приходи', 'Дебита на капитала', 'Актива на баланса'], correct: 0, explanation: 'Приходите увеличават финансовия резултат.' },
-                    { id: 5, categoryId: 'c5', question: 'Разходът за електроенергия е:', options: ['Разход за външни услуги', 'Разход за материали', 'Финансов разход'], correct: 0, explanation: 'Отнася се към група 602.' },
-                    { id: 6, categoryId: 'c6', question: 'Намаляването на стойността на машина във времето е:', options: ['Амортизация', 'Индексация', 'Ликвидация'], correct: 0, explanation: 'Начислява се ежемесечно.' },
-                    { id: 7, categoryId: 'c7', question: 'Основният първичен документ при продажба между фирми е:', options: ['Фактура', 'Резюме', 'Заповед'], correct: 0, explanation: 'Фактурата съдържа задължителни реквизити по ЗСч.' },
-                    { id: 8, categoryId: 'c8', question: 'Как се нарича правото да се приспадне платеният ДДС по покупки?', options: ['Данъчен кредит', 'Данъчна отстъпка', 'Субсидия'], correct: 0, explanation: 'Регистрираните по ЗДДС фирми ползват данъчен кредит.' },
-                    { id: 9, categoryId: 'c9', question: 'Документът, в който се начисляват месечните заплати, е:', options: ['Разчетно-платежна ведомост', 'Баланс', 'Пътен лист'], correct: 0, explanation: 'Ведомостта съдържа брутните, нетните заплати и удръжките.' },
-                    { id: 10, categoryId: 'c10', question: 'Фактическата проверка на наличностите в склада се нарича:', options: ['Инвентаризация', 'Амортизация', 'Консолидация'], correct: 0, explanation: 'Извършва се минимум веднъж годишно.' },
-                    { id: 11, categoryId: 'c11', question: 'Независимата проверка на финансовите отчети се нарича:', options: ['Одит', 'Маркетинг', 'Фактуриране'], correct: 0, explanation: 'Извършва се от регистрирани одитори.' },
-                    { id: 12, categoryId: 'c12', question: 'Какво означава съкращението МСФО?', options: ['Международни стандарти за финансово отчитане', 'Министерство на финансите', 'Месечен финансов отчет'], correct: 0, explanation: 'Прилагат се от публичните и големи предприятия.' },
-                    { id: 13, categoryId: 'final', question: 'Принципът, че всяка стопанска операция се записва по две сметки, е:', options: ['Двойно счетоводство', 'Просто счетоводство', 'Линейна метода'], correct: 0, explanation: 'Основан от Лука Пачоли през 1494 г.' }
-                ]
-            },
-            {
-                id: 'law',
-                name: 'Търговско и трудово право',
-                icon: '⚖️',
-                categories: [
-                    { id: 'c1', name: 'Трудов договор', icon: '📝' },
-                    { id: 'c2', name: 'Работно време', icon: '⏰' },
-                    { id: 'c3', name: 'Отпуски', icon: '🏖️' },
-                    { id: 'c4', name: 'Търговци', icon: '🏢' },
-                    { id: 'c5', name: 'Дружества', icon: '🤝' },
-                    { id: 'c6', name: 'Сделки', icon: '✍️' },
-                    { id: 'c7', name: 'Потребители', icon: '🛒' },
-                    { id: 'c8', name: 'Данъчно право', icon: '🏛️' },
-                    { id: 'c9', name: 'Собственост', icon: '🔑' },
-                    { id: 'c10', name: 'Съдилища', icon: '🏛️' },
-                    { id: 'c11', name: 'Отговорност', icon: '⚠️' },
-                    { id: 'c12', name: 'Конституция', icon: '📜' },
-                    { id: 'final', name: 'Финални въпроси', icon: '⭐' }
-                ],
-                questions: [
-                    { id: 1, categoryId: 'c1', question: 'В каква форма се сключва трудовият договор в България?', options: ['Писмена', 'Устна', 'Само по имейл'], correct: 0, explanation: 'Писмената форма е задължителна за действителност.' },
-                    { id: 2, categoryId: 'c2', question: 'Колко часа е стандартната работна седмица?', options: ['40 часа', '30 часа', '50 часа'], correct: 0, explanation: '5 дни по 8 часа.' },
-                    { id: 3, categoryId: 'c3', question: 'Колко е минималният платен годишен отпуск?', options: ['20 работни дни', '10 работни дни', '35 работни дни'], correct: 0, explanation: 'Съгласно Кодекса на труда.' },
-                    { id: 4, categoryId: 'c4', question: 'Какво означава ЕТ?', options: ['Едноличен търговец', 'Европейска такса', 'Електронен търг'], correct: 0, explanation: 'Физическо лице, извършващо търговска дейност.' },
-                    { id: 5, categoryId: 'c5', question: 'Какво означава ЕООД?', options: ['Еднолично дружество с ограничена отговорност', 'Европейско обединение', 'Единен отчет'], correct: 0, explanation: 'Собственикът отговаря до размера на капитала.' },
-                    { id: 6, categoryId: 'c6', question: 'Споразумението между две лица за възникване на права и задължения е:', options: ['Договор', 'Фактура', 'Молба'], correct: 0, explanation: 'Договорът има силата на закон между страните.' },
-                    { id: 7, categoryId: 'c7', question: 'Колко дни е срокът за отказ от онлайн покупка без причина?', options: ['14 дни', '3 дни', '30 дни'], correct: 0, explanation: 'Защитен срок по Закона за защита на потребителите.' },
-                    { id: 8, categoryId: 'c8', question: 'Нормативният акт, уреждащ данъците върху доходите, е:', options: ['ЗДДФЛ', 'ТЗ', 'ГПК'], correct: 0, explanation: 'Закон за данъците върху доходите на физическите лица.' },
-                    { id: 9, categoryId: 'c9', question: 'Правото да владееш, ползваш и се разпореждаш с вещ е:', options: ['Право на собственост', 'Право на наем', 'Право на залог'], correct: 0, explanation: 'Пълното вещно право.' },
-                    { id: 10, categoryId: 'c10', question: 'Кой е най-висшият съдебен орган за общо правораздаване?', options: ['ВКС (Върховен касационен съд)', 'Районен съд', 'Общински съвет'], correct: 0, explanation: 'Той осъществява върховен съдебен надзор.' },
-                    { id: 11, categoryId: 'c11', question: 'Наказанието, което се налага за нарушение на трудовата дисциплина, е:', options: ['Дисциплинарно наказание', 'Глоба в съда', 'Запор'], correct: 0, explanation: 'Забележка, предупреждение за уволнение или уволнение.' },
-                    { id: 12, categoryId: 'c12', question: 'Кой е върховният закон на Република България?', options: ['Конституцията', 'Търговският закон', 'Наказателният кодекс'], correct: 0, explanation: 'Всички останали закони трябва да ѝ съответстват.' },
-                    { id: 13, categoryId: 'final', question: 'В кой регистър се вписват всички търговски дружества в България?', options: ['Търговски регистър към АВ', 'Имотен регистър', 'ЕСГРАОН'], correct: 0, explanation: 'Води се от Агенцията по вписванията.' }
-                ]
-            },
-            {
-                id: 'bel',
-                name: 'Български език и литература',
-                icon: '📚',
-                categories: [
-                    { id: 'c1', name: 'Правопис', icon: '✍️' },
-                    { id: 'c2', name: 'Граматика', icon: '📝' },
-                    { id: 'c3', name: 'Пунктуация', icon: '❗' },
-                    { id: 'c4', name: 'Синоними', icon: '🔄' },
-                    { id: 'c5', name: 'Възраждане', icon: '🇧🇬' },
-                    { id: 'c6', name: 'Иван Вазов', icon: '🖋️' },
-                    { id: 'c7', name: 'Христо Ботев', icon: '🔥' },
-                    { id: 'c8', name: 'Йовков и Елин Пелин', icon: '🌾' },
-                    { id: 'c9', name: 'Поезия', icon: '🎭' },
-                    { id: 'c10', name: 'Романи', icon: '📖' },
-                    { id: 'c11', name: 'Фолклор', icon: '🎶' },
-                    { id: 'c12', name: 'Тропи и фигури', icon: '✨' },
-                    { id: 'final', name: 'Финални въпроси', icon: '⭐' }
-                ],
-                questions: [
-                    { id: 1, categoryId: 'c1', question: 'Коя дума е написана правилно?', options: ['незнаен', 'не знаен', 'низнаен'], correct: 0, explanation: 'Прилагателните с „не“ се пишат слято.' },
-                    { id: 2, categoryId: 'c2', question: 'Коя част на речта е думата „слънчев“?', options: ['Прилагателно име', 'Съществително име', 'Глагол'], correct: 0, explanation: 'Отговаря на въпроса „Какъв?“.' },
-                    { id: 3, categoryId: 'c3', question: 'Пред кой съюз ВИНАГИ се пише запетая?', options: ['но', 'и', 'или'], correct: 0, explanation: 'Съюзите „а, но, ала, обаче“ винаги се отделят със запетая.' },
-                    { id: 4, categoryId: 'c4', question: 'Коя дума е синоним на „смел“?', options: ['храбър', 'плах', 'тих'], correct: 0, explanation: 'Синонимите са думи с близко значение.' },
-                    { id: 5, categoryId: 'c5', question: 'Кой е авторът на „История славянобългарска“?', options: ['Паисий Хилендарски', 'Софроний Врачански', 'Петър Берон'], correct: 0, explanation: 'Завършена е през 1762 г.' },
-                    { id: 6, categoryId: 'c6', question: 'Как се нарича първият български роман?', options: ['Под игото', 'Бай Ганьо', 'Тютюн'], correct: 0, explanation: 'Написан от Иван Вазов.' },
-                    { id: 7, categoryId: 'c7', question: 'Кое стихотворение е от Христо Ботев?', options: ['На прощаване', 'Българският език', 'Градушка'], correct: 0, explanation: 'Едно от най-емблематичните му произведения.' },
-                    { id: 8, categoryId: 'c8', question: 'Кой е авторът на разказа „Песента на колелетата“?', options: ['Йордан Йовков', 'Елин Пелин', 'Алеко Константинов'], correct: 0, explanation: 'Сали Яшар е незабравим Йовков герой.' },
-                    { id: 9, categoryId: 'c9', question: 'Кой е авторът на „Арменци“?', options: ['Пейо Яворов', 'Димчо Дебелянов', 'Пенчо Славейков'], correct: 0, explanation: 'Трагично и силно стихотворение от Яворов.' },
-                    { id: 10, categoryId: 'c10', question: 'Кой написва романа „Тютюн“?', options: ['Димитър Димов', 'Димитър Талев', 'Емилиян Станев'], correct: 0, explanation: 'Публикуван през 1951 г.' },
-                    { id: 11, categoryId: 'c11', question: 'Кой е най-известният български юнашки герой?', options: ['Крали Марко', 'Хитър Петър', 'Бай Ганьо'], correct: 0, explanation: 'Символ на сила и закрила във фолклора.' },
-                    { id: 12, categoryId: 'c12', question: 'Сравнението без думите „като/сякаш“ се нарича:', options: ['Метафора', 'Епитет', 'Хипербола'], correct: 0, explanation: 'Скрито сравнение с преносно значение.' },
-                    { id: 13, categoryId: 'final', question: 'През коя година е издаден „Рибният буквар“ на Петър Берон?', options: ['1824 г.', '1762 г.', '1878 г.'], correct: 0, explanation: 'Първият новобългарски учебник.' }
-                ]
-            },
-            {
-                id: 'history',
-                name: 'История и цивилизации',
-                icon: '🏛️',
-                categories: [
-                    { id: 'c1', name: 'Древност', icon: '🏺' },
-                    { id: 'c2', name: 'Траки', icon: '🛡️' },
-                    { id: 'c3', name: 'Първа държава', icon: '⚔️' },
-                    { id: 'c4', name: 'Златен век', icon: '📜' },
-                    { id: 'c5', name: 'Второ царство', icon: '👑' },
-                    { id: 'c6', name: 'Османски период', icon: '⛓️' },
-                    { id: 'c7', name: 'Възраждане', icon: '🔥' },
-                    { id: 'c8', name: 'Освобождение', icon: '🇧🇬' },
-                    { id: 'c9', name: 'Съединение', icon: '🤝' },
-                    { id: 'c10', name: 'Световни войни', icon: '🌍' },
-                    { id: 'c11', name: 'Модерна история', icon: '🚀' },
-                    { id: 'c12', name: 'Велики личности', icon: '👤' },
-                    { id: 'final', name: 'Финални въпроси', icon: '⭐' }
-                ],
-                questions: [
-                    { id: 1, categoryId: 'c1', question: 'Коя цивилизация създава първите пирамиди?', options: ['Древен Египет', 'Древна Гърция', 'Месопотамия'], correct: 0, explanation: 'Символ на Древен Египет.' },
-                    { id: 2, categoryId: 'c2', question: 'Кое тракийско съкровище е открито край Панагюрище?', options: ['Панагюрското златно съкровище', 'Вълчитрънското', 'Рогозенското'], correct: 0, explanation: 'Изработено от чисто злато.' },
-                    { id: 3, categoryId: 'c3', question: 'През коя година е основана Дунавска България?', options: ['681 г.', '864 г.', '1185 г.'], correct: 0, explanation: 'От хан Аспарух.' },
-                    { id: 4, categoryId: 'c4', question: 'При кой владетел настъпва „Златният век“?', options: ['Цар Симеон I', 'Цар Борис I', 'Хан Крум'], correct: 0, explanation: 'Разцвет на културата и границите.' },
-                    { id: 5, categoryId: 'c5', question: 'Коя е столицата на Второто българско царство?', options: ['Търновград', 'Плиска', 'Преслав'], correct: 0, explanation: 'Символ на величие.' },
-                    { id: 6, categoryId: 'c6', question: 'Кой вдига въстанието през 1876 г.?', options: ['Българският революционен комитет', 'Византия', 'Венеция'], correct: 0, explanation: 'Априлското въстание.' },
-                    { id: 7, categoryId: 'c7', question: 'Кой е Апостолът на свободата?', options: ['Васил Левски', 'Христо Ботев', 'Георги Раковски'], correct: 0, explanation: 'Създава Вътрешната революционна организация.' },
-                    { id: 8, categoryId: 'c8', question: 'На коя дата е подписан Санстефанският договор?', options: ['3 март 1878 г.', '6 септември 1885 г.', '22 септември 1908 г.'], correct: 0, explanation: 'Националният празник на България.' },
-                    { id: 9, categoryId: 'c9', question: 'Кога се случва Съединението на България?', options: ['6 септември 1885 г.', '3 март 1878 г.', '22 септември 1908 г.'], correct: 0, explanation: 'Княжество България и Източна Румелия се обединяват.' },
-                    { id: 10, categoryId: 'c10', question: 'В коя година започва Втората световна война?', options: ['1939 г.', '1914 г.', '1945 г.'], correct: 0, explanation: 'Започва на 1 септември 1939 г.' },
-                    { id: 11, categoryId: 'c11', question: 'Кога България става член на Европейския съюз?', options: ['1 януари 2007 г.', '1 януари 2004 г.', '1 януари 2010 г.'], correct: 0, explanation: 'Историческа стъпка за страната.' },
-                    { id: 12, categoryId: 'c12', question: 'Кой цар покръства българите?', options: ['Княз Борис I', 'Цар Калоян', 'Цар Самуил'], correct: 0, explanation: 'През 864 г.' },
-                    { id: 13, categoryId: 'final', question: 'На коя дата е обявена Независимостта на България?', options: ['22 септември 1908 г.', '6 септември 1885 г.', '24 май'], correct: 0, explanation: 'Обявена в църквата „Св. Четиридесет мъченици“ във Велико Търново.' }
-                ]
-            },
-            {
-                id: 'geography',
-                name: 'География и икономика',
-                icon: '🌍',
-                categories: [
-                    { id: 'c1', name: 'Континенти', icon: '🗺️' },
-                    { id: 'c2', name: 'Океани', icon: '🌊' },
-                    { id: 'c3', name: 'България – релеф', icon: '⛰️' },
-                    { id: 'c4', name: 'Реки', icon: '💧' },
-                    { id: 'c5', name: 'Столици', icon: '🏙️' },
-                    { id: 'c6', name: 'Климат', icon: '☀️' },
-                    { id: 'c7', name: 'Население', icon: '👥' },
-                    { id: 'c8', name: 'Европа', icon: '🇪🇺' },
-                    { id: 'c9', name: 'Ресурси', icon: '⛏️' },
-                    { id: 'c10', name: 'Земеделие', icon: '🌾' },
-                    { id: 'c11', name: 'Туризъм', icon: '✈️' },
-                    { id: 'c12', name: 'Картография', icon: '🧭' },
-                    { id: 'final', name: 'Финални въпроси', icon: '⭐' }
-                ],
-                questions: [
-                    { id: 1, categoryId: 'c1', question: 'Кой е най-големият континент на Земята?', options: ['Азия', 'Африка', 'Америка'], correct: 0, explanation: 'Покрива около 30% от сушата.' },
-                    { id: 2, categoryId: 'c2', question: 'Кой е най-големият океан?', options: ['Тихият океан', 'Атлантическият', 'Индийският'], correct: 0, explanation: 'Заема около 1/3 от повърхността на планетата.' },
-                    { id: 3, categoryId: 'c3', question: 'Кой е най-високият връх в България?', options: ['Мусала (2925 м)', 'Вихрен (2914 м)', 'Ботев (2376 м)'], correct: 0, explanation: 'Намира се в Рила.' },
-                    { id: 4, categoryId: 'c4', question: 'Коя е най-дългата река в България?', options: ['Дунав', 'Искър', 'Марица'], correct: 0, explanation: 'Гранична река с Румъния.' },
-                    { id: 5, categoryId: 'c5', question: 'Коя е столицата на Япония?', options: ['Токио', 'Сеул', 'Пекин'], correct: 0, explanation: 'Един от най-големите мегаполиси в света.' },
-                    { id: 6, categoryId: 'c6', question: 'Къде е най-влажният климат на Земята?', options: ['Екваториалният пояс', 'Полярният пояс', 'Пустинният пояс'], correct: 0, explanation: 'Силни ежедневни валежи.' },
-                    { id: 7, categoryId: 'c7', question: 'Коя държава има най-многобройно население в света?', options: ['Индия', 'САЩ', 'Бразилия'], correct: 0, explanation: 'Надхвърли 1.4 милиарда души.' },
-                    { id: 8, categoryId: 'c8', question: 'Колко държави членуват в Европейския съюз?', options: ['27', '20', '35'], correct: 0, explanation: 'След излизането на Великобритания.' },
-                    { id: 9, categoryId: 'c9', question: 'Кой въглищен басейн е най-голям в България?', options: ['Марица-изток', 'Пернишкият', 'Бобовдолският'], correct: 0, explanation: 'Основен за енергетиката на страната.' },
-                    { id: 10, categoryId: 'c10', question: 'Кой район е известен като „Житницата на България“?', options: ['Добруджа', 'Родопите', 'Пирин'], correct: 0, explanation: 'С плодородни черноземни почви.' },
-                    { id: 11, categoryId: 'c11', question: 'Кой български град е известен с античния си театър?', options: ['Пловдив', 'Русе', 'Плевен'], correct: 0, explanation: 'Пловдив е един от най-старите живи градове в Европа.' },
-                    { id: 12, categoryId: 'c12', question: 'Как се нарича условната линия, разделяща Земята на северно и южно полукълбо?', options: ['Екватор', 'Гринуички меридиан', 'Тропик'], correct: 0, explanation: 'Ширина 0 градуса.' },
-                    { id: 13, categoryId: 'final', question: 'Коя е най-дългата река в света?', options: ['Нил / Амазонка', 'Мисисипи', 'Яндзъ'], correct: 0, explanation: 'Дължината на Нил е около 6650 км.' }
-                ]
-            }
-        ];
-
-        /* =========================================================
-           3. МОДУЛНО ПРИЛОЖЕНИЕ (App)
-           ========================================================= */
-        const App = (() => {
-            const STORAGE_KEY = 'koi_da_znae_custom_themes_v2';
-            const HISTORY_KEY = 'koi_da_znae_history_v1';
-            const LETTERS = ['А', 'Б', 'В', 'Г'];
-
-            let customThemes = loadCustomThemes();
-            let allThemes = [...BUILTIN_THEMES, ...customThemes];
-            let soundEnabled = true;
-            let audioCtx = null;
-
-            /* --- FIREBASE ИНИЦИАЛИЗАЦИЯ --- */
-            const firebaseConfig = {
-                apiKey: "AIzaSyC_Pzq8wEMxjpXXUj88BK4M2RbjIbKkCpA",
-                authDomain: "koi-da-znae.firebaseapp.com",
-                databaseURL: "https://koi-da-znae-default-rtdb.europe-west1.firebasedatabase.app",
-                projectId: "koi-da-znae",
-                storageBucket: "koi-da-znae.firebasestorage.app",
-                messagingSenderId: "1036545360658",
-                appId: "1:1036545360658:web:8733e62f9c677c026569cb"
-            };
-            let db = null;
-            let roomRef = null;
-            let isApplyingRemote = false;
-
-            try {
-                if (typeof firebase !== 'undefined') {
-                    firebase.initializeApp(firebaseConfig);
-                    db = firebase.database();
-                }
-            } catch (e) {
-                console.warn('Firebase init error:', e);
-            }
-
-            const timers = { board: null, question: null, final: null };
-            let timerPaused = false;
-            let confettiAnim = null;
-            let confettiParticles = [];
-
-            const state = {
-                themeId: 'combined',
-                scoreUnit: '€',
-                vsBot: false,
-                botAccuracy: 0.7,
-                isAdmin: false,
-                roomCode: null,
-                teams: [
-                    { name: 'Отбор 1', captains: 'Капитан 1', score: 0 },
-                    { name: 'Отбор 2', captains: 'Капитан 2', score: 0 }
-                ],
-                jokers: [
-                    { fifty: true, swap: true },
-                    { fifty: true, swap: true }
-                ],
-                usedQuestionIds: [],
-                activeTeam: 0,
-                round: 1,
-                boardCategories: [],
-                playedCategories: [],
-                currentCategory: null,
-                currentQuestion: null,
-                selectedOption: null,
-                answerChecked: false,
-                finalQuestion: null,
-                finalBets: [0, 0],
-                finalPicks: [null, null],
-                finalChecked: false
-            };
-
-            const $ = (id) => document.getElementById(id);
-
-            /* --- ЗВУК --- */
-            function playTone(freq, dur, type = 'sine', delay = 0, vol = 0.14) {
-                if (!soundEnabled) return;
-                try {
-                    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-                    if (audioCtx.state === 'suspended') audioCtx.resume();
-                    const osc = audioCtx.createOscillator();
-                    const gain = audioCtx.createGain();
-                    osc.type = type;
-                    osc.frequency.setValueAtTime(freq, audioCtx.currentTime + delay);
-                    gain.gain.setValueAtTime(vol, audioCtx.currentTime + delay);
-                    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + delay + dur);
-                    osc.connect(gain);
-                    gain.connect(audioCtx.destination);
-                    osc.start(audioCtx.currentTime + delay);
-                    osc.stop(audioCtx.currentTime + delay + dur);
-                } catch (_) {}
-            }
-
-            const SFX = {
-                click: () => playTone(520, 0.08, 'triangle', 0, 0.1),
-                select: () => playTone(660, 0.1, 'sine', 0, 0.12),
-                round: () => { playTone(440, 0.12); playTone(660, 0.22, 'triangle', 0.1); },
-                correct: () => { playTone(523, 0.14, 'triangle', 0); playTone(659, 0.14, 'triangle', 0.1); playTone(784, 0.28, 'triangle', 0.2); },
-                wrong: () => { playTone(240, 0.22, 'sawtooth', 0, 0.12); playTone(180, 0.35, 'sawtooth', 0.18, 0.12); },
-                fanfare: () => [523, 659, 784, 1046].forEach((n, i) => playTone(n, 0.28, 'triangle', i * 0.12, 0.16))
-            };
-
-            function showToast(msg) {
-                const el = $('toast');
-                el.textContent = msg;
-                el.classList.remove('opacity-0', 'translate-y-24');
-                el.classList.add('opacity-100', 'translate-y-0');
-                setTimeout(() => {
-                    el.classList.add('opacity-0', 'translate-y-24');
-                    el.classList.remove('opacity-100', 'translate-y-0');
-                }, 2400);
-            }
-
-            /* --- ТАЙМЕРИ --- */
-            function stopTimers() {
-                clearInterval(timers.board);
-                clearInterval(timers.question);
-                clearInterval(timers.final);
-                timers.board = timers.question = timers.final = null;
-            }
-
-            function startBoardTimer() {
-                stopTimers();
-                timerPaused = false;
-                let left = 30;
-                const el = $('board-timer');
-                if (!el) return;
-                el.textContent = `⏱ ${left}с за избор`;
-                timers.board = setInterval(() => {
-                    if (timerPaused) return;
-                    left--;
-                    el.textContent = `⏱ ${Math.max(0, left)}с за избор`;
-                    if (left <= 0) {
-                        stopTimers();
-                        showToast('Времето за избор изтече!');
-                    }
-                }, 1000);
-            }
-
-            function startQuestionTimer() {
-                stopTimers();
-                timerPaused = false;
-                const total = 60;
-                let left = total;
-                const el = $('q-timer');
-                const bar = $('q-timer-bar');
-                el.textContent = `⏱ ${left}с`;
-                bar.style.width = '100%';
-                bar.className = 'h-full bg-cyan-400 transition-all duration-1000';
-                timers.question = setInterval(() => {
-                    if (timerPaused) return;
-                    left--;
-                    el.textContent = `⏱ ${Math.max(0, left)}с`;
-                    const pct = Math.max(0, (left / total) * 100);
-                    bar.style.width = `${pct}%`;
-                    if (pct <= 25) bar.className = 'h-full bg-red-500 transition-all duration-1000';
-                    else if (pct <= 55) bar.className = 'h-full bg-yellow-400 transition-all duration-1000';
-                    if (left <= 0) {
-                        stopTimers();
-                        SFX.wrong();
-                        showToast('Времето за отговор изтече!');
-                    }
-                }, 1000);
-            }
-
-            function startFinalTimer() {
-                stopTimers();
-                timerPaused = false;
-                const total = 20;
-                let left = total;
-                const el = $('final-timer');
-                const bar = $('final-timer-bar');
-                el.classList.remove('hidden', 'border-red-500', 'text-red-400');
-                el.classList.add('border-yellow-400', 'text-yellow-300');
-                el.textContent = `⏱ ${left}с`;
-                bar.style.width = '100%';
-                bar.className = 'h-full bg-yellow-400 transition-all duration-1000';
-                timers.final = setInterval(() => {
-                    if (timerPaused) return;
-                    left--;
-                    el.textContent = `⏱ ${Math.max(0, left)}с`;
-                    bar.style.width = `${Math.max(0, (left / total) * 100)}%`;
-                    if (left <= 5 && left > 0) {
-                        bar.className = 'h-full bg-red-500 transition-all duration-1000';
-                        el.classList.remove('border-yellow-400', 'text-yellow-300');
-                        el.classList.add('border-red-500', 'text-red-400');
-                        playTone(880, 0.08, 'sine', 0, 0.08);
-                    }
-                    if (left <= 0) {
-                        stopTimers();
-                        SFX.wrong();
-                        showToast('Времето от 20 секунди за финалния въпрос изтече!');
-                    }
-                }, 1000);
-            }
-
-            function toggleTimerPause() {
-                timerPaused = !timerPaused;
-                showToast(timerPaused ? '⏸ Таймерът е на пауза' : '▶ Таймерът продължава');
-            }
-
-            /* --- ТЕМИ И РАЗБЪРКВАНЕ --- */
-            function loadCustomThemes() {
-                try {
-                    const raw = localStorage.getItem(STORAGE_KEY);
-                    return raw ? JSON.parse(raw) : [];
-                } catch (_) {
-                    return [];
-                }
-            }
-
-            function saveCustomThemes() {
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(customThemes));
-                allThemes = [...BUILTIN_THEMES, ...customThemes];
-            }
-
-            function populateThemeSelect() {
-                const sel = $('theme-select');
-                sel.innerHTML = `<option value="combined">🎲 Комбинирана игра (всички теми)</option>`;
-                allThemes.forEach(t => {
-                    sel.innerHTML += `<option value="${t.id}">${t.icon || '📘'} ${t.name}</option>`;
-                });
-                sel.value = state.themeId;
-            }
-
-            function getActiveTheme() {
-                return allThemes.find(t => t.id === state.themeId) || allThemes[0];
-            }
-
-            function shuffleArray(arr) {
-                const copy = [...arr];
-                for (let i = copy.length - 1; i > 0; i--) {
-                    const j = Math.floor(Math.random() * (i + 1));
-                    [copy[i], copy[j]] = [copy[j], copy[i]];
-                }
-                return copy;
-            }
-
-            function shuffleQuestion(q) {
-                const indexed = q.options.map((text, i) => ({ text, isCorrect: i === q.correct }));
-                const shuffled = shuffleArray(indexed);
-                return {
-                    ...q,
-                    options: shuffled.map(x => x.text),
-                    correct: shuffled.findIndex(x => x.isCorrect)
-                };
-            }
-
-            function buildBoardCategories() {
-                if (state.themeId === 'combined') {
-                    const pool = [];
-                    allThemes.forEach(t => {
-                        t.categories
-                            .filter(c => c.id !== 'final')
-                            .forEach(c => {
-                                const qs = t.questions.filter(q => q.categoryId === c.id);
-                                if (qs.length > 0) {
-                                    pool.push({
-                                        id: `${t.id}_${c.id}`,
-                                        name: c.name,
-                                        icon: c.icon,
-                                        themeName: t.name,
-                                        questions: qs
-                                    });
-                                }
-                            });
-                    });
-                    return shuffleArray(pool).slice(0, 12);
-                }
-
-                const theme = getActiveTheme();
-                return theme.categories
-                    .filter(c => c.id !== 'final')
-                    .slice(0, 12)
-                    .map(c => ({
-                        ...c,
-                        questions: theme.questions.filter(q => q.categoryId === c.id)
-                    }));
-            }
-
-            /* --- НАВИГАЦИЯ --- */
-            function showScreen(id) {
-                document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-                $(id).classList.add('active');
-                const showScore = ['screen-board', 'screen-question', 'screen-final'].includes(id);
-                $('shared-scoreboard').classList.toggle('hidden', !showScore);
-                $('shared-scoreboard').classList.toggle('grid', showScore);
-                $('btn-home').classList.toggle('hidden', id === 'screen-setup');
-            }
-
-            function goToHome() {
-                SFX.click();
-                stopTimers();
-                stopConfetti();
-                showScreen('screen-setup');
-            }
-
-            function openEditor() {
-                SFX.click();
-                stopTimers();
-                showScreen('screen-editor');
-            }
-
-            /* --- РЕЗУЛТАТ И СТАРТ --- */
-            function getRoundValue() {
-                return state.round === 1 ? 100 : 200;
-            }
-
-            function updateScoreboard() {
-                [0, 1].forEach(i => {
-                    const idx = i + 1;
-                    $(`display-team${idx}-name`).textContent = state.teams[i].name;
-                    $(`display-team${idx}-captains`).textContent = state.teams[i].captains;
-                    $(`display-team${idx}-score`).textContent = `${state.teams[i].score} ${state.scoreUnit}`;
-                    const active = state.activeTeam === i;
-                    $(`turn-badge-${idx}`).classList.toggle('hidden', !active);
-                    $(`panel-team-${idx}`).classList.toggle(i === 0 ? 'border-cyan-400/80' : 'border-pink-500/80', active);
-                    $(`panel-team-${idx}`).classList.toggle('border-white/15', !active);
-                });
-                $('display-round-name').textContent = `Кръг ${state.round}`;
-                $('display-round-value').textContent = `${getRoundValue()} ${state.scoreUnit}`;
-                $('btn-switch-round').textContent = state.round === 1
-                    ? `🔄 Към Кръг 2 (200 ${state.scoreUnit})`
-                    : `🔄 Към Кръг 1 (100 ${state.scoreUnit})`;
-            }
-
-            /* --- СИНХРОНИЗАЦИЯ С FIREBASE --- */
-            function syncRoom(extra = {}) {
-                if (!roomRef || isApplyingRemote) return;
-                try {
-                    roomRef.update({
-                        themeId: state.themeId,
-                        scoreUnit: state.scoreUnit,
-                        teams: state.teams,
-                        activeTeam: state.activeTeam,
-                        round: state.round,
-                        playedCategories: state.playedCategories,
-                        updatedAt: Date.now(),
-                        ...extra
-                    });
-                } catch (_) {}
-            }
-
-            function listenToRoom(code) {
-                if (!db) return;
-                if (roomRef) roomRef.off();
-                roomRef = db.ref(`rooms/${code}`);
-                roomRef.on('value', (snap) => {
-                    const data = snap.val();
-                    if (!data) return;
-                    isApplyingRemote = true;
-                    try {
-                        if (data.teams) {
-                            state.teams = data.teams;
-                            const t1Input = $('input-team1-name');
-                            const t2Input = $('input-team2-name');
-                            if (t1Input && data.teams[0]?.name) t1Input.value = data.teams[0].name;
-                            if (t2Input && data.teams[1]?.name) t2Input.value = data.teams[1].name;
-                        }
-                        if (typeof data.activeTeam === 'number') state.activeTeam = data.activeTeam;
-                        if (typeof data.round === 'number') state.round = data.round;
-                        if (data.scoreUnit) state.scoreUnit = data.scoreUnit;
-                        if (Array.isArray(data.playedCategories)) state.playedCategories = data.playedCategories;
-                        if (data.themeId && data.themeId !== state.themeId) {
-                            state.themeId = data.themeId;
-                            const sel = $('theme-select');
-                            if (sel) sel.value = state.themeId;
-                        }
-                        if (data.boardCategories && Array.isArray(data.boardCategories)) {
-                            state.boardCategories = data.boardCategories;
-                        }
-                        updateScoreboard();
-                        if ($('screen-board').classList.contains('active')) {
-                            renderBoard();
-                        }
-                        if (data.screen && data.screen !== 'setup') {
-                            if (data.screen === 'board' && !$('screen-board').classList.contains('active')) {
-                                renderBoard();
-                                showScreen('screen-board');
-                            }
-                        }
-                    } finally {
-                        isApplyingRemote = false;
-                    }
-                });
-            }
-
-            function initMatch({ vsBot, team1Name, team1Cap, team2Name, team2Cap, firstTurn }) {
-                SFX.round();
-                state.vsBot = vsBot;
-                state.botAccuracy = parseFloat($('bot-difficulty')?.value || '0.7');
-                state.themeId = $('theme-select').value;
-                state.teams[0] = { name: team1Name, captains: team1Cap, score: 0 };
-                state.teams[1] = { name: team2Name, captains: team2Cap, score: 0 };
-                state.jokers = [{ fifty: true, swap: true }, { fifty: true, swap: true }];
-                state.usedQuestionIds = [];
-                state.activeTeam = firstTurn;
-                state.round = 1;
-                state.playedCategories = [];
-                state.boardCategories = buildBoardCategories();
-                updateScoreboard();
-                renderBoard();
-                showScreen('screen-board');
-                startBoardTimer();
-                if (!vsBot && roomRef) {
-                    syncRoom({ screen: 'board', boardCategories: state.boardCategories });
-                }
-            }
-
-            function startBotGame() {
-                initMatch({
-                    vsBot: true,
-                    team1Name: 'Вие (Играч)',
-                    team1Cap: 'Тренировка',
-                    team2Name: 'БОТ',
-                    team2Cap: 'Компютър',
-                    firstTurn: 0
-                });
-            }
-
-            function startGame() {
-                initMatch({
-                    vsBot: false,
-                    team1Name: $('input-team1-name').value.trim() || 'Отбор 1',
-                    team1Cap: $('input-team1-captains').value.trim() || 'Капитан 1',
-                    team2Name: $('input-team2-name').value.trim() || 'Отбор 2',
-                    team2Cap: $('input-team2-captains').value.trim() || 'Капитан 2',
-                    firstTurn: Math.random() < 0.5 ? 0 : 1
-                });
-            }
-
-            /* --- ТАБЛО И ВЪПРОСИ --- */
-            function renderBoard() {
-                const grid = $('categories-grid');
-                grid.innerHTML = '';
-                state.boardCategories.forEach(cat => {
-                    const played = state.playedCategories.includes(cat.id);
-                    const card = document.createElement('div');
-                    card.className = `category-card rounded-2xl p-3 flex flex-col items-center justify-center text-center cursor-pointer ${played ? 'played' : ''}`;
-                    card.innerHTML = `
-                        <div class="text-2xl sm:text-3xl mb-1">${cat.icon || '❓'}</div>
-                        <div class="text-xs sm:text-sm font-extrabold leading-tight">${cat.name}</div>
-                        <div class="mt-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-black ${played ? 'bg-white/10 text-gray-300' : 'bg-yellow-400/20 text-yellow-300'}">${played ? 'Изиграна' : `${getRoundValue()} ${state.scoreUnit}`}</div>
-                    `;
-                    if (!played) card.onclick = () => openQuestion(cat);
-                    grid.appendChild(card);
-                });
-            }
-
-            function openQuestion(cat) {
-                if (!cat.questions || cat.questions.length === 0) {
-                    showToast('Няма въпроси в тази категория!');
-                    return;
-                }
-                SFX.click();
-                let pool = cat.questions.filter(q => !state.usedQuestionIds.includes(`${cat.id}_${q.id}`));
-                if (pool.length === 0) pool = cat.questions;
-                const rawQ = pool[Math.floor(Math.random() * pool.length)];
-                state.usedQuestionIds.push(`${cat.id}_${rawQ.id}`);
-                const q = shuffleQuestion(rawQ);
-
-                state.currentCategory = cat;
-                state.currentQuestion = q;
-                state.selectedOption = null;
-                state.answerChecked = false;
-
-                $('btn-joker-5050').disabled = !state.jokers[state.activeTeam].fifty;
-                $('btn-joker-swap').disabled = !state.jokers[state.activeTeam].swap;
-
-                $('q-category-badge').textContent = `${cat.icon || '❓'} ${cat.name}`;
-                $('q-value-badge').textContent = `${getRoundValue()} ${state.scoreUnit}`;
-                $('q-text').textContent = q.question;
-
-                const box = $('q-options');
-                box.innerHTML = '';
-                q.options.forEach((optText, i) => {
-                    const btn = document.createElement('button');
-                    btn.className = 'option-btn w-full p-3 sm:p-4 rounded-2xl bg-white/10 border-2 border-white/25 text-left font-bold text-base sm:text-xl flex items-center gap-3 hover:border-cyan-400 transition';
-                    btn.innerHTML = `<span class="w-9 h-9 rounded-full bg-cyan-500/20 border-2 border-cyan-400 text-cyan-300 flex items-center justify-center font-black shrink-0">${LETTERS[i]}</span><span>${optText}</span>`;
-                    btn.onclick = () => selectOption(i);
-                    box.appendChild(btn);
-                });
-
-                $('q-explanation').classList.add('hidden');
-                $('btn-check-answer').disabled = true;
-                $('btn-check-answer').classList.remove('hidden');
-                $('btn-back-board').classList.add('hidden');
-
-                showScreen('screen-question');
-                startQuestionTimer();
-
-                if (state.vsBot && state.activeTeam === 1) {
-                    setTimeout(() => {
-                        if (!state.answerChecked && $('screen-question').classList.contains('active')) {
-                            const botCorrect = Math.random() < state.botAccuracy;
-                            const wrongIdx = q.options.map((_, i) => i).filter(i => i !== q.correct);
-                            const pick = botCorrect ? q.correct : wrongIdx[Math.floor(Math.random() * wrongIdx.length)];
-                            selectOption(pick);
-                            setTimeout(() => checkAnswer(), 650);
-                        }
-                    }, 1200);
-                }
-            }
-
-            function selectOption(idx) {
-                if (state.answerChecked) return;
-                SFX.select();
-                state.selectedOption = idx;
-                document.querySelectorAll('#q-options .option-btn').forEach((btn, i) => {
-                    btn.classList.toggle('selected', i === idx);
-                });
-                $('btn-check-answer').disabled = false;
-            }
-
-            function useJoker5050() {
-                if (state.answerChecked || !state.jokers[state.activeTeam].fifty || !state.currentQuestion) return;
-                state.jokers[state.activeTeam].fifty = false;
-                $('btn-joker-5050').disabled = true;
-                const wrong = state.currentQuestion.options
-                    .map((_, i) => i)
-                    .filter(i => i !== state.currentQuestion.correct);
-                if (wrong.length > 0) {
-                    const hideIdx = wrong[Math.floor(Math.random() * wrong.length)];
-                    const btns = document.querySelectorAll('#q-options .option-btn');
-                    if (btns[hideIdx]) {
-                        btns[hideIdx].disabled = true;
-                        btns[hideIdx].style.opacity = '0.2';
-                    }
-                }
-                SFX.select();
-                showToast('Жокер 50/50 активиран!');
-            }
-
-            function useJokerSwap() {
-                if (state.answerChecked || !state.jokers[state.activeTeam].swap || !state.currentCategory) return;
-                state.jokers[state.activeTeam].swap = false;
-                SFX.round();
-                showToast('Въпросът е сменен!');
-                openQuestion(state.currentCategory);
-            }
-
-            function checkAnswer() {
-                if (state.answerChecked || state.selectedOption === null) return;
-                stopTimers();
-                state.answerChecked = true;
-                const q = state.currentQuestion;
-                const ok = state.selectedOption === q.correct;
-
-                document.querySelectorAll('#q-options .option-btn').forEach((btn, i) => {
-                    btn.disabled = true;
-                    btn.classList.remove('selected');
-                    if (i === q.correct) btn.classList.add('correct');
-                    else if (i === state.selectedOption && !ok) btn.classList.add('wrong');
-                });
-
-                if (ok) {
-                    SFX.correct();
-                    state.teams[state.activeTeam].score += getRoundValue();
-                    showToast(`Браво, ${state.teams[state.activeTeam].name}! +${getRoundValue()} ${state.scoreUnit}`);
-                } else {
-                    SFX.wrong();
-                    showToast('Грешен отговор!');
-                }
-
-                state.playedCategories.push(state.currentCategory.id);
-                $('q-explanation-text').textContent = q.explanation || '';
-                $('q-explanation').classList.remove('hidden');
-                $('btn-check-answer').classList.add('hidden');
-                $('btn-back-board').classList.remove('hidden');
-                updateScoreboard();
-                syncRoom();
-            }
-
-            function backToBoard(switchTurn) {
-                SFX.click();
-                if (switchTurn && state.answerChecked) {
-                    state.activeTeam = state.activeTeam === 0 ? 1 : 0;
-                }
-                updateScoreboard();
-                renderBoard();
-                showScreen('screen-board');
-                startBoardTimer();
-
-                if (state.vsBot && state.activeTeam === 1) {
-                    const available = state.boardCategories.filter(c => !state.playedCategories.includes(c.id));
-                    if (available.length > 0) {
-                        showToast('🤖 БОТ избира категория...');
-                        setTimeout(() => {
-                            if ($('screen-board').classList.contains('active') && state.activeTeam === 1) {
-                                openQuestion(available[Math.floor(Math.random() * available.length)]);
-                            }
-                        }, 1400);
-                    }
-                }
-            }
-
-            /* --- ФИНАЛЕН РУНД --- */
-            function openFinalRound() {
-                SFX.round();
-                stopTimers();
-                stopConfetti();
-                state.finalChecked = false;
-                state.finalPicks = [null, null];
-
-                [0, 1].forEach(i => {
-                    const idx = i + 1;
-                    $(`final-bet-team${idx}-name`).textContent = state.teams[i].name;
-                    $(`final-bet-team${idx}-score`).textContent = `${state.teams[i].score} ${state.scoreUnit}`;
-                    const maxBet = Math.max(0, state.teams[i].score);
-                    $(`input-bet-${idx}`).value = maxBet;
-                    $(`input-bet-${idx}`).max = maxBet;
-                });
-
-                $('final-bets-phase').classList.remove('hidden');
-                $('final-question-phase').classList.add('hidden');
-                $('winner-banner').classList.add('hidden');
-                $('final-explanation').classList.add('hidden');
-                $('final-timer').classList.add('hidden');
-                showScreen('screen-final');
-            }
-
-            function showFinalQuestion() {
-                SFX.click();
-                const b1 = Math.max(0, Math.min(state.teams[0].score, parseInt($('input-bet-1').value, 10) || 0));
-                const b2 = Math.max(0, Math.min(state.teams[1].score, parseInt($('input-bet-2').value, 10) || 0));
-                state.finalBets = [b1, b2];
-
-                let pool = [];
-                if (state.themeId === 'combined') {
-                    allThemes.forEach(t => pool.push(...t.questions.filter(q => q.categoryId === 'final')));
-                } else {
-                    pool = getActiveTheme().questions.filter(q => q.categoryId === 'final');
-                }
-                if (pool.length === 0) pool = getActiveTheme().questions;
-
-                const q = shuffleQuestion(pool[Math.floor(Math.random() * pool.length)]);
-                state.finalQuestion = q;
-                state.finalPicks = [null, null];
-
-                $('final-q-text').textContent = q.question;
-                $('final-q-options').innerHTML = q.options.map((txt, i) => `
-                    <div class="option-btn p-2.5 sm:p-3 rounded-2xl bg-white/5 border-2 border-white/20 flex items-center gap-3 font-bold text-sm sm:text-base">
-                        <span class="w-8 h-8 rounded-full bg-pink-500/20 border border-pink-400 text-pink-300 flex items-center justify-center font-black shrink-0">${LETTERS[i]}</span>
-                        <span>${txt}</span>
-                    </div>
-                `).join('');
-
-                $('picker-team1-label').textContent = `${state.teams[0].name} (залог: ${b1} ${state.scoreUnit})`;
-                $('picker-team2-label').textContent = `${state.teams[1].name} (залог: ${b2} ${state.scoreUnit})`;
-
-                [0, 1].forEach(t => {
-                    const container = $(t === 0 ? 'picker-team1-btns' : 'picker-team2-btns');
-                    container.innerHTML = '';
-                    q.options.forEach((_, i) => {
-                        const chip = document.createElement('button');
-                        chip.className = 'pick-chip flex-1 py-2 rounded-xl bg-black/40 border border-white/25 font-black text-sm hover:border-yellow-400';
-                        chip.textContent = LETTERS[i];
-                        chip.onclick = () => {
-                            if (state.finalChecked) return;
-                            SFX.select();
-                            state.finalPicks[t] = i;
-                            container.querySelectorAll('.pick-chip').forEach((c, idx) => c.classList.toggle('active', idx === i));
-                            $('btn-check-final').disabled = (state.finalPicks[0] === null || state.finalPicks[1] === null);
-                        };
-                        container.appendChild(chip);
-                    });
-                });
-
-                $('btn-check-final').disabled = true;
-                $('btn-check-final').classList.remove('hidden');
-                $('final-bets-phase').classList.add('hidden');
-                $('final-question-phase').classList.remove('hidden');
-                startFinalTimer();
-
-                if (state.vsBot) {
-                    const botCorrect = Math.random() < state.botAccuracy;
-                    const wrongIdx = q.options.map((_, i) => i).filter(i => i !== q.correct);
-                    const botPick = botCorrect ? q.correct : wrongIdx[Math.floor(Math.random() * wrongIdx.length)];
-                    state.finalPicks[1] = botPick;
-                    $('picker-team2-btns').querySelectorAll('.pick-chip').forEach((c, idx) => c.classList.toggle('active', idx === botPick));
-                }
-            }
-
-            function checkFinalAnswer() {
-                if (state.finalChecked) return;
-                stopTimers();
-                state.finalChecked = true;
-                const q = state.finalQuestion;
-
-                document.querySelectorAll('#final-q-options .option-btn').forEach((btn, i) => {
-                    if (i === q.correct) btn.classList.add('correct');
-                });
-
-                [0, 1].forEach(t => {
-                    state.teams[t].score += (state.finalPicks[t] === q.correct ? state.finalBets[t] : -state.finalBets[t]);
-                });
-
-                $('final-explanation-text').textContent = q.explanation || '';
-                $('final-explanation').classList.remove('hidden');
-                $('btn-check-final').classList.add('hidden');
-                updateScoreboard();
-
-                const [s1, s2] = [state.teams[0].score, state.teams[1].score];
-                const title = $('winner-title');
-                const sub = $('winner-subtitle');
-                if (s1 > s2) {
-                    title.textContent = `🎉 ПОБЕДИТЕЛ: ${state.teams[0].name}!`;
-                    sub.textContent = `${s1} ${state.scoreUnit} срещу ${s2} ${state.scoreUnit}`;
-                } else if (s2 > s1) {
-                    title.textContent = `🎉 ПОБЕДИТЕЛ: ${state.teams[1].name}!`;
-                    sub.textContent = `${s2} ${state.scoreUnit} срещу ${s1} ${state.scoreUnit}`;
-                } else {
-                    title.textContent = '🤝 РАВЕНСТВО!';
-                    sub.textContent = `И двата отбора завършват с ${s1} ${state.scoreUnit}!`;
-                }
-
-                $('winner-banner').classList.remove('hidden');
-                saveMatchHistory(s1, s2);
-                SFX.fanfare();
-                startConfetti();
-            }
-
-            function saveMatchHistory(s1, s2) {
-                try {
-                    const list = JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]');
-                    const themeName = state.themeId === 'combined' ? 'Комбинирана игра' : getActiveTheme().name;
-                    list.unshift({
-                        date: new Date().toLocaleString('bg-BG'),
-                        theme: themeName,
-                        t1: state.teams[0].name,
-                        s1,
-                        t2: state.teams[1].name,
-                        s2,
-                        unit: state.scoreUnit
-                    });
-                    localStorage.setItem(HISTORY_KEY, JSON.stringify(list.slice(0, 10)));
-                } catch (_) {}
-            }
-
-            function openHistoryModal() {
-                SFX.click();
-                const m = $('history-modal');
-                const box = $('history-list');
-                const list = JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]');
-                box.innerHTML = list.length === 0
-                    ? '<p class="text-center text-gray-400 py-6">Все още няма изиграни игри.</p>'
-                    : list.map(h => `
-                        <div class="rounded-xl bg-black/35 border border-white/15 p-3 flex flex-wrap justify-between items-center gap-2">
-                            <div>
-                                <div class="font-bold text-yellow-300 text-xs">${h.date} • ${h.theme}</div>
-                                <div class="font-extrabold text-white">${h.t1} <span class="text-cyan-300">${h.s1} ${h.unit}</span> : <span class="text-pink-400">${h.s2} ${h.unit}</span> ${h.t2}</div>
-                            </div>
-                        </div>
-                    `).join('');
-                m.classList.remove('hidden');
-                m.classList.add('flex');
-            }
-
-            function closeHistoryModal() {
-                const m = $('history-modal');
-                m.classList.add('hidden');
-                m.classList.remove('flex');
-            }
-
-            function toggleBetVisibility(idx) {
-                const inp = $(`input-bet-${idx}`);
-                inp.type = inp.type === 'password' ? 'number' : 'password';
-            }
-
-            /* --- ИМПОРТ / ЕКСПОРТ --- */
-            function importThemeJSON(event) {
-                const file = event.target.files[0];
-                if (!file) return;
-                const reader = new FileReader();
-                reader.onload = (e) => {
-                    try {
-                        const parsed = JSON.parse(e.target.result);
-                        const theme = parsed.theme || parsed;
-                        if (!theme.name || !Array.isArray(theme.categories) || !Array.isArray(theme.questions)) {
-                            showToast('Невалидна структура на JSON файла!');
-                            return;
-                        }
-                        theme.id = theme.id || `custom_${Date.now()}`;
-                        customThemes = customThemes.filter(t => t.id !== theme.id);
-                        customThemes.push(theme);
-                        saveCustomThemes();
-                        state.themeId = theme.id;
-                        populateThemeSelect();
-                        showToast(`Темата „${theme.name}“ е заредена успешно!`);
-                    } catch (_) {
-                        showToast('Грешка при четене на JSON файла (проверете UTF-8 кодировката)!');
-                    }
-                };
-                reader.readAsText(file, 'UTF-8');
-            }
-
-            function exportCurrentThemeJSON() {
-                const theme = state.themeId === 'combined' ? BUILTIN_THEMES[0] : getActiveTheme();
-                const blob = new Blob([JSON.stringify({ theme }, null, 2)], { type: 'application/json;charset=utf-8' });
-                const url = URL.createObjectURL(blob);
-                const a = document.createElement('a');
-                a.href = url;
-                a.download = `koi_da_znae_${theme.id}.json`;
-                a.click();
-                URL.revokeObjectURL(url);
-                showToast('Файлът е изтеглен!');
-            }
-
-            /* --- КОНФЕТИ --- */
-            const canvas = $('confetti-canvas');
-            const ctx = canvas.getContext('2d');
-
-            function resizeCanvas() {
-                canvas.width = window.innerWidth;
-                canvas.height = window.innerHeight;
-            }
-
-            function startConfetti() {
-                confettiParticles = Array.from({ length: 120 }, () => ({
-                    x: Math.random() * canvas.width,
-                    y: Math.random() * -canvas.height,
-                    w: Math.random() * 10 + 5,
-                    h: Math.random() * 6 + 4,
-                    color: ['#ffd700', '#00e5ff', '#ff2a85', '#00e676', '#fff'][Math.floor(Math.random() * 5)],
-                    sy: Math.random() * 3.5 + 2,
-                    sx: Math.random() * 2 - 1,
-                    a: Math.random() * 360
-                }));
-                if (confettiAnim) cancelAnimationFrame(confettiAnim);
-                (function draw() {
-                    ctx.clearRect(0, 0, canvas.width, canvas.height);
-                    confettiParticles.forEach(p => {
-                        p.y += p.sy;
-                        p.x += p.sx;
-                        p.a += 4;
-                        if (p.y > canvas.height) p.y = -12;
-                        ctx.save();
-                        ctx.translate(p.x, p.y);
-                        ctx.rotate((p.a * Math.PI) / 180);
-                        ctx.fillStyle = p.color;
-                        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
-                        ctx.restore();
-                    });
-                    confettiAnim = requestAnimationFrame(draw);
-                })();
-            }
-
-            function stopConfetti() {
-                if (confettiAnim) cancelAnimationFrame(confettiAnim);
-                confettiAnim = null;
-                ctx.clearRect(0, 0, canvas.width, canvas.height);
-            }
-
-            /* --- ПУБЛИЧНО API --- */
-            return {
-                init() {
-                    window.addEventListener('resize', resizeCanvas);
-                    resizeCanvas();
-                    populateThemeSelect();
-                    document.addEventListener('keydown', (e) => {
-                        if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
-                        const onQuestion = $('screen-question').classList.contains('active');
-                        if (e.code === 'Space' && (onQuestion || $('screen-final').classList.contains('active'))) {
-                            e.preventDefault();
-                            toggleTimerPause();
-                        } else if (onQuestion && ['1', '2', '3', '4'].includes(e.key)) {
-                            const idx = parseInt(e.key, 10) - 1;
-                            const btns = document.querySelectorAll('#q-options .option-btn');
-                            if (btns[idx] && !btns[idx].disabled) btns[idx].click();
-                        } else if (onQuestion && e.key === 'Enter') {
-                            if (!state.answerChecked && !$('btn-check-answer').disabled) checkAnswer();
-                            else if (state.answerChecked) backToBoard(true);
-                        }
-                    });
-                },
-                goToHome,
-                openEditor,
-                openHistoryModal,
-                closeHistoryModal,
-                toggleTimerPause,
-                toggleBetVisibility,
-                useJoker5050,
-                useJokerSwap,
-                toggleSound() {
-                    soundEnabled = !soundEnabled;
-                    $('btn-sound').textContent = soundEnabled ? '🔊 Звук: ВКЛ' : '🔇 Звук: ИЗКЛ';
-                    if (soundEnabled) SFX.click();
-                },
-                toggleScoreUnit() {
-                    SFX.click();
-                    state.scoreUnit = state.scoreUnit === '€' ? 'т.' : '€';
-                    $('btn-unit').textContent = state.scoreUnit === '€' ? '💶 Евро (€)' : '🏅 Точки (т.)';
-                    updateScoreboard();
-                    renderBoard();
-                },
-                toggleTeamSetup() {
-                    SFX.click();
-                    const panel = $('team-setup-panel');
-                    panel.classList.toggle('hidden');
-                    panel.classList.toggle('flex');
-                },
-                openLoginModal() {
-                    SFX.click();
-                    const m = $('login-modal');
-                    m.classList.remove('hidden');
-                    m.classList.add('flex');
-                    $('admin-password-input').value = '';
-                    setTimeout(() => $('admin-password-input').focus(), 50);
-                },
-                closeLoginModal() {
-                    const m = $('login-modal');
-                    m.classList.add('hidden');
-                    m.classList.remove('flex');
-                },
-                submitLogin() {
-                    const pass = $('admin-password-input').value;
-                    if (pass === 'admin123') {
-                        state.isAdmin = true;
-                        document.body.classList.add('is-admin');
-                        this.closeLoginModal();
-                        SFX.correct();
-                        showToast('Влязохте като администратор!');
-                    } else {
-                        SFX.wrong();
-                        showToast('Грешна парола!');
-                    }
-                },
-                logoutAdmin() {
-                    state.isAdmin = false;
-                    document.body.classList.remove('is-admin');
-                    SFX.click();
-                    showToast('Излязохте от администраторски режим.');
-                },
-                createRoom() {
-                    SFX.round();
-                    const code = String(Math.floor(1000 + Math.random() * 9000));
-                    state.roomCode = code;
-                    $('host-room-code').textContent = code;
-                    const badge = $('room-badge');
-                    badge.textContent = `📡 Стая: ${code}`;
-                    badge.classList.remove('hidden');
-                    if (db) {
-                        listenToRoom(code);
-                        syncRoom({ screen: 'setup', createdAt: Date.now() });
-                        showToast(`Онлайн стая ${code} е създадена във Firebase!`);
-                    } else {
-                        showToast(`Създадена е локална стая ${code}`);
-                    }
-                },
-                joinRoom(teamIdx) {
-                    const code = $('join-room-code').value.trim();
-                    const name = $('join-team-name').value.trim();
-                    if (!/^\d{4}$/.test(code)) {
-                        SFX.wrong();
-                        showToast('Въведете валиден 4-цифрен код на стая!');
-                        return;
-                    }
-                    state.roomCode = code;
-                    if (name) {
-                        state.teams[teamIdx].name = name;
-                        $(teamIdx === 0 ? 'input-team1-name' : 'input-team2-name').value = name;
-                    }
-                    const badge = $('room-badge');
-                    badge.textContent = `📡 Стая: ${code}`;
-                    badge.classList.remove('hidden');
-                    if (db) {
-                        listenToRoom(code);
-                        roomRef.child(`teams/${teamIdx}/name`).set(state.teams[teamIdx].name);
-                        showToast(`Свързани сте на живо към стая ${code}!`);
-                    } else {
-                        showToast(`Присъединихте се към стая ${code} като Отбор ${teamIdx + 1}!`);
-                    }
-                    SFX.correct();
-                },
-                setActiveTeam(i) {
-                    SFX.click();
-                    state.activeTeam = i;
-                    updateScoreboard();
-                    syncRoom();
-                },
-                adjustScore(i, delta) {
-                    SFX.click();
-                    state.teams[i].score += delta;
-                    updateScoreboard();
-                    syncRoom();
-                },
-                toggleRound() {
-                    SFX.round();
-                    state.round = state.round === 1 ? 2 : 1;
-                    state.playedCategories = [];
-                    if (state.themeId === 'combined') state.boardCategories = buildBoardCategories();
-                    updateScoreboard();
-                    renderBoard();
-                    startBoardTimer();
-                    syncRoom({ boardCategories: state.boardCategories });
-                },
-                startBotGame,
-                startGame,
-                checkAnswer,
-                backToBoard,
-                openFinalRound,
-                showFinalQuestion,
-                checkFinalAnswer,
-                importThemeJSON,
-                exportCurrentThemeJSON
-            };
-        })();
-
-        window.onload = () => App.init();
-    </script>
+  </div>
+
+  <!-- МОДАЛ: РЪКОВОДСТВО -->
+  <div id="modal-help" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="tv-card rounded-3xl p-6 w-full max-w-2xl max-h-[85vh] overflow-y-auto space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-xl font-black text-amber-300">📖 Ръководство за играта</h3>
+        <button onclick="App.closeModal('modal-help')" class="text-slate-400 hover:text-white font-bold">✕</button>
+      </div>
+      <div class="space-y-3 text-sm text-slate-200 leading-relaxed">
+        <p><strong>1. Строго редуване:</strong> Отборите играят по ред. Когато единият отбор е на ход, другият и зрителите само наблюдават.</p>
+        <p><strong>2. Заключени точки:</strong> Резултатът се променя единствено от верни отговори и от тайните залози във финалния кръг.</p>
+        <p><strong>3. Онлайн стаи и турнир:</strong> Само администраторът може да създава множество едновременно активни стаи с 4-цифрен код и QR код. След финала победителите могат да се предизвикват един друг, а последният останал се обявява за <strong>Абсолютен шампион</strong>.</p>
+        <p><strong>4. Камери на живо:</strong> Бутоните под прозорчетата до всеки отбор позволяват скриване/показване на камерата.</p>
+        <p><strong>5. Звуков ефект:</strong> При последните 5 секунди се чува тиктакане, а при изтичане на времето — сигнал.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- МОДАЛ: АДМИН РЕДАКТОР + МНОЖЕСТВО СТАИ + КАТЕГОРИИ -->
+  <div id="modal-editor" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5">
+    <div class="tv-card rounded-3xl p-5 sm:p-6 w-full max-w-4xl max-h-[90vh] overflow-y-auto space-y-5">
+      <div class="flex items-center justify-between border-b border-slate-700 pb-3">
+        <h3 class="text-xl font-black text-amber-300">⚙️ Администратор — Стаи, Теми и Категории</h3>
+        <button onclick="App.closeModal('modal-editor')" class="text-slate-400 hover:text-white font-bold text-lg">✕</button>
+      </div>
+
+      <!-- УПРАВЛЕНИЕ НА МНОЖЕСТВО ОНЛАЙН СТАИ + QR -->
+      <div class="bg-emerald-950/40 border border-emerald-500/40 rounded-2xl p-4 space-y-4">
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-3">
+          <div class="space-y-1 text-center sm:text-left">
+            <h4 class="text-sm font-black text-emerald-300">🌐 Активни онлайн стаи (само администратор)</h4>
+            <p class="text-xs text-slate-300">Създавайте неограничен брой едновременно активни стаи. Всяка има собствен 4-цифрен код и QR код.</p>
+          </div>
+          <button onclick="App.createOnlineRoom()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-xs font-black text-white shadow transition shrink-0">
+            + Създай нова стая и QR
+          </button>
+        </div>
+        <div id="admin-rooms-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+        <div id="admin-winners-wrap" class="hidden pt-3 border-t border-emerald-500/25 space-y-2">
+          <div class="text-xs font-black text-amber-300 uppercase tracking-wider">🏆 Излъчени победители:</div>
+          <div id="admin-winners-list" class="flex flex-wrap gap-2"></div>
+        </div>
+      </div>
+
+      <div class="space-y-2">
+        <h4 class="text-sm font-black uppercase tracking-wider text-sky-300">🗂️ Категории и въпроси в активната тема</h4>
+        <div id="editor-categories-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2"></div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-900/70 border border-slate-700 rounded-2xl p-4">
+        <div class="flex flex-wrap items-center gap-2">
+          <label class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-xs font-black cursor-pointer">
+            📥 Импортирай JSON
+            <input type="file" accept=".json" onchange="App.importJSON(event)" class="hidden" />
+          </label>
+          <button onclick="App.exportActiveTheme()" class="px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-xs font-black">
+            💾 Експортирай тема
+          </button>
+        </div>
+        <button onclick="App.logoutAdmin()" class="px-3.5 py-2 rounded-xl bg-rose-600/80 hover:bg-rose-500 text-xs font-black">
+          Изход от админ
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- СЪОБЩЕНИЕ (ВМЕСТО ALERT) -->
+  <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-2xl bg-slate-900 border border-amber-400/60 text-amber-200 font-bold text-sm shadow-2xl"></div>
+
+  <script>
+    const App = (() => {
+      const ADMIN_PASS = '1234';
+      const DIFF_LABELS = {
+        easy: { text: '🟢 Лесен', cls: 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/40' },
+        medium: { text: '🟡 Среден', cls: 'bg-amber-500/20 text-amber-300 border border-amber-400/40' },
+        hard: { text: '🔴 Труден', cls: 'bg-rose-500/20 text-rose-300 border border-rose-400/40' }
+      };
+
+      const DEFAULT_THEMES = [
+        {
+          id: 'econ_12',
+          name: 'Икономика и финанси (12 категории)',
+          icon: '📈',
+          categories: [
+            { id: 'c1', name: 'Личен бюджет', icon: '👛', difficulty: 'easy' },
+            { id: 'c2', name: 'Спестяване', icon: '🐷', difficulty: 'easy' },
+            { id: 'c3', name: 'Инвестиции', icon: '📈', difficulty: 'medium' },
+            { id: 'c4', name: 'Кредити и лихви', icon: '💳', difficulty: 'medium' },
+            { id: 'c5', name: 'Акции и борса', icon: '📊', difficulty: 'hard' },
+            { id: 'c6', name: 'Облигации', icon: '📜', difficulty: 'medium' },
+            { id: 'c7', name: 'Инфлация и валути', icon: '💱', difficulty: 'easy' },
+            { id: 'c8', name: 'Застраховане', icon: '🛡️', difficulty: 'easy' },
+            { id: 'c9', name: 'Данъци', icon: '🏛️', difficulty: 'medium' },
+            { id: 'c10', name: 'Пенсии и фондове', icon: '⏳', difficulty: 'hard' },
+            { id: 'c11', name: 'Криптовалути', icon: '🪙', difficulty: 'medium' },
+            { id: 'c12', name: 'Бизнес стратегия', icon: '♟️', difficulty: 'hard' },
+            { id: 'final', name: 'Финални въпроси', icon: '⭐', difficulty: 'hard' }
+          ],
+          questions: [
+            { id: 101, categoryId: 'c1', difficulty: 'easy', question: 'Какво гласи правилото 50/30/20 за личен бюджет?', options: ['50% нужди, 30% желания, 20% спестявания', '50% спестявания, 30% данъци, 20% храна', '50% кредити, 30% инвестиции, 20% отдих'], correct: 0, explanation: 'Това е лесен модел за баланс между текущия живот и финансовата сигурност.' },
+            { id: 102, categoryId: 'c1', difficulty: 'easy', question: 'Какво е положителен паричен поток (Cash Flow)?', options: ['Приходите са по-големи от разходите', 'Разходите са по-големи от приходите', 'Нямате банкова сметка'], correct: 0, explanation: 'Когато харчите по-малко, отколкото печелите, остава ресурс за спестявания.' },
+            { id: 103, categoryId: 'c2', difficulty: 'easy', question: 'Колко месечни разхода обикновено покрива аварийният фонд?', options: ['От 3 до 6 месеца', 'Само 1 седмица', '10 години'], correct: 0, explanation: 'Аварийният фонд предпазва от скъпи кредити при непредвидени ситуации.' },
+            { id: 104, categoryId: 'c2', difficulty: 'easy', question: 'До каква сума са гарантирани депозитите в ЕС на вложител в една банка?', options: ['100 000 евро', '10 000 евро', '1 000 000 евро'], correct: 0, explanation: 'Директивата на ЕС гарантира влоговете до равностойността на 100 000 евро.' },
+            { id: 105, categoryId: 'c3', difficulty: 'medium', question: 'Какво означава диверсификация на портфейла?', options: ['Разпределяне на парите в различни активи', 'Инвестиране на всичко в една акция', 'Държане на парите само в брой'], correct: 0, explanation: 'Диверсификацията намалява риска от голяма загуба.' },
+            { id: 106, categoryId: 'c3', difficulty: 'medium', question: 'Кой актив е най-ликвиден?', options: ['Парите в брой', 'Недвижим имот', 'Колекционерска картина'], correct: 0, explanation: 'Ликвидността показва колко бързо един актив се превръща в пари без загуба на стойност.' },
+            { id: 107, categoryId: 'c4', difficulty: 'medium', question: 'Кой показател отразява истинската цена на един кредит (лихва + такси)?', options: ['ГПР (Годишен процент на разходите)', 'Главница', 'Поръчителство'], correct: 0, explanation: 'ГПР позволява точно сравнение между различни банкови оферти.' },
+            { id: 108, categoryId: 'c4', difficulty: 'medium', question: 'Как се нарича сумата, която вземате назаем от банката без лихвите?', options: ['Главница', 'Ипотека', 'Такса обслужване'], correct: 0, explanation: 'Лихвата се изчислява като процент върху остатъчната главница.' },
+            { id: 109, categoryId: 'c5', difficulty: 'hard', question: 'Какво показва коефициентът P/E при акциите?', options: ['Съотношение между цена и печалба на акция', 'Брой служители във фирмата', 'Годишен данък сгради'], correct: 0, explanation: 'P/E (Price-to-Earnings) помага да оценим дали акцията е скъпа или евтина.' },
+            { id: 110, categoryId: 'c5', difficulty: 'hard', question: 'Как се нарича частта от печалбата, изплащана на акционерите?', options: ['Дивидент', 'Купон', 'Амортизация'], correct: 0, explanation: 'Компаниите споделят част от печалбата си с акционерите чрез дивиденти.' },
+            { id: 111, categoryId: 'c6', difficulty: 'medium', question: 'Какво представлява облигацията?', options: ['Дългова ценна книга', 'Собственост върху автомобил', 'Вид застраховка'], correct: 0, explanation: 'При покупка на облигация инвеститорът дава пари назаем на държава или компания.' },
+            { id: 112, categoryId: 'c6', difficulty: 'medium', question: 'Как се нарича периодичната лихва по една облигация?', options: ['Купон', 'Бонус', 'Рента'], correct: 0, explanation: 'Наименованието идва от хартиените купони, използвани в миналото.' },
+            { id: 113, categoryId: 'c7', difficulty: 'easy', question: 'Какво прави инфлацията с покупателната способност на парите?', options: ['Намалява я', 'Увеличава я', 'Не я променя'], correct: 0, explanation: 'При инфлация със същата сума пари можете да купите по-малко стоки и услуги.' },
+            { id: 114, categoryId: 'c7', difficulty: 'easy', question: 'Коя е официалната валута на Япония?', options: ['Йена', 'Юан', 'Франк'], correct: 0, explanation: 'Японската йена (JPY) е сред основните световни валути.' },
+            { id: 115, categoryId: 'c8', difficulty: 'easy', question: 'Коя автомобилна застраховка е задължителна в България?', options: ['Гражданска отговорност', 'Автокаско', 'Пътна помощ'], correct: 0, explanation: 'Гражданската отговорност покрива щетите, причинени на трети лица.' },
+            { id: 116, categoryId: 'c8', difficulty: 'easy', question: 'Как се нарича цената, която плащате за застраховката си?', options: ['Застрахователна премия', 'Обезщетение', 'Франшиза'], correct: 0, explanation: 'Премията е вноската към застрахователя.' },
+            { id: 117, categoryId: 'c9', difficulty: 'medium', question: 'Какъв е размерът на плоския данък върху доходите в България?', options: ['10%', '20%', '15%'], correct: 0, explanation: 'Въведен е през 2008 г. като фиксирана ставка за физически лица.' },
+            { id: 118, categoryId: 'c9', difficulty: 'medium', question: 'Коя институция в България администрира данъците?', options: ['НАП', 'БНБ', 'НСИ'], correct: 0, explanation: 'Националната агенция за приходите събира данъците и задължителните осигуровки.' },
+            { id: 119, categoryId: 'c10', difficulty: 'hard', question: 'Колко стълба има пенсионната система в България?', options: ['Три', 'Два', 'Един'], correct: 0, explanation: 'Държавен, задължителен частен (ДЗПО) и доброволен стълб.' },
+            { id: 120, categoryId: 'c10', difficulty: 'hard', question: 'Какво означава абревиатурата ETF?', options: ['Борсово търгуван фонд', 'Европейски търговски формат', 'Електронна такса финанси'], correct: 0, explanation: 'Exchange-Traded Fund събира кошница от активи и се търгува на борсата.' },
+            { id: 121, categoryId: 'c11', difficulty: 'medium', question: 'Коя технология стои в основата на Bitcoin?', options: ['Блокчейн', 'Bluetooth', 'HDMI'], correct: 0, explanation: 'Блокчейн е децентрализиран разпределен регистър.' },
+            { id: 122, categoryId: 'c11', difficulty: 'medium', question: 'Какъв е максималният брой биткойни, които могат да съществуват?', options: ['21 милиона', '100 милиона', 'Неограничен'], correct: 0, explanation: 'Ограничението от 21 милиона е заложено в протокола на Bitcoin.' },
+            { id: 123, categoryId: 'c12', difficulty: 'hard', question: 'Какво описва принципът на Парето (правилото 80/20)?', options: ['80% от резултатите идват от 20% от усилията', '80% от дохода отива за данъци', '20% от цените винаги падат'], correct: 0, explanation: 'Помага на мениджърите да се фокусират върху най-ефективните фактори.' },
+            { id: 124, categoryId: 'c12', difficulty: 'hard', question: 'Какво означава понятието ROI?', options: ['Възвръщаемост на инвестицията', 'Риск от инфлация', 'Редовен основен индекс'], correct: 0, explanation: 'Return on Investment измерва ефективността на вложените средства.' },
+            { id: 199, categoryId: 'final', difficulty: 'hard', question: 'Кой икономист въвежда понятието „невидима ръка“ на пазара?', options: ['Адам Смит', 'Джон Мейнард Кейнс', 'Милтън Фридман'], correct: 0, explanation: 'Адам Смит го описва в „Богатството на народите“ (1776 г.).' },
+            { id: 200, categoryId: 'final', difficulty: 'hard', question: 'Кой е наричан „Оракулът от Омаха“?', options: ['Уорън Бъфет', 'Илон Мъск', 'Бил Гейтс'], correct: 0, explanation: 'Уорън Бъфет е сред най-успешните дългосрочни инвеститори в света.' }
+          ]
+        }
+      ];
+
+      let themes = [...DEFAULT_THEMES];
+      let state = {
+        activeThemeId: DEFAULT_THEMES[0].id,
+        unit: '€',
+        mode: 'local',
+        role: 'host',
+        roomCode: null,
+        isAdmin: false,
+        teams: [
+          { name: 'Отбор 1', score: 0, jokers: { s50: true, swap: true }, bet: null, finalAnswer: null },
+          { name: 'Отбор 2', score: 0, jokers: { s50: true, swap: true }, bet: null, finalAnswer: null }
+        ],
+        activeTeam: 0,
+        completedCats: [],
+        usedQuestionIds: [],
+        currentCategory: null,
+        currentQuestion: null,
+        selectedOption: null,
+        questionRevealed: false,
+        hiddenOptions: [],
+        finalQuestion: null
+      };
+
+      let timerInterval = null;
+      let timerLeft = 20;
+      let botTimeout = null;
+      let history = [];
+      let rooms = [];
+      let winners = [];
+      let audioCtx = null;
+      let localStream = null;
+      let cameraActive = false;
+      let camVisible = [false, false];
+
+      // --- FIREBASE REALTIME DATABASE ---
+      const firebaseConfig = {
+        apiKey: "AIzaSyC_Pzq8wEMxjpXXUj88BK4M2RbjIbKkCpA",
+        authDomain: "koi-da-znae.firebaseapp.com",
+        databaseURL: "https://koi-da-znae-default-rtdb.europe-west1.firebasedatabase.app",
+        projectId: "koi-da-znae",
+        storageBucket: "koi-da-znae.firebasestorage.app",
+        messagingSenderId: "1036545360658",
+        appId: "1:1036545360658:web:8733e62f9c677c026569cb"
+      };
+      let rtdb = null;
+      try {
+        if (window.firebase) {
+          firebase.initializeApp(firebaseConfig);
+          rtdb = firebase.database();
+          rtdb.ref('rooms').on('value', snap => {
+            const val = snap.val() || {};
+            rooms = Object.values(val);
+            if (state.isAdmin) renderAdminRooms();
+            const st = document.getElementById('firebase-status');
+            if (st) st.textContent = `🟢 Онлайн връзката е активна · Стаи: ${rooms.length}`;
+          });
+          rtdb.ref('winners').on('value', snap => {
+            const val = snap.val() || {};
+            winners = Object.values(val);
+            if (state.isAdmin) renderAdminWinners();
+          });
+        }
+      } catch (e) {
+        console.warn('Firebase init warning:', e);
+      }
+
+      function getActiveTheme() {
+        return themes.find(t => t.id === state.activeThemeId) || themes[0];
+      }
+
+      function showScreen(id) {
+        ['screen-home', 'screen-board', 'screen-question', 'screen-final'].forEach(s => {
+          document.getElementById(s).classList.toggle('hidden-screen', s !== id);
+        });
+        document.body.classList.toggle('playing-mode', id !== 'screen-home');
+      }
+
+      function showToast(msg) {
+        const t = document.getElementById('toast');
+        t.textContent = msg;
+        t.classList.remove('hidden');
+        clearTimeout(t._hideTimer);
+        t._hideTimer = setTimeout(() => t.classList.add('hidden'), 2800);
+      }
+
+      function playTone(freq, duration = 0.08, type = 'sine') {
+        try {
+          if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = type;
+          osc.frequency.value = freq;
+          gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + duration);
+        } catch (_) {}
+      }
+
+      function shuffleQuestion(q) {
+        const indexed = q.options.map((text, i) => ({ text, isCorrect: i === q.correct }));
+        for (let i = indexed.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [indexed[i], indexed[j]] = [indexed[j], indexed[i]];
+        }
+        return {
+          ...q,
+          options: indexed.map(x => x.text),
+          correct: indexed.findIndex(x => x.isCorrect)
+        };
+      }
+
+      function canCurrentUserAct() {
+        if (state.role === 'spectator') return false;
+        if (state.mode === 'bot' && state.activeTeam === 1) return false;
+        if (state.mode === 'online') {
+          if (state.role === 'team1' && state.activeTeam !== 0) return false;
+          if (state.role === 'team2' && state.activeTeam !== 1) return false;
+        }
+        return true;
+      }
+
+      function renderThemesSelect() {
+        const sel = document.getElementById('theme-select');
+        sel.innerHTML = themes.map(t => `<option value="${t.id}" ${t.id === state.activeThemeId ? 'selected' : ''}>${t.icon || '📚'} ${t.name}</option>`).join('');
+      }
+
+      function selectTheme(id) {
+        state.activeThemeId = id;
+        showToast('Темата е избрана.');
+      }
+
+      function setUnit(u) {
+        state.unit = u;
+      }
+
+      function updateBadges() {
+        const rBadge = document.getElementById('role-badge');
+        const roomBadge = document.getElementById('room-badge');
+        const camBtn = document.getElementById('btn-camera-toggle');
+        const labels = {
+          host: 'Водещ',
+          team1: '⚡ Отбор 1',
+          team2: '🔥 Отбор 2',
+          spectator: '👁️ Зрител'
+        };
+        rBadge.textContent = labels[state.role] || '';
+        rBadge.classList.toggle('hidden', state.mode === 'local' && !state.roomCode);
+        roomBadge.textContent = state.roomCode ? `Стая: ${state.roomCode}` : '';
+        roomBadge.classList.toggle('hidden', !state.roomCode);
+        if (camBtn) camBtn.classList.toggle('hidden', state.role === 'spectator');
+      }
+
+      function goHome() {
+        clearInterval(timerInterval);
+        clearTimeout(botTimeout);
+        showScreen('screen-home');
+        updateBadges();
+        renderHistory();
+      }
+
+      function startGame(mode) {
+        state.mode = mode;
+        state.role = mode === 'online' ? state.role : 'host';
+        state.teams[0] = {
+          name: document.getElementById('home-t1-name').value.trim() || 'Отбор 1',
+          score: 0,
+          jokers: { s50: true, swap: true },
+          bet: null,
+          finalAnswer: null
+        };
+        state.teams[1] = {
+          name: mode === 'bot' ? 'БОТ 🤖' : (document.getElementById('home-t2-name').value.trim() || 'Отбор 2'),
+          score: 0,
+          jokers: { s50: true, swap: true },
+          bet: null,
+          finalAnswer: null
+        };
+        state.activeTeam = Math.floor(Math.random() * 2);
+        state.completedCats = [];
+        state.usedQuestionIds = [];
+        showScreen('screen-board');
+        renderBoard();
+        updateBadges();
+        maybeTriggerBotTurn();
+      }
+
+      function createOnlineRoom(customT1 = null, customT2 = null) {
+        if (!state.isAdmin) {
+          showToast('Само администратор може да създава онлайн стая.');
+          return;
+        }
+        let code;
+        do {
+          code = String(Math.floor(1000 + Math.random() * 9000));
+        } while (rooms.some(r => r.code === code));
+
+        rooms.unshift({
+          code,
+          status: 'active',
+          winnerName: null,
+          t1: customT1 || 'Отбор 1',
+          t2: customT2 || 'Отбор 2',
+          createdAt: new Date().toLocaleTimeString('bg-BG', { hour: '2-digit', minute: '2-digit' })
+        });
+        if (rtdb) {
+          rtdb.ref('rooms/' + code).set(rooms[0]).catch(() => {});
+        }
+        state.roomCode = code;
+        renderAdminRooms();
+        document.getElementById('firebase-status').textContent = `Активни стаи: ${rooms.length}. Последна: ${code}`;
+        showToast(`Създадена е онлайн стая ${code}!`);
+        updateBadges();
+      }
+
+      function deleteOnlineRoom(codeToDelete) {
+        if (!state.isAdmin) {
+          showToast('Само администратор може да изтрива онлайн стая.');
+          return;
+        }
+        const target = codeToDelete || state.roomCode;
+        rooms = rooms.filter(r => r.code !== target);
+        if (rtdb && target) {
+          rtdb.ref('rooms/' + target).remove().catch(() => {});
+        }
+        if (state.roomCode === target) {
+          state.roomCode = null;
+          if (state.mode === 'online') {
+            state.mode = 'local';
+            state.role = 'host';
+          }
+        }
+        renderAdminRooms();
+        document.getElementById('firebase-status').textContent = rooms.length ? `Активни стаи: ${rooms.length}.` : 'Само администратор може да създава онлайн стаи.';
+        showToast(target ? `Стая ${target} е изтрита.` : 'Няма активна стая.');
+        updateBadges();
+      }
+
+      function renderAdminRooms() {
+        const listEl = document.getElementById('admin-rooms-list');
+        if (!listEl) return;
+        if (!rooms.length) {
+          listEl.innerHTML = '<div class="col-span-full text-xs text-slate-400 italic">Няма активни стаи. Натиснете „+ Създай нова стая и QR“.</div>';
+        } else {
+          listEl.innerHTML = rooms.map(r => `
+            <div class="bg-slate-900/90 border ${r.status === 'finished' ? 'border-amber-400/50' : 'border-emerald-500/40'} rounded-2xl p-3 flex flex-col items-center gap-2 text-center">
+              <div class="flex items-center justify-between w-full text-[11px]">
+                <span class="font-black text-amber-300 tracking-widest">КОД: ${r.code}</span>
+                <span class="px-1.5 py-0.5 rounded font-bold ${r.status === 'finished' ? 'bg-amber-500/20 text-amber-200' : 'bg-emerald-500/20 text-emerald-300'}">${r.status === 'finished' ? '🏁 Финал' : '🟢 Активна'}</span>
+              </div>
+              <div id="qr-room-${r.code}" class="bg-white p-1.5 rounded-lg"></div>
+              <div class="text-[11px] text-slate-300">${r.t1} <span class="text-slate-500">vs</span> ${r.t2}</div>
+              ${r.winnerName ? `<div class="text-[11px] font-bold text-amber-300">🏆 ${r.winnerName}</div>` : ''}
+              <button onclick="App.deleteOnlineRoom('${r.code}')" class="w-full py-1.5 rounded-lg bg-rose-600/80 hover:bg-rose-500 text-[11px] font-black text-white transition">
+                🗑️ Изтрий стая
+              </button>
+            </div>
+          `).join('');
+
+          if (window.QRCode) {
+            rooms.forEach(r => {
+              const qrBox = document.getElementById(`qr-room-${r.code}`);
+              if (qrBox) {
+                qrBox.innerHTML = '';
+                const joinUrl = `${window.location.origin}${window.location.pathname}?room=${r.code}`;
+                new QRCode(qrBox, { text: joinUrl, width: 76, height: 76, colorDark: '#0f172a', colorLight: '#ffffff' });
+              }
+            });
+          }
+        }
+        renderAdminWinners();
+      }
+
+      function renderAdminWinners() {
+        const wrap = document.getElementById('admin-winners-wrap');
+        const list = document.getElementById('admin-winners-list');
+        if (!wrap || !list) return;
+        wrap.classList.toggle('hidden', winners.length === 0);
+        list.innerHTML = winners.map(w => `
+          <span class="px-2.5 py-1 rounded-xl bg-amber-500/15 border border-amber-400/40 text-amber-200 text-xs font-bold">
+            🏆 ${w.name} <span class="text-slate-400">(Стая ${w.roomCode})</span>
+          </span>
+        `).join('');
+      }
+
+      function challengeWinner(opponentName) {
+        const myWinner = winners[0]?.name || state.teams[0].name;
+        state.teams[0].name = myWinner;
+        state.teams[1].name = opponentName;
+        document.getElementById('home-t1-name').value = myWinner;
+        document.getElementById('home-t2-name').value = opponentName;
+        if (state.isAdmin) {
+          createOnlineRoom(myWinner, opponentName);
+        }
+        startGame(state.mode === 'online' ? 'online' : 'local');
+        showToast(`⚔️ Турнирен мач: ${myWinner} срещу ${opponentName}!`);
+      }
+
+      function joinOnlineRoom(role) {
+        const code = document.getElementById('join-room-code').value.trim();
+        if (!/^\d{4}$/.test(code)) {
+          showToast('Въведете валиден 4-цифрен код.');
+          return;
+        }
+        state.roomCode = code;
+        state.role = role;
+        state.mode = 'online';
+        startGame('online');
+      }
+
+      function renderBoard() {
+        const theme = getActiveTheme();
+        const cats = theme.categories.filter(c => c.id !== 'final').slice(0, 12);
+        const grid = document.getElementById('categories-grid');
+        const canAct = canCurrentUserAct();
+
+        document.getElementById('t1-label').textContent = state.teams[0].name;
+        document.getElementById('t2-label').textContent = state.teams[1].name;
+        document.getElementById('t1-score').textContent = `${state.teams[0].score} ${state.unit}`;
+        document.getElementById('t2-score').textContent = `${state.teams[1].score} ${state.unit}`;
+        document.getElementById('t1-jokers').textContent = `Жокери: ${state.teams[0].jokers.s50 ? '50/50' : '—'} · ${state.teams[0].jokers.swap ? 'Смяна' : '—'}`;
+        document.getElementById('t2-jokers').textContent = `Жокери: ${state.teams[1].jokers.s50 ? '50/50' : '—'} · ${state.teams[1].jokers.swap ? 'Смяна' : '—'}`;
+
+        document.getElementById('score-card-0').classList.toggle('team-active', state.activeTeam === 0);
+        document.getElementById('score-card-1').classList.toggle('team-active', state.activeTeam === 1);
+
+        const remaining = cats.filter(c => !state.completedCats.includes(c.id));
+        document.getElementById('turn-banner').textContent = `На ход е ${state.teams[state.activeTeam].name}${!canAct ? ' (наблюдавате)' : ''}`;
+        document.getElementById('round-info').textContent = `Кръг 1 · Остават ${remaining.length} категории`;
+
+        grid.innerHTML = cats.map(c => {
+          const done = state.completedCats.includes(c.id);
+          return `
+            <button ${done || !canAct ? 'disabled' : ''} onclick="App.pickCategory('${c.id}')" class="tv-card rounded-2xl p-3 flex flex-col items-center justify-center text-center gap-1.5">
+              <div class="text-3xl sm:text-4xl">${c.icon || '❓'}</div>
+              <div class="font-black text-xs sm:text-sm text-white leading-tight">${c.name}</div>
+              ${done ? '<div class="text-[10px] text-emerald-300 font-bold">✔ Изиграна</div>' : ''}
+            </button>
+          `;
+        }).join('');
+      }
+
+      function pickCategory(catId) {
+        if (!canCurrentUserAct() && !(state.mode === 'bot' && state.activeTeam === 1)) return;
+        const theme = getActiveTheme();
+        const cat = theme.categories.find(c => c.id === catId);
+        if (!cat || state.completedCats.includes(catId)) return;
+
+        let pool = theme.questions.filter(q => q.categoryId === catId && !state.usedQuestionIds.includes(q.id));
+        if (!pool.length) pool = theme.questions.filter(q => q.categoryId === catId);
+        if (!pool.length) {
+          showToast('Няма въпроси в тази категория.');
+          return;
+        }
+        const picked = pool[Math.floor(Math.random() * pool.length)];
+        state.currentCategory = cat;
+        state.currentQuestion = shuffleQuestion(picked);
+        state.usedQuestionIds.push(picked.id);
+        state.selectedOption = null;
+        state.questionRevealed = false;
+        state.hiddenOptions = [];
+
+        showScreen('screen-question');
+        renderQuestion();
+        startTimer(20, () => {
+          playTone(220, 0.35, 'sawtooth');
+          checkAnswer(true);
+        });
+
+        if (state.mode === 'bot' && state.activeTeam === 1) {
+          const acc = parseFloat(document.getElementById('bot-difficulty').value || '0.7');
+          botTimeout = setTimeout(() => {
+            const isRight = Math.random() < acc;
+            const correctIdx = state.currentQuestion.correct;
+            const wrongs = state.currentQuestion.options.map((_, i) => i).filter(i => i !== correctIdx);
+            state.selectedOption = isRight ? correctIdx : wrongs[Math.floor(Math.random() * wrongs.length)];
+            renderQuestion();
+            setTimeout(() => checkAnswer(), 600);
+          }, 1500);
+        }
+      }
+
+      function startTimer(seconds, onEnd) {
+        clearInterval(timerInterval);
+        timerLeft = seconds;
+        const bar = document.getElementById('q-timer-bar');
+        const txt = document.getElementById('q-timer-text');
+        const update = () => {
+          const pct = Math.max(0, (timerLeft / seconds) * 100);
+          bar.style.width = pct + '%';
+          bar.style.backgroundColor = timerLeft <= 5 ? '#ef4444' : timerLeft <= 10 ? '#f59e0b' : '#38bdf8';
+          txt.textContent = `⏱ ${timerLeft}с`;
+        };
+        update();
+        timerInterval = setInterval(() => {
+          timerLeft--;
+          if (timerLeft > 0 && timerLeft <= 5) playTone(880, 0.06, 'square');
+          update();
+          if (timerLeft <= 0) {
+            clearInterval(timerInterval);
+            onEnd();
+          }
+        }, 1000);
+      }
+
+      function renderQuestion() {
+        const q = state.currentQuestion;
+        const cat = state.currentCategory;
+        const team = state.teams[state.activeTeam];
+        const canAct = canCurrentUserAct();
+        const diff = DIFF_LABELS[q.difficulty || cat.difficulty || 'medium'];
+
+        document.getElementById('q-cat-badge').textContent = `${cat.icon || '❓'} ${cat.name}`;
+        const diffBadge = document.getElementById('q-diff-badge');
+        diffBadge.textContent = diff.text;
+        diffBadge.className = `px-2.5 py-1 rounded-full text-xs font-bold ${diff.cls}`;
+        document.getElementById('q-turn-badge').textContent = `Отбор: ${team.name}`;
+        document.getElementById('q-text').textContent = q.question;
+
+        document.getElementById('btn-joker-5050').disabled = !canAct || !team.jokers.s50 || state.questionRevealed;
+        document.getElementById('btn-joker-swap').disabled = !canAct || !team.jokers.swap || state.questionRevealed;
+
+        const letters = ['А', 'Б', 'В', 'Г'];
+        document.getElementById('q-options').innerHTML = q.options.map((opt, idx) => {
+          const isHidden = state.hiddenOptions.includes(idx);
+          let cls = 'answer-btn';
+          if (state.questionRevealed) {
+            if (idx === q.correct) cls += ' correct';
+            else if (idx === state.selectedOption) cls += ' wrong';
+          } else if (idx === state.selectedOption) {
+            cls += ' selected';
+          }
+          return `
+            <button ${!canAct || state.questionRevealed || isHidden ? 'disabled' : ''} onclick="App.selectOption(${idx})" class="${cls} ${isHidden ? 'opacity-20' : ''} w-full text-left px-4 py-3 rounded-2xl font-bold text-sm sm:text-base flex items-center gap-3">
+              <span class="w-7 h-7 rounded-lg bg-slate-900/70 flex items-center justify-center text-amber-300 font-black text-xs shrink-0">${letters[idx]}</span>
+              <span>${opt}</span>
+            </button>
+          `;
+        }).join('');
+
+        document.getElementById('btn-check-answer').classList.toggle('hidden', state.questionRevealed || !canAct);
+        document.getElementById('btn-check-answer').disabled = state.selectedOption === null;
+        document.getElementById('btn-next-turn').classList.toggle('hidden', !state.questionRevealed);
+        document.getElementById('q-explanation-box').classList.toggle('hidden', !state.questionRevealed);
+      }
+
+      function selectOption(idx) {
+        if (!canCurrentUserAct() || state.questionRevealed || state.hiddenOptions.includes(idx)) return;
+        state.selectedOption = idx;
+        renderQuestion();
+      }
+
+      function useJoker5050() {
+        const team = state.teams[state.activeTeam];
+        if (!canCurrentUserAct() || !team.jokers.s50 || state.questionRevealed) return;
+        team.jokers.s50 = false;
+        const wrongs = state.currentQuestion.options.map((_, i) => i).filter(i => i !== state.currentQuestion.correct);
+        state.hiddenOptions = wrongs.slice(0, 1);
+        renderQuestion();
+        showToast('Жокер 50/50 използван!');
+      }
+
+      function useJokerSwap() {
+        const team = state.teams[state.activeTeam];
+        if (!canCurrentUserAct() || !team.jokers.swap || state.questionRevealed) return;
+        team.jokers.swap = false;
+        const theme = getActiveTheme();
+        let pool = theme.questions.filter(q => q.categoryId === state.currentCategory.id && !state.usedQuestionIds.includes(q.id));
+        if (!pool.length) pool = theme.questions.filter(q => q.id !== state.currentQuestion.id);
+        if (pool.length) {
+          const picked = pool[Math.floor(Math.random() * pool.length)];
+          state.currentQuestion = shuffleQuestion(picked);
+          state.usedQuestionIds.push(picked.id);
+          state.selectedOption = null;
+          state.hiddenOptions = [];
+          renderQuestion();
+          showToast('Въпросът е сменен!');
+        }
+      }
+
+      function checkAnswer(timedOut = false) {
+        if (state.questionRevealed) return;
+        clearInterval(timerInterval);
+        clearTimeout(botTimeout);
+        state.questionRevealed = true;
+        const isCorrect = !timedOut && state.selectedOption === state.currentQuestion.correct;
+        if (isCorrect) {
+          state.teams[state.activeTeam].score += 100;
+          playTone(587, 0.18, 'triangle');
+        } else {
+          playTone(196, 0.25, 'sawtooth');
+        }
+        const expBox = document.getElementById('q-explanation-box');
+        expBox.className = `rounded-2xl p-3 border text-xs sm:text-sm leading-relaxed ${isCorrect ? 'bg-emerald-500/20 border-emerald-400/40 text-emerald-100' : 'bg-rose-500/20 border-rose-400/40 text-rose-100'}`;
+        document.getElementById('q-explanation-title').textContent = timedOut ? '⏰ Времето изтече!' : isCorrect ? '✅ Верен отговор! +100' : '❌ Грешен отговор!';
+        document.getElementById('q-explanation-text').textContent = state.currentQuestion.explanation || '';
+        renderQuestion();
+      }
+
+      function backToBoard(switchTurn) {
+        clearInterval(timerInterval);
+        clearTimeout(botTimeout);
+        if (state.currentCategory && !state.completedCats.includes(state.currentCategory.id)) {
+          state.completedCats.push(state.currentCategory.id);
+        }
+        const theme = getActiveTheme();
+        const cats = theme.categories.filter(c => c.id !== 'final').slice(0, 12);
+        const remaining = cats.filter(c => !state.completedCats.includes(c.id));
+
+        if (remaining.length === 0) {
+          showToast('Всички 12 категории приключиха! Преминаваме към Финалния рунд.');
+          startFinalRound();
+          return;
+        }
+        if (switchTurn) state.activeTeam = state.activeTeam === 0 ? 1 : 0;
+        showScreen('screen-board');
+        renderBoard();
+        maybeTriggerBotTurn();
+      }
+
+      function maybeTriggerBotTurn() {
+        if (state.mode !== 'bot' || state.activeTeam !== 1) return;
+        const theme = getActiveTheme();
+        const remaining = theme.categories.filter(c => c.id !== 'final' && !state.completedCats.includes(c.id));
+        if (!remaining.length) return;
+        botTimeout = setTimeout(() => {
+          const pick = remaining[Math.floor(Math.random() * remaining.length)];
+          pickCategory(pick.id);
+        }, 1200);
+      }
+
+      function startFinalRound() {
+        clearInterval(timerInterval);
+        clearTimeout(botTimeout);
+        const theme = getActiveTheme();
+        const finals = theme.questions.filter(q => q.categoryId === 'final');
+        state.finalQuestion = shuffleQuestion(finals[Math.floor(Math.random() * finals.length)] || theme.questions[0]);
+        state.teams[0].bet = null;
+        state.teams[1].bet = null;
+        state.teams[0].finalAnswer = null;
+        state.teams[1].finalAnswer = null;
+
+        document.getElementById('f-t1-name').textContent = state.teams[0].name;
+        document.getElementById('f-t2-name').textContent = state.teams[1].name;
+        document.getElementById('f-t1-max').textContent = `${state.teams[0].score} ${state.unit}`;
+        document.getElementById('f-t2-max').textContent = `${state.teams[1].score} ${state.unit}`;
+        document.getElementById('f-t1-bet').value = '';
+        document.getElementById('f-t2-bet').value = '';
+        document.getElementById('f-t1-bet-status').textContent = '';
+        document.getElementById('f-t2-bet-status').textContent = '';
+        document.getElementById('final-bets-phase').classList.remove('hidden');
+        document.getElementById('final-start-btn-wrap').classList.remove('hidden');
+        document.getElementById('final-question-phase').classList.add('hidden');
+        document.getElementById('final-result-phase').classList.add('hidden');
+        showScreen('screen-final');
+      }
+
+      function lockFinalBet(teamIdx) {
+        const input = document.getElementById(teamIdx === 0 ? 'f-t1-bet' : 'f-t2-bet');
+        const max = Math.max(0, state.teams[teamIdx].score);
+        const val = parseInt(input.value, 10);
+        if (isNaN(val) || val < 0 || val > max) {
+          showToast(`Залогът трябва да е между 0 и ${max}.`);
+          return;
+        }
+        state.teams[teamIdx].bet = val;
+        document.getElementById(teamIdx === 0 ? 'f-t1-bet-status' : 'f-t2-bet-status').textContent = '🔒 Залогът е заключен.';
+      }
+
+      function revealFinalQuestion() {
+        if (state.teams[0].bet === null) state.teams[0].bet = 0;
+        if (state.teams[1].bet === null) state.teams[1].bet = 0;
+        document.getElementById('final-bets-phase').classList.add('hidden');
+        document.getElementById('final-start-btn-wrap').classList.add('hidden');
+        document.getElementById('final-question-phase').classList.remove('hidden');
+        document.getElementById('final-q-text').textContent = state.finalQuestion.question;
+        document.getElementById('fq-t1-label').textContent = state.teams[0].name;
+        document.getElementById('fq-t2-label').textContent = state.teams[1].name;
+        renderFinalOptions(0);
+        renderFinalOptions(1);
+      }
+
+      function renderFinalOptions(teamIdx) {
+        const el = document.getElementById(teamIdx === 0 ? 'fq-t1-options' : 'fq-t2-options');
+        el.innerHTML = state.finalQuestion.options.map((opt, idx) => `
+          <button onclick="App.selectFinalAnswer(${teamIdx}, ${idx})" class="answer-btn ${state.teams[teamIdx].finalAnswer === idx ? 'selected' : ''} w-full text-left px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold">
+            ${opt}
+          </button>
+        `).join('');
+      }
+
+      function selectFinalAnswer(teamIdx, optIdx) {
+        state.teams[teamIdx].finalAnswer = optIdx;
+        renderFinalOptions(teamIdx);
+      }
+
+      function revealWinner() {
+        const correct = state.finalQuestion.correct;
+        [0, 1].forEach(i => {
+          const bet = state.teams[i].bet || 0;
+          if (state.teams[i].finalAnswer === correct) state.teams[i].score += bet;
+          else state.teams[i].score -= bet;
+        });
+        const s0 = state.teams[0].score;
+        const s1 = state.teams[1].score;
+        const winner = s0 > s1 ? `🏆 Победител: ${state.teams[0].name}!` : s1 > s0 ? `🏆 Победител: ${state.teams[1].name}!` : '🤝 Равенство!';
+        const winnerTeamName = s0 > s1 ? state.teams[0].name : s1 > s0 ? state.teams[1].name : null;
+
+        if (winnerTeamName) {
+          const rCode = state.roomCode || String(Math.floor(1000 + Math.random() * 9000));
+          const roomObj = rooms.find(r => r.code === rCode);
+          if (roomObj) {
+            roomObj.status = 'finished';
+            roomObj.winnerName = winnerTeamName;
+            if (rtdb) rtdb.ref('rooms/' + rCode).update({ status: 'finished', winnerName: winnerTeamName }).catch(() => {});
+          }
+          if (!winners.some(w => w.roomCode === rCode && w.name === winnerTeamName)) {
+            const newWinner = { id: Date.now(), roomCode: rCode, name: winnerTeamName, score: Math.max(s0, s1) };
+            winners.unshift(newWinner);
+            if (rtdb) rtdb.ref('winners/' + newWinner.id).set(newWinner).catch(() => {});
+          }
+          renderAdminRooms();
+
+          const chBox = document.getElementById('winner-challenge-box');
+          const chList = document.getElementById('winner-challenge-list');
+          const others = winners.filter(w => !(w.roomCode === rCode && w.name === winnerTeamName));
+          const activeOtherRooms = rooms.filter(r => r.status === 'active' && r.code !== rCode);
+          if (chBox && chList && others.length > 0) {
+            chBox.classList.remove('hidden');
+            chList.innerHTML = others.map(o => `
+              <button onclick="App.challengeWinner('${o.name.replace(/'/g, "\\'")}')" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs font-black text-white shadow transition">
+                ⚔️ Играй срещу ${o.name} (Стая ${o.roomCode})
+              </button>
+            `).join('');
+          } else if (chBox && chList && activeOtherRooms.length === 0 && winners.length === 1) {
+            chBox.classList.remove('hidden');
+            chList.innerHTML = `
+              <div class="w-full py-3 px-4 rounded-2xl bg-gradient-to-r from-amber-400 via-yellow-300 to-orange-400 text-slate-950 font-black text-lg sm:text-2xl shadow-xl">
+                👑 АБСОЛЮТЕН ШАМПИОН НА ТУРНИРА: ${winnerTeamName}! 🏆
+              </div>
+            `;
+            playTone(659, 0.2, 'triangle');
+            setTimeout(() => playTone(880, 0.35, 'triangle'), 180);
+          } else if (chBox) {
+            chBox.classList.add('hidden');
+          }
+        }
+
+        document.getElementById('final-question-phase').classList.add('hidden');
+        document.getElementById('final-result-phase').classList.remove('hidden');
+        document.getElementById('winner-banner').textContent = winner;
+        document.getElementById('final-scores-summary').textContent = `${state.teams[0].name}: ${s0} ${state.unit}  |  ${state.teams[1].name}: ${s1} ${state.unit}`;
+        document.getElementById('final-explanation').textContent = `Верен отговор: ${state.finalQuestion.options[correct]}. ${state.finalQuestion.explanation || ''}`;
+
+        history.unshift({
+          date: new Date().toLocaleDateString('bg-BG'),
+          theme: getActiveTheme().name,
+          score: `${state.teams[0].name} (${s0}) vs ${state.teams[1].name} (${s1})`
+        });
+        history = history.slice(0, 10);
+        renderHistory();
+      }
+
+      function renderHistory() {
+        const el = document.getElementById('history-list');
+        if (!history.length) {
+          el.textContent = 'Все още няма записани игри.';
+          return;
+        }
+        el.innerHTML = history.map(h => `
+          <div class="flex flex-wrap items-center justify-between gap-2 py-1.5 border-b border-slate-800/80 last:border-0">
+            <span class="font-bold text-slate-200">${h.theme}</span>
+            <span class="text-amber-300 font-semibold">${h.score}</span>
+            <span class="text-slate-500">${h.date}</span>
+          </div>
+        `).join('');
+      }
+
+      function clearHistory() {
+        history = [];
+        renderHistory();
+        showToast('Историята е изчистена.');
+      }
+
+      function toggleCamVisibility(teamIdx) {
+        camVisible[teamIdx] = !camVisible[teamIdx];
+        const wrap = document.getElementById(`cam-wrap-${teamIdx}`);
+        const btn = document.getElementById(`cam-vis-btn-${teamIdx}`);
+        if (wrap) wrap.classList.toggle('hidden', !camVisible[teamIdx]);
+        if (btn) btn.textContent = camVisible[teamIdx] ? '🙈 Скрий' : '📷 Покажи';
+      }
+
+      async function toggleCamera() {
+        const btn = document.getElementById('btn-camera-toggle');
+        if (cameraActive) {
+          if (localStream) {
+            localStream.getTracks().forEach(t => t.stop());
+            localStream = null;
+          }
+          cameraActive = false;
+          if (btn) btn.textContent = '📷 Включи камера';
+          const videoEl = document.getElementById(state.role === 'team2' ? 'cam-team2' : 'cam-team1');
+          if (videoEl) videoEl.srcObject = null;
+          showToast('Камерата е изключена.');
+          return;
+        }
+        try {
+          if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+            showToast('Браузърът не поддържа камера или сайтът не е на HTTPS.');
+            return;
+          }
+          localStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+          cameraActive = true;
+          if (btn) btn.textContent = '🚫 Спри камера';
+          const targetIdx = state.role === 'team2' ? 1 : 0;
+          const videoEl = document.getElementById(targetIdx === 1 ? 'cam-team2' : 'cam-team1');
+          if (videoEl) videoEl.srcObject = localStream;
+          if (!camVisible[targetIdx]) toggleCamVisibility(targetIdx);
+          showToast('Камерата е включена успешно!');
+        } catch (err) {
+          showToast('Отказан достъп до камерата.');
+        }
+      }
+
+      function openHelp() {
+        document.getElementById('modal-help').classList.remove('hidden');
+      }
+
+      function openAdminLogin() {
+        document.getElementById('admin-password-input').value = '';
+        document.getElementById('modal-admin-login').classList.remove('hidden');
+      }
+
+      function closeModal(id) {
+        document.getElementById(id).classList.add('hidden');
+      }
+
+      function loginAdmin() {
+        if (document.getElementById('admin-password-input').value === ADMIN_PASS) {
+          state.isAdmin = true;
+          closeModal('modal-admin-login');
+          document.getElementById('btn-editor-open').classList.remove('hidden');
+          document.getElementById('btn-admin-open').classList.add('hidden');
+          openEditor();
+        } else {
+          showToast('Грешна парола.');
+        }
+      }
+
+      function logoutAdmin() {
+        state.isAdmin = false;
+        closeModal('modal-editor');
+        document.getElementById('btn-editor-open').classList.add('hidden');
+        document.getElementById('btn-admin-open').classList.remove('hidden');
+      }
+
+      function openEditor() {
+        renderEditorCategories();
+        renderAdminRooms();
+        document.getElementById('modal-editor').classList.remove('hidden');
+      }
+
+      function renderEditorCategories() {
+        const theme = getActiveTheme();
+        const el = document.getElementById('editor-categories-list');
+        el.innerHTML = theme.categories.map(c => {
+          const count = theme.questions.filter(q => q.categoryId === c.id).length;
+          const diff = DIFF_LABELS[c.difficulty || 'medium'];
+          return `
+            <div class="bg-slate-900/90 border border-slate-700 rounded-xl p-2.5 flex items-center justify-between gap-2">
+              <div class="text-xs font-bold truncate">${c.icon || '❓'} ${c.name}</div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <span class="px-1.5 py-0.5 rounded text-[10px] font-bold ${diff.cls}">${diff.text}</span>
+                <span class="text-[10px] text-slate-400">${count} въпр.</span>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function importJSON(event) {
+        const file = event.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(reader.result);
+            const t = parsed.theme || parsed;
+            if (!t.categories || !t.questions) throw new Error('Невалиден формат');
+            t.id = t.id || 'imp_' + Date.now();
+            themes.unshift(t);
+            state.activeThemeId = t.id;
+            renderThemesSelect();
+            renderEditorCategories();
+            showToast(`Импортирана тема: ${t.name}`);
+          } catch (e) {
+            showToast('Грешка при четене на JSON файла.');
+          }
+        };
+        reader.readAsText(file);
+      }
+
+      function exportActiveTheme() {
+        const blob = new Blob([JSON.stringify({ theme: getActiveTheme() }, null, 2)], { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `${getActiveTheme().id}.json`;
+        a.click();
+      }
+
+      document.addEventListener('keydown', e => {
+        if (!document.getElementById('screen-question').classList.contains('hidden-screen')) {
+          if (['1', '2', '3', '4'].includes(e.key)) {
+            const idx = parseInt(e.key, 10) - 1;
+            if (state.currentQuestion && state.currentQuestion.options[idx]) selectOption(idx);
+          } else if (e.key === 'Enter') {
+            if (state.questionRevealed) backToBoard(true);
+            else if (state.selectedOption !== null) checkAnswer();
+          }
+        }
+      });
+
+      window.onload = () => {
+        renderThemesSelect();
+        renderHistory();
+        const params = new URLSearchParams(window.location.search);
+        const roomParam = params.get('room');
+        if (roomParam && /^\d{4}$/.test(roomParam)) {
+          const input = document.getElementById('join-room-code');
+          if (input) input.value = roomParam;
+          showToast(`Попълнен е код на стая: ${roomParam}`);
+        }
+      };
+
+      return {
+        goHome, selectTheme, setUnit, startGame, createOnlineRoom, deleteOnlineRoom, joinOnlineRoom,
+        challengeWinner,
+        pickCategory, selectOption, useJoker5050, useJokerSwap, checkAnswer, backToBoard,
+        startFinalRound, lockFinalBet, revealFinalQuestion, selectFinalAnswer, revealWinner,
+        openHelp, openAdminLogin, closeModal, loginAdmin, logoutAdmin, openEditor,
+        renderEditorCategories, importJSON, exportActiveTheme, clearHistory,
+        toggleCamera, toggleCamVisibility
+      };
+    })();
+  </script>
 </body>
 </html>
