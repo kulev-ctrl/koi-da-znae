@@ -69,66 +69,80 @@
     .hidden-screen {
       display: none !important;
     }
-    /* Един екран без скролване по време на игра */
-    .playing-mode {
-      height: 100vh;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
+    /* Един екран без скролване САМО за десктоп/проектор */
+    @media (min-width: 1024px) {
+      .playing-mode {
+        height: 100vh;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+      }
+      .playing-mode main {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding-top: 0.5rem !important;
+        padding-bottom: 0.5rem !important;
+        overflow: hidden;
+      }
+      .playing-mode #screen-board,
+      .playing-mode #screen-question,
+      .playing-mode #screen-final {
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+      .playing-mode #categories-grid {
+        flex: 1;
+        max-height: calc(100vh - 165px);
+        align-content: stretch;
+      }
+      .playing-mode #categories-grid .tv-card {
+        min-height: 0 !important;
+        padding: 0.65rem 0.5rem !important;
+      }
     }
-    .playing-mode main {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      padding-top: 0.5rem !important;
-      padding-bottom: 0.5rem !important;
-      overflow: hidden;
-    }
-    .playing-mode #screen-board,
-    .playing-mode #screen-question,
-    .playing-mode #screen-final {
-      height: 100%;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
-    .playing-mode #categories-grid {
-      flex: 1;
-      max-height: calc(100vh - 165px);
-      align-content: stretch;
-    }
-    .playing-mode #categories-grid .tv-card {
-      min-height: 0 !important;
-      padding: 0.65rem 0.5rem !important;
+    /* На мобилни устройства позволяваме свободно скролване без отрязване */
+    @media (max-width: 1023px) {
+      .playing-mode {
+        min-height: 100vh;
+        overflow-y: auto;
+        padding-bottom: 1.5rem;
+      }
+      .playing-mode #categories-grid .tv-card {
+        min-height: 86px;
+        padding: 0.65rem 0.45rem;
+      }
     }
   </style>
 </head>
 <body class="overflow-x-hidden">
   <!-- ГОРНА НАВИГАЦИЯ -->
   <header class="sticky top-0 z-40 backdrop-blur-md bg-slate-950/75 border-b border-blue-500/20">
-    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-2">
-      <div class="flex items-center gap-3 cursor-pointer" onclick="App.goHome()">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 to-orange-600 flex items-center justify-center text-slate-950 font-black text-xl shadow-lg">?</div>
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 sm:py-3 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 sm:gap-3 cursor-pointer" onclick="App.goHome()">
+        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-amber-400 to-orange-600 flex items-center justify-center text-slate-950 font-black text-lg sm:text-xl shadow-lg">?</div>
         <div>
-          <div class="font-black text-lg sm:text-xl tracking-wide text-amber-300 leading-none">КОЙ ДА ЗНАЕ?</div>
-          <div class="text-[11px] text-slate-400 tracking-wider uppercase">Автор: НАУМ КУЛЕВ</div>
+          <div class="font-black text-base sm:text-xl tracking-wide text-amber-300 leading-none">КОЙ ДА ЗНАЕ?</div>
+          <div class="text-[10px] sm:text-[11px] text-slate-400 tracking-wider uppercase">Автор: НАУМ КУЛЕВ</div>
         </div>
       </div>
 
-      <div class="flex flex-wrap items-center gap-2">
-        <span id="role-badge" class="hidden px-2.5 py-1 rounded-full text-xs font-bold bg-blue-500/20 text-blue-200 border border-blue-400/30"></span>
-        <span id="room-badge" class="hidden px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-200 border border-emerald-400/30"></span>
-        <button id="btn-camera-toggle" onclick="App.toggleCamera()" class="hidden px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-600/80 hover:bg-emerald-500 text-white border border-emerald-400/40 transition">
-          📷 Включи камера
+      <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+        <span id="role-badge" class="hidden px-2 py-1 rounded-full text-[11px] font-bold bg-blue-500/20 text-blue-200 border border-blue-400/30"></span>
+        <span id="room-badge" class="hidden px-2 py-1 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-200 border border-emerald-400/30"></span>
+        <button id="btn-camera-toggle" onclick="App.toggleCamera()" class="hidden px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-xl text-[11px] sm:text-sm font-bold bg-emerald-600/80 hover:bg-emerald-500 text-white border border-emerald-400/40 transition">
+          📷 Камера
         </button>
-        <button onclick="App.openHelp()" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-800/90 hover:bg-slate-700 border border-slate-600/50 transition">
-          📖 Ръководство
+        <button onclick="App.openHelp()" class="px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-xl text-[11px] sm:text-sm font-bold bg-slate-800/90 hover:bg-slate-700 border border-slate-600/50 transition">
+          📖 Помощ
         </button>
-        <button id="btn-admin-open" onclick="App.openAdminLogin()" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 border border-amber-400/40 transition">
-          🔒 Администратор
+        <button id="btn-admin-open" onclick="App.openAdminLogin()" class="px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-xl text-[11px] sm:text-sm font-bold bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 border border-amber-400/40 transition">
+          🔒 Админ
         </button>
-        <button id="btn-editor-open" onclick="App.openEditor()" class="hidden px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 hover:bg-indigo-500 text-white shadow transition">
+        <button id="btn-editor-open" onclick="App.openEditor()" class="hidden px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-xl text-[11px] sm:text-sm font-bold bg-indigo-600 hover:bg-indigo-500 text-white shadow transition">
           ⚙️ Теми и стаи
         </button>
       </div>
@@ -136,27 +150,27 @@
   </header>
 
   <!-- ГЛАВЕН КОНТЕЙНЕР -->
-  <main class="max-w-7xl mx-auto px-3 sm:px-6 py-5 sm:py-8">
+  <main class="max-w-7xl mx-auto px-3 sm:px-6 py-4 sm:py-8">
 
     <!-- ЕКРАН 1: НАЧАЛО -->
-    <section id="screen-home" class="space-y-6">
-      <div class="text-center max-w-3xl mx-auto space-y-3 py-4">
-        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-400/15 border border-amber-400/30 text-amber-200 text-xs font-bold uppercase tracking-widest">
+    <section id="screen-home" class="space-y-5 sm:space-y-6">
+      <div class="text-center max-w-3xl mx-auto space-y-2.5 sm:space-y-3 py-2 sm:py-4">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-400/15 border border-amber-400/30 text-amber-200 text-[11px] sm:text-xs font-bold uppercase tracking-widest">
           📺 Оригинално ТВ шоу · 12 Категории + Финал
         </div>
-        <h1 class="text-3xl sm:text-5xl font-black tracking-tight text-white">
+        <h1 class="text-2xl sm:text-5xl font-black tracking-tight text-white">
           Готови ли сте за битката на знания?
         </h1>
-        <p class="text-slate-300 text-sm sm:text-base">
+        <p class="text-slate-300 text-xs sm:text-base">
           Отборите се редуват на живо, избират категория, отговарят и виждат обяснението. Неиграещият отбор и зрителите наблюдават. Точките са заключени до финалния кръг и тайния залог!
         </p>
       </div>
 
       <!-- ИЗБОР НА ТЕМА И РЕЖИМ -->
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
-        <div class="tv-card rounded-3xl p-5 sm:p-6 space-y-4 lg:col-span-2">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-5">
+        <div class="tv-card rounded-3xl p-4 sm:p-6 space-y-4 lg:col-span-2">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <h2 class="text-lg sm:text-xl font-extrabold text-amber-300">🎯 Нова игра</h2>
+            <h2 class="text-base sm:text-xl font-extrabold text-amber-300">🎯 Нова игра</h2>
             <select id="unit-select" onchange="App.setUnit(this.value)" class="bg-slate-900/90 border border-slate-600 rounded-xl px-3 py-1.5 text-xs font-bold text-slate-200">
               <option value="€">Режим: Евро (€)</option>
               <option value="т.">Режим: Точки (т.)</option>
@@ -165,7 +179,7 @@
 
           <div class="space-y-2">
             <label class="text-xs font-bold uppercase tracking-wider text-slate-400">Активна тема</label>
-            <select id="theme-select" onchange="App.selectTheme(this.value)" class="w-full bg-slate-900/90 border border-blue-400/30 rounded-2xl px-4 py-3 text-sm sm:text-base font-bold text-white focus:outline-none focus:border-amber-400"></select>
+            <select id="theme-select" onchange="App.selectTheme(this.value)" class="w-full bg-slate-900/90 border border-blue-400/30 rounded-2xl px-3 sm:px-4 py-2.5 sm:py-3 text-sm sm:text-base font-bold text-white focus:outline-none focus:border-amber-400"></select>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -179,14 +193,14 @@
             </div>
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
-            <button onclick="App.startGame('local')" class="p-3.5 rounded-2xl bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-slate-950 font-black text-sm shadow-lg transition">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3 pt-1">
+            <button onclick="App.startGame('local')" class="p-3 sm:p-3.5 rounded-2xl bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-slate-950 font-black text-sm shadow-lg transition">
               🖥️ Локална игра
             </button>
-            <button onclick="App.startGame('bot')" class="p-3.5 rounded-2xl bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white font-black text-sm shadow-lg transition">
+            <button onclick="App.startGame('bot')" class="p-3 sm:p-3.5 rounded-2xl bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white font-black text-sm shadow-lg transition">
               🤖 Срещу БОТ
             </button>
-            <div class="flex items-center gap-2 bg-slate-900/80 border border-slate-700 rounded-2xl px-3">
+            <div class="flex items-center gap-2 bg-slate-900/80 border border-slate-700 rounded-2xl px-3 py-1">
               <span class="text-xs text-slate-400 font-bold whitespace-nowrap">БОТ:</span>
               <select id="bot-difficulty" class="w-full bg-transparent text-xs font-bold text-white py-2 focus:outline-none">
                 <option value="0.45">Лесен</option>
@@ -198,12 +212,12 @@
         </div>
 
         <!-- ОНЛАЙН СТАЯ: САМО ПРИСЪЕДИНЯВАНЕ -->
-        <div class="tv-card rounded-3xl p-5 sm:p-6 space-y-4">
-          <h2 class="text-lg sm:text-xl font-extrabold text-emerald-300">🌐 Присъединяване към стая</h2>
+        <div class="tv-card rounded-3xl p-4 sm:p-6 space-y-4">
+          <h2 class="text-base sm:text-xl font-extrabold text-emerald-300">🌐 Присъединяване към стая</h2>
           <p class="text-xs text-slate-300">Въведете 4-цифрения код или сканирайте QR кода, даден от администратора.</p>
 
           <div class="space-y-2.5 pt-1">
-            <input id="join-room-code" type="text" maxlength="4" placeholder="4-цифрен код (напр. 4821)" class="w-full bg-slate-900/90 border border-slate-600 rounded-xl px-3 py-2.5 text-center font-black tracking-widest text-amber-300 placeholder:text-slate-500" />
+            <input id="join-room-code" type="text" maxlength="4" inputmode="numeric" placeholder="4-цифрен код (напр. 4821)" class="w-full bg-slate-900/90 border border-slate-600 rounded-xl px-3 py-2.5 text-center font-black tracking-widest text-amber-300 placeholder:text-slate-500" />
             <div class="grid grid-cols-2 gap-2">
               <button onclick="App.joinOnlineRoom('team1')" class="py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-xs font-black transition">⚡ Отбор 1</button>
               <button onclick="App.joinOnlineRoom('team2')" class="py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-xs font-black transition">🔥 Отбор 2</button>
@@ -217,9 +231,9 @@
       </div>
 
       <!-- ИСТОРИЯ НА ИГРИТЕ -->
-      <div class="tv-card rounded-3xl p-5 space-y-3">
+      <div class="tv-card rounded-3xl p-4 sm:p-5 space-y-3">
         <div class="flex items-center justify-between">
-          <h3 class="text-sm font-extrabold uppercase tracking-wider text-slate-300">📜 История на последните игри</h3>
+          <h3 class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-slate-300">📜 История на последните игри</h3>
           <button onclick="App.clearHistory()" class="text-xs text-slate-400 hover:text-rose-300 font-semibold">Изчисти</button>
         </div>
         <div id="history-list" class="text-xs text-slate-400">Все още няма записани игри.</div>
@@ -233,7 +247,7 @@
         <div id="score-card-0" class="tv-card rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-2 border-sky-500/40">
           <div class="flex items-center gap-2.5 min-w-0">
             <div class="relative shrink-0 text-center">
-              <div id="cam-wrap-0" class="hidden w-16 h-12 sm:w-20 sm:h-14 rounded-xl overflow-hidden border border-sky-400/60 bg-slate-900">
+              <div id="cam-wrap-0" class="hidden w-14 h-11 sm:w-20 sm:h-14 rounded-xl overflow-hidden border border-sky-400/60 bg-slate-900">
                 <video id="cam-team1" autoplay playsinline muted class="w-full h-full object-cover"></video>
               </div>
               <button onclick="App.toggleCamVisibility(0)" id="cam-vis-btn-0" class="mt-0.5 px-1.5 py-0.5 rounded-lg bg-slate-800/90 hover:bg-slate-700 border border-sky-400/40 text-[10px] font-bold text-sky-200 transition">
@@ -242,10 +256,10 @@
             </div>
             <div class="min-w-0">
               <div class="text-xs font-bold uppercase tracking-wider text-sky-300 truncate" id="t1-label">Отбор 1</div>
-              <div class="text-[11px] text-slate-400 truncate" id="t1-jokers">Жокери: 50/50 · Смяна</div>
+              <div class="text-[10px] sm:text-[11px] text-slate-400 truncate" id="t1-jokers">Жокери: 50/50 · Смяна</div>
             </div>
           </div>
-          <div class="text-2xl sm:text-3xl font-black text-white shrink-0" id="t1-score">0 €</div>
+          <div class="text-xl sm:text-3xl font-black text-white shrink-0" id="t1-score">0 €</div>
         </div>
 
         <!-- ЦЕНТРАЛЕН ПАНЕЛ -->
@@ -264,14 +278,14 @@
 
         <!-- ОТБОР 2 + КАМЕРА -->
         <div id="score-card-1" class="tv-card rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-2 border-rose-500/40">
-          <div class="text-2xl sm:text-3xl font-black text-white shrink-0" id="t2-score">0 €</div>
+          <div class="text-xl sm:text-3xl font-black text-white shrink-0" id="t2-score">0 €</div>
           <div class="flex items-center gap-2.5 min-w-0 justify-end text-right">
             <div class="min-w-0">
               <div class="text-xs font-bold uppercase tracking-wider text-rose-300 truncate" id="t2-label">Отбор 2</div>
-              <div class="text-[11px] text-slate-400 truncate" id="t2-jokers">Жокери: 50/50 · Смяна</div>
+              <div class="text-[10px] sm:text-[11px] text-slate-400 truncate" id="t2-jokers">Жокери: 50/50 · Смяна</div>
             </div>
             <div class="relative shrink-0 text-center">
-              <div id="cam-wrap-1" class="hidden w-16 h-12 sm:w-20 sm:h-14 rounded-xl overflow-hidden border border-rose-400/60 bg-slate-900">
+              <div id="cam-wrap-1" class="hidden w-14 h-11 sm:w-20 sm:h-14 rounded-xl overflow-hidden border border-rose-400/60 bg-slate-900">
                 <video id="cam-team2" autoplay playsinline muted class="w-full h-full object-cover"></video>
               </div>
               <button onclick="App.toggleCamVisibility(1)" id="cam-vis-btn-1" class="mt-0.5 px-1.5 py-0.5 rounded-lg bg-slate-800/90 hover:bg-slate-700 border border-rose-400/40 text-[10px] font-bold text-rose-200 transition">
@@ -282,7 +296,7 @@
         </div>
       </div>
 
-      <div id="categories-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2.5 sm:gap-3"></div>
+      <div id="categories-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2 sm:gap-3"></div>
     </section>
 
     <!-- ЕКРАН 3: ВЪПРОС -->
@@ -293,17 +307,17 @@
         </div>
 
         <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
-          <div class="flex items-center gap-2">
-            <span id="q-cat-badge" class="px-3 py-1 rounded-full bg-blue-500/20 border border-blue-400/30 text-blue-200 text-xs sm:text-sm font-bold"></span>
-            <span id="q-diff-badge" class="px-2.5 py-1 rounded-full text-xs font-bold"></span>
+          <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+            <span id="q-cat-badge" class="px-2.5 py-1 rounded-full bg-blue-500/20 border border-blue-400/30 text-blue-200 text-xs sm:text-sm font-bold"></span>
+            <span id="q-diff-badge" class="px-2 py-1 rounded-full text-[11px] sm:text-xs font-bold"></span>
           </div>
-          <div class="flex items-center gap-2">
-            <span id="q-turn-badge" class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold"></span>
-            <span id="q-timer-text" class="px-3 py-1 rounded-full bg-slate-900 text-white font-black text-sm">⏱ 20с</span>
+          <div class="flex items-center gap-1.5 sm:gap-2">
+            <span id="q-turn-badge" class="px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-300 text-[11px] sm:text-xs font-bold"></span>
+            <span id="q-timer-text" class="px-2.5 py-1 rounded-full bg-slate-900 text-white font-black text-xs sm:text-sm">⏱ 20с</span>
           </div>
         </div>
 
-        <h2 id="q-text" class="text-lg sm:text-2xl lg:text-3xl font-black text-center leading-snug py-1"></h2>
+        <h2 id="q-text" class="text-base sm:text-2xl lg:text-3xl font-black text-center leading-snug py-1"></h2>
 
         <div id="q-jokers-bar" class="flex flex-wrap items-center justify-center gap-2">
           <button id="btn-joker-5050" onclick="App.useJoker5050()" class="px-3.5 py-1.5 rounded-xl bg-indigo-600/80 hover:bg-indigo-500 text-xs font-bold disabled:opacity-35 transition">
@@ -322,10 +336,10 @@
         </div>
 
         <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
-          <button id="btn-check-answer" onclick="App.checkAnswer()" class="px-6 py-2.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-green-600 hover:from-emerald-400 hover:to-green-500 text-white font-black text-sm sm:text-base shadow-lg disabled:opacity-40 transition">
+          <button id="btn-check-answer" onclick="App.checkAnswer()" class="w-full sm:w-auto px-6 py-3 rounded-2xl bg-gradient-to-r from-emerald-500 to-green-600 hover:from-emerald-400 hover:to-green-500 text-white font-black text-sm sm:text-base shadow-lg disabled:opacity-40 transition">
             ✔ ПРОВЕРИ ОТГОВОРА
           </button>
-          <button id="btn-next-turn" onclick="App.backToBoard(true)" class="hidden px-6 py-2.5 rounded-2xl bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-slate-950 font-black text-sm sm:text-base shadow-lg transition">
+          <button id="btn-next-turn" onclick="App.backToBoard(true)" class="hidden w-full sm:w-auto px-6 py-3 rounded-2xl bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-slate-950 font-black text-sm sm:text-base shadow-lg transition">
             ➡ СЛЕДВАЩ ХОД
           </button>
         </div>
@@ -333,19 +347,19 @@
     </section>
 
     <!-- ЕКРАН 4: ФИНАЛЕН РУНД -->
-    <section id="screen-final" class="hidden-screen space-y-5 max-w-4xl w-full mx-auto">
-      <div class="tv-card rounded-3xl p-5 sm:p-8 space-y-5">
+    <section id="screen-final" class="hidden-screen space-y-4 sm:space-y-5 max-w-4xl w-full mx-auto">
+      <div class="tv-card rounded-3xl p-4 sm:p-8 space-y-4 sm:space-y-5">
         <div class="text-center space-y-1">
           <div class="text-xs font-black uppercase tracking-widest text-amber-300">🏆 ФИНАЛЕН РУНД</div>
-          <h2 class="text-2xl sm:text-4xl font-black text-white">Скрити залози и финален въпрос</h2>
+          <h2 class="text-xl sm:text-4xl font-black text-white">Скрити залози и финален въпрос</h2>
         </div>
 
-        <div id="final-bets-phase" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div id="final-bets-phase" class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
           <div class="bg-slate-900/80 border border-sky-500/40 rounded-2xl p-4 space-y-3">
             <div class="font-black text-sky-300" id="f-t1-name">Отбор 1</div>
             <div class="text-xs text-slate-400">Налично: <span id="f-t1-max" class="font-bold text-white">0</span></div>
             <input id="f-t1-bet" type="password" inputmode="numeric" placeholder="Скрит залог" class="w-full bg-slate-950 border border-slate-600 rounded-xl px-3 py-2 text-white font-bold" />
-            <button onclick="App.lockFinalBet(0)" class="w-full py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-xs font-black transition">🔒 Заключи залог</button>
+            <button onclick="App.lockFinalBet(0)" class="w-full py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-xs font-black transition">🔒 Заключи залог</button>
             <div id="f-t1-bet-status" class="text-xs text-amber-300 font-semibold"></div>
           </div>
 
@@ -353,13 +367,13 @@
             <div class="font-black text-rose-300" id="f-t2-name">Отбор 2</div>
             <div class="text-xs text-slate-400">Налично: <span id="f-t2-max" class="font-bold text-white">0</span></div>
             <input id="f-t2-bet" type="password" inputmode="numeric" placeholder="Скрит залог" class="w-full bg-slate-950 border border-slate-600 rounded-xl px-3 py-2 text-white font-bold" />
-            <button onclick="App.lockFinalBet(1)" class="w-full py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-xs font-black transition">🔒 Заключи залог</button>
+            <button onclick="App.lockFinalBet(1)" class="w-full py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-xs font-black transition">🔒 Заключи залог</button>
             <div id="f-t2-bet-status" class="text-xs text-amber-300 font-semibold"></div>
           </div>
         </div>
 
         <div id="final-start-btn-wrap" class="text-center">
-          <button onclick="App.revealFinalQuestion()" class="px-6 py-3 rounded-2xl bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 font-black shadow-lg">
+          <button onclick="App.revealFinalQuestion()" class="w-full sm:w-auto px-6 py-3 rounded-2xl bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 font-black shadow-lg">
             🔥 ПОКАЖИ ФИНАЛНИЯ ВЪПРОС
           </button>
         </div>
@@ -368,7 +382,7 @@
           <div class="flex items-center justify-between text-xs font-bold">
             <span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300">⭐ Финален въпрос</span>
           </div>
-          <h3 id="final-q-text" class="text-xl sm:text-3xl font-black text-center"></h3>
+          <h3 id="final-q-text" class="text-lg sm:text-3xl font-black text-center"></h3>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div class="space-y-2">
               <div class="text-xs font-black text-sky-300 uppercase" id="fq-t1-label">Отбор 1</div>
@@ -380,16 +394,16 @@
             </div>
           </div>
           <div class="text-center pt-2">
-            <button onclick="App.revealWinner()" class="px-6 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-500 font-black text-white shadow-lg">
+            <button onclick="App.revealWinner()" class="w-full sm:w-auto px-6 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-500 font-black text-white shadow-lg">
               🏆 РАЗКРИЙ ПОБЕДИТЕЛЯ
             </button>
           </div>
         </div>
 
         <div id="final-result-phase" class="hidden text-center space-y-4 py-4">
-          <div id="winner-banner" class="text-3xl sm:text-5xl font-black text-amber-300"></div>
-          <div id="final-scores-summary" class="text-lg font-bold text-slate-200"></div>
-          <div id="final-explanation" class="rounded-2xl bg-emerald-500/15 border border-emerald-400/40 p-4 text-sm text-emerald-100"></div>
+          <div id="winner-banner" class="text-2xl sm:text-5xl font-black text-amber-300"></div>
+          <div id="final-scores-summary" class="text-base sm:text-lg font-bold text-slate-200"></div>
+          <div id="final-explanation" class="rounded-2xl bg-emerald-500/15 border border-emerald-400/40 p-4 text-xs sm:text-sm text-emerald-100"></div>
           <!-- ТУРНИР: ПРЕДИЗВИКАЙ ДРУГ ПОБЕДИТЕЛ / АБСОЛЮТЕН ШАМПИОН -->
           <div id="winner-challenge-box" class="hidden rounded-2xl bg-indigo-950/60 border border-indigo-400/40 p-4 space-y-3">
             <div class="text-sm font-black text-indigo-300 uppercase tracking-wider">⚔️ Турнир между стаи</div>
@@ -419,12 +433,12 @@
 
   <!-- МОДАЛ: РЪКОВОДСТВО -->
   <div id="modal-help" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="tv-card rounded-3xl p-6 w-full max-w-2xl max-h-[85vh] overflow-y-auto space-y-4">
+    <div class="tv-card rounded-3xl p-5 sm:p-6 w-full max-w-2xl max-h-[85vh] overflow-y-auto space-y-4">
       <div class="flex items-center justify-between">
-        <h3 class="text-xl font-black text-amber-300">📖 Ръководство за играта</h3>
+        <h3 class="text-lg sm:text-xl font-black text-amber-300">📖 Ръководство за играта</h3>
         <button onclick="App.closeModal('modal-help')" class="text-slate-400 hover:text-white font-bold">✕</button>
       </div>
-      <div class="space-y-3 text-sm text-slate-200 leading-relaxed">
+      <div class="space-y-3 text-xs sm:text-sm text-slate-200 leading-relaxed">
         <p><strong>1. Строго редуване:</strong> Отборите играят по ред. Когато единият отбор е на ход, другият и зрителите само наблюдават.</p>
         <p><strong>2. Заключени точки:</strong> Резултатът се променя единствено от верни отговори и от тайните залози във финалния кръг.</p>
         <p><strong>3. Онлайн стаи и турнир:</strong> Само администраторът може да създава множество едновременно активни стаи с 4-цифрен код и QR код. След финала победителите могат да се предизвикват един друг, а последният останал се обявява за <strong>Абсолютен шампион</strong>.</p>
@@ -436,9 +450,9 @@
 
   <!-- МОДАЛ: АДМИН РЕДАКТОР + МНОЖЕСТВО СТАИ + КАТЕГОРИИ -->
   <div id="modal-editor" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5">
-    <div class="tv-card rounded-3xl p-5 sm:p-6 w-full max-w-4xl max-h-[90vh] overflow-y-auto space-y-5">
+    <div class="tv-card rounded-3xl p-4 sm:p-6 w-full max-w-4xl max-h-[90vh] overflow-y-auto space-y-5">
       <div class="flex items-center justify-between border-b border-slate-700 pb-3">
-        <h3 class="text-xl font-black text-amber-300">⚙️ Администратор — Стаи, Теми и Категории</h3>
+        <h3 class="text-lg sm:text-xl font-black text-amber-300">⚙️ Администратор — Стаи, Теми и Категории</h3>
         <button onclick="App.closeModal('modal-editor')" class="text-slate-400 hover:text-white font-bold text-lg">✕</button>
       </div>
 
@@ -449,7 +463,7 @@
             <h4 class="text-sm font-black text-emerald-300">🌐 Активни онлайн стаи (само администратор)</h4>
             <p class="text-xs text-slate-300">Създавайте неограничен брой едновременно активни стаи. Всяка има собствен 4-цифрен код и QR код.</p>
           </div>
-          <button onclick="App.createOnlineRoom()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-xs font-black text-white shadow transition shrink-0">
+          <button onclick="App.createOnlineRoom()" class="w-full sm:w-auto px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-xs font-black text-white shadow transition shrink-0">
             + Създай нова стая и QR
           </button>
         </div>
@@ -483,7 +497,7 @@
   </div>
 
   <!-- СЪОБЩЕНИЕ (ВМЕСТО ALERT) -->
-  <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-2xl bg-slate-900 border border-amber-400/60 text-amber-200 font-bold text-sm shadow-2xl"></div>
+  <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-2xl bg-slate-900 border border-amber-400/60 text-amber-200 font-bold text-xs sm:text-sm shadow-2xl max-w-[90vw] text-center"></div>
 
   <script>
     const App = (() => {
@@ -596,7 +610,17 @@
           rtdb = firebase.database();
           rtdb.ref('rooms').on('value', snap => {
             const val = snap.val() || {};
-            rooms = Object.values(val);
+            rooms = Object.entries(val)
+              .filter(([, r]) => r && typeof r === 'object')
+              .map(([key, r]) => ({
+                code: r.code || key,
+                status: r.status || 'active',
+                winnerName: r.winnerName || null,
+                t1: r.t1 || r.team1?.name || 'Отбор 1',
+                t2: r.t2 || r.team2?.name || 'Отбор 2',
+                createdAt: r.createdAt || ''
+              }))
+              .filter(r => /^\d{4}$/.test(String(r.code)));
             if (state.isAdmin) renderAdminRooms();
             const st = document.getElementById('firebase-status');
             if (st) st.textContent = `🟢 Онлайн връзката е активна · Стаи: ${rooms.length}`;
@@ -620,6 +644,7 @@
           document.getElementById(s).classList.toggle('hidden-screen', s !== id);
         });
         document.body.classList.toggle('playing-mode', id !== 'screen-home');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
       }
 
       function showToast(msg) {
@@ -881,7 +906,7 @@
           const done = state.completedCats.includes(c.id);
           return `
             <button ${done || !canAct ? 'disabled' : ''} onclick="App.pickCategory('${c.id}')" class="tv-card rounded-2xl p-3 flex flex-col items-center justify-center text-center gap-1.5">
-              <div class="text-3xl sm:text-4xl">${c.icon || '❓'}</div>
+              <div class="text-2xl sm:text-4xl">${c.icon || '❓'}</div>
               <div class="font-black text-xs sm:text-sm text-white leading-tight">${c.name}</div>
               ${done ? '<div class="text-[10px] text-emerald-300 font-bold">✔ Изиграна</div>' : ''}
             </button>
@@ -962,7 +987,7 @@
         document.getElementById('q-cat-badge').textContent = `${cat.icon || '❓'} ${cat.name}`;
         const diffBadge = document.getElementById('q-diff-badge');
         diffBadge.textContent = diff.text;
-        diffBadge.className = `px-2.5 py-1 rounded-full text-xs font-bold ${diff.cls}`;
+        diffBadge.className = `px-2 py-1 rounded-full text-[11px] sm:text-xs font-bold ${diff.cls}`;
         document.getElementById('q-turn-badge').textContent = `Отбор: ${team.name}`;
         document.getElementById('q-text').textContent = q.question;
 
@@ -980,8 +1005,8 @@
             cls += ' selected';
           }
           return `
-            <button ${!canAct || state.questionRevealed || isHidden ? 'disabled' : ''} onclick="App.selectOption(${idx})" class="${cls} ${isHidden ? 'opacity-20' : ''} w-full text-left px-4 py-3 rounded-2xl font-bold text-sm sm:text-base flex items-center gap-3">
-              <span class="w-7 h-7 rounded-lg bg-slate-900/70 flex items-center justify-center text-amber-300 font-black text-xs shrink-0">${letters[idx]}</span>
+            <button ${!canAct || state.questionRevealed || isHidden ? 'disabled' : ''} onclick="App.selectOption(${idx})" class="${cls} ${isHidden ? 'opacity-20' : ''} w-full text-left px-3.5 sm:px-4 py-2.5 sm:py-3 rounded-2xl font-bold text-xs sm:text-base flex items-center gap-2.5 sm:gap-3">
+              <span class="w-6 h-6 sm:w-7 sm:h-7 rounded-lg bg-slate-900/70 flex items-center justify-center text-amber-300 font-black text-xs shrink-0">${letters[idx]}</span>
               <span>${opt}</span>
             </button>
           `;
@@ -1247,7 +1272,7 @@
             localStream = null;
           }
           cameraActive = false;
-          if (btn) btn.textContent = '📷 Включи камера';
+          if (btn) btn.textContent = '📷 Камера';
           const videoEl = document.getElementById(state.role === 'team2' ? 'cam-team2' : 'cam-team1');
           if (videoEl) videoEl.srcObject = null;
           showToast('Камерата е изключена.');
@@ -1260,7 +1285,7 @@
           }
           localStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
           cameraActive = true;
-          if (btn) btn.textContent = '🚫 Спри камера';
+          if (btn) btn.textContent = '🚫 Спри';
           const targetIdx = state.role === 'team2' ? 1 : 0;
           const videoEl = document.getElementById(targetIdx === 1 ? 'cam-team2' : 'cam-team1');
           if (videoEl) videoEl.srcObject = localStream;
